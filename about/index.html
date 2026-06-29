@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>このサイトについて | Dragon Tools</title>
+  <meta name="description" content="Dragon Toolsはゲーム・仕事・生活で使える便利ツールを無料で提供するWebサービスです。運営者情報・サイトの目的について。">
+  <link rel="canonical" href="https://example.com/about/">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-hero">
+        <h1 class="page-hero__title">このサイトについて</h1>
+        <p class="page-hero__desc">Dragon Toolsの運営方針・目的についてご説明します。</p>
+      </div>
+
+      <div class="about-section">
+        <h2>Dragon Toolsとは</h2>
+        <p>Dragon Toolsは、ゲーム・仕事・生活で使える便利ツールを無料で提供するWebサービスです。スーパーファミコンのコンプリートチェッカー、粗利計算、青果POP生成など、日常の作業をWebで即解決できるツールを揃えています。</p>
+        <p>登録不要・完全無料で全てのツールをお使いいただけます。</p>
+
+        <h2>運営者情報</h2>
+        <p>当サービスは個人で運営しています。お問い合わせは<a href="/contact/" style="color:var(--color-primary-light);">お問い合わせページ</a>からお願いします。</p>
+
+        <h2>広告について</h2>
+        <p>当サイトはGoogle AdSenseによる広告を掲載しています。広告収益によりサービスの無料提供を維持しています。詳しくは<a href="/privacy/" style="color:var(--color-primary-light);">プライバシーポリシー</a>をご確認ください。</p>
+
+        <h2>免責事項</h2>
+        <p>当サイトのツールは参考情報として提供しています。計算結果の正確性については最善を尽くしておりますが、重要な意思決定の際は専門家にご相談ください。当サイトの利用によって生じた損害については、一切の責任を負いかねます。</p>
+
+        <h2>リンクについて</h2>
+        <p>当サイトへのリンクは原則として自由です。ただし、内容を無断で転載・複製することはお断りしています。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([{ label: 'このサイトについて' }]);
+  });
+  </script>
+</body>
+</html>

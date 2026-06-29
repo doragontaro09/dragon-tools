@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スーパーファミコン コンプリートチェッカー 全1447タイトル | Dragon Tools</title>
+  <meta name="description" content="スーパーファミコン全1447タイトルの所持管理チェッカー。ソフト・箱・説明書ごとに管理、ジャンル・メーカー・発売年で絞り込み、CSVエクスポート対応。無料。">
+  <link rel="canonical" href="https://example.com/tools/sfc-checker/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SFCコンプリートチェッカー 全1447タイトル | Dragon Tools">
+  <meta property="og:description" content="スーファミ全1447タイトルの所持管理。ソフト・箱・説明書を個別チェック。無料。">
+  <meta property="og:url" content="https://example.com/tools/sfc-checker/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <style>
+    /* ── SFCチェッカー専用スタイル ── */
+    :root {
+      --bg: #0a0612;
+      --bg2: #110920;
+      --card: rgba(255,255,255,0.04);
+      --card-h: rgba(255,255,255,0.07);
+      --border: rgba(255,255,255,0.08);
+      --border-a: rgba(124,58,237,0.35);
+      --primary: #7c3aed;
+      --primary-l: #a855f7;
+      --accent: #ec4899;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --text: #e8e0f4;
+      --text2: #a89cc0;
+      --text3: #6b6080;
+      --radius: 8px;
+      --radius-l: 12px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { font-family: -apple-system, "Hiragino Kaku Gothic Pro", "Yu Gothic", Meiryo, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+    /* Header */
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(10,6,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; }
+    .header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 12px; height: 56px; flex-wrap: wrap; }
+    .logo { font-size: 1.1rem; font-weight: 800; background: linear-gradient(90deg, var(--primary-l), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; white-space: nowrap; }
+    .header-title { font-size: 0.85rem; color: var(--text2); white-space: nowrap; }
+    .header-spacer { flex: 1; }
+
+    /* Stats bar */
+    .stats-bar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 10px 16px; }
+    .stats-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .stat { text-align: center; }
+    .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-l); display: block; }
+    .stat-label { font-size: 0.7rem; color: var(--text3); }
+    .progress-wrap { flex: 1; min-width: 200px; }
+    .progress-label { font-size: 0.75rem; color: var(--text2); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .progress-track { background: rgba(255,255,255,0.08); border-radius: 99px; height: 8px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 99px; transition: width 0.5s ease; }
+
+    /* Toolbar */
+    .toolbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+    .toolbar-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .search-box { flex: 1; min-width: 200px; position: relative; }
+    .search-input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid var(--border-a); border-radius: var(--radius); padding: 8px 12px 8px 36px; color: var(--text); font-size: 0.9rem; outline: none; }
+    .search-input:focus { border-color: var(--primary-l); }
+    .search-input::placeholder { color: var(--text3); }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+    .select-filter { background: rgba(255,255,255,0.06); border: 1px solid var(--border-a); border-radius: var(--radius); padding: 8px 10px; color: var(--text2); font-size: 0.85rem; outline: none; cursor: pointer; }
+    .select-filter:focus { border-color: var(--primary-l); }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius); font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; white-space: nowrap; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-l); }
+    .btn-outline { background: transparent; border-color: var(--border-a); color: var(--primary-l); }
+    .btn-outline:hover { background: rgba(124,58,237,0.12); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .filter-chip { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text3); font-size: 0.8rem; cursor: pointer; transition: all 0.15s; }
+    .filter-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .filter-chip:hover:not(.active) { border-color: var(--border-a); color: var(--primary-l); }
+
+    /* Main layout */
+    .main { max-width: 1400px; margin: 0 auto; padding: 16px; }
+
+    /* Ad placeholder */
+    .ad-placeholder { background: rgba(255,255,255,0.02); border: 1px dashed var(--border); border-radius: var(--radius); min-height: 60px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text3); margin-bottom: 16px; }
+
+    /* Game count */
+    .result-count { font-size: 0.82rem; color: var(--text3); margin-bottom: 12px; }
+    .result-count span { color: var(--primary-l); font-weight: 700; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-l); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    thead { position: sticky; top: 0; z-index: 10; }
+    th { background: rgba(124,58,237,0.18); color: var(--primary-l); font-weight: 600; padding: 10px 12px; text-align: left; border-bottom: 2px solid var(--border-a); white-space: nowrap; cursor: pointer; user-select: none; }
+    th:hover { background: rgba(124,58,237,0.28); }
+    th .sort-icon { margin-left: 4px; opacity: 0.4; font-size: 0.75rem; }
+    th.sorted .sort-icon { opacity: 1; }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--text2); vertical-align: middle; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+    tr.is-owned td { background: rgba(74,222,128,0.03); }
+
+    /* Check cells */
+    .check-cell { text-align: center; }
+    .check-btn { width: 32px; height: 32px; border-radius: 6px; border: 1.5px solid var(--border); background: transparent; color: var(--text3); cursor: pointer; font-size: 0.9rem; transition: all 0.12s; display: inline-flex; align-items: center; justify-content: center; }
+    .check-btn.checked { background: rgba(74,222,128,0.15); border-color: rgba(74,222,128,0.5); color: var(--success); }
+    .check-btn:hover { border-color: var(--primary-l); }
+    .wish-btn { width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--border); background: transparent; color: var(--text3); cursor: pointer; font-size: 0.85rem; transition: all 0.12s; display: inline-flex; align-items: center; justify-content: center; }
+    .wish-btn.wished { background: rgba(251,191,36,0.15); border-color: rgba(251,191,36,0.5); color: var(--warning); }
+
+    /* Title cell */
+    .title-cell { font-weight: 600; color: var(--text); max-width: 280px; }
+    .genre-badge { display: inline-block; padding: 1px 7px; background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); border-radius: 99px; font-size: 0.72rem; color: var(--primary-l); white-space: nowrap; }
+    .price-cell { font-family: monospace; white-space: nowrap; }
+
+    /* Pagination */
+    .pagination { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 24px 0; flex-wrap: wrap; }
+    .page-btn { width: 36px; height: 36px; border-radius: var(--radius); border: 1px solid var(--border); color: var(--text3); font-size: 0.85rem; cursor: pointer; background: transparent; transition: all 0.12s; display: flex; align-items: center; justify-content: center; }
+    .page-btn:hover { border-color: var(--border-a); color: var(--primary-l); }
+    .page-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .page-btn:disabled { opacity: 0.3; cursor: default; }
+    .page-info { font-size: 0.82rem; color: var(--text3); padding: 0 8px; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--success); color: #052e16; padding: 10px 24px; border-radius: 99px; font-size: 0.85rem; font-weight: 700; z-index: 999; transition: transform 0.25s ease; white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Wishlist panel */
+    .wishlist-panel { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 200; }
+    .wishlist-panel.open { display: flex; align-items: flex-start; justify-content: flex-end; padding: 16px; }
+    .wishlist-box { background: var(--bg2); border: 1px solid var(--border-a); border-radius: var(--radius-l); width: 360px; max-height: 80vh; display: flex; flex-direction: column; }
+    .wishlist-head { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .wishlist-head h3 { font-size: 1rem; font-weight: 700; }
+    .wishlist-body { overflow-y: auto; flex: 1; }
+    .wishlist-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .wishlist-item:last-child { border-bottom: none; }
+    .wishlist-empty { padding: 32px; text-align: center; color: var(--text3); font-size: 0.85rem; }
+    .close-btn { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 1.2rem; }
+
+    /* Import modal */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 300; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: var(--bg2); border: 1px solid var(--border-a); border-radius: var(--radius-l); padding: 24px; width: 90%; max-width: 500px; }
+    .modal-box h3 { font-size: 1rem; font-weight: 700; margin-bottom: 16px; }
+    .modal-box textarea { width: 100%; height: 150px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-a); border-radius: var(--radius); padding: 10px; color: var(--text); font-size: 0.82rem; resize: vertical; outline: none; font-family: monospace; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+
+    @media (max-width: 768px) {
+      .header-title { display: none; }
+      th, td { padding: 8px; font-size: 0.8rem; }
+      .wishlist-box { width: 95vw; }
+    }
+    @media (max-width: 480px) {
+      .toolbar-inner { gap: 6px; }
+      .select-filter { font-size: 0.78rem; padding: 7px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo">🐉 Dragon Tools</a>
+    <span class="header-title">スーファミ コンプリートチェッカー</span>
+    <div class="header-spacer"></div>
+    <button class="btn btn-outline btn-sm" onclick="openWishlist()">⭐ Wishlist <span id="wishCount">0</span></button>
+    <button class="btn btn-outline btn-sm" onclick="exportCSV()">📥 CSV出力</button>
+    <button class="btn btn-outline btn-sm" onclick="openImport()">📤 CSV取込</button>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-val" id="statTotal">1447</span>
+      <span class="stat-label">総タイトル</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val" id="statOwned">0</span>
+      <span class="stat-label">所持（ソフト）</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val" id="statBox">0</span>
+      <span class="stat-label">箱あり</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val" id="statManual">0</span>
+      <span class="stat-label">説明書あり</span>
+    </div>
+    <div class="stat">
+      <span class="stat-val" id="statWish">0</span>
+      <span class="stat-label">Wishlist</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>コンプリート率</span>
+        <span id="statRate">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search-box">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-input" type="search" id="searchInput" placeholder="タイトル・メーカーで検索…" autocomplete="off">
+    </div>
+    <select class="select-filter" id="genreFilter">
+      <option value="">全ジャンル</option>
+    </select>
+    <select class="select-filter" id="makerFilter">
+      <option value="">全メーカー</option>
+    </select>
+    <select class="select-filter" id="yearFilter">
+      <option value="">全発売年</option>
+    </select>
+    <select class="select-filter" id="ownedFilter">
+      <option value="">全て表示</option>
+      <option value="owned">所持のみ</option>
+      <option value="unowned">未所持のみ</option>
+      <option value="wished">Wishlistのみ</option>
+    </select>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- 広告枠 -->
+  <div class="ad-placeholder">広告掲載予定</div>
+
+  <div class="result-count" id="resultCount"></div>
+
+  <div class="table-wrap">
+    <table id="gameTable">
+      <thead>
+        <tr>
+          <th data-col="id" style="width:50px">#</th>
+          <th data-col="title">タイトル</th>
+          <th data-col="maker">メーカー</th>
+          <th data-col="genre">ジャンル</th>
+          <th data-col="releaseDate">発売日</th>
+          <th data-col="price" data-type="number">定価</th>
+          <th style="width:40px;text-align:center">💿</th>
+          <th style="width:40px;text-align:center">📦</th>
+          <th style="width:40px;text-align:center">📖</th>
+          <th style="width:40px;text-align:center">⭐</th>
+        </tr>
+      </thead>
+      <tbody id="gameBody"></tbody>
+    </table>
+  </div>
+
+  <div class="pagination" id="pagination"></div>
+
+  <!-- 広告枠 -->
+  <div class="ad-placeholder" style="margin-top:16px;">広告掲載予定</div>
+</div>
+
+<!-- WISHLIST PANEL -->
+<div class="wishlist-panel" id="wishlistPanel" onclick="if(event.target===this)closeWishlist()">
+  <div class="wishlist-box">
+    <div class="wishlist-head">
+      <h3>⭐ Wishlist</h3>
+      <button class="close-btn" onclick="closeWishlist()">✕</button>
+    </div>
+    <div class="wishlist-body" id="wishlistBody"></div>
+  </div>
+</div>
+
+<!-- IMPORT MODAL -->
+<div class="modal-overlay" id="importModal" onclick="if(event.target===this)closeImport()">
+  <div class="modal-box">
+    <h3>📤 CSVインポート</h3>
+    <p style="font-size:0.82rem;color:var(--text3);margin-bottom:12px;">エクスポートしたCSVの内容を貼り付けてください。既存のデータは上書きされます。</p>
+    <textarea id="importText" placeholder="CSVデータをここに貼り付け…"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeImport()">キャンセル</button>
+      <button class="btn btn-primary" onclick="importCSV()">インポート</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+
+// ── データ & ストレージ ──
+const STORAGE_KEY = 'dt_sfc_owned';
+const WISH_KEY    = 'dt_sfc_wish';
+const PAGE_SIZE   = 50;
+
+let allGames   = [];
+let filtered   = [];
+let currentPage= 1;
+let sortCol    = 'id';
+let sortDir    = 1;
+
+function getOwned() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); } catch{ return {}; } }
+function getWish()  { try { return JSON.parse(localStorage.getItem(WISH_KEY)||'{}'); } catch{ return {}; } }
+function saveOwned(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function saveWish(d)  { localStorage.setItem(WISH_KEY, JSON.stringify(d)); }
+
+// ── データ読み込み ──
+async function loadGames() {
+  const res  = await fetch('/data/games/sfc.json');
+  allGames   = await res.json();
+  buildFilters();
+  applyFilters();
+}
+
+// ── フィルタ構築 ──
+function buildFilters() {
+  const genres = [...new Set(allGames.map(g=>g.genre).filter(Boolean))].sort();
+  const makers = [...new Set(allGames.map(g=>g.maker).filter(Boolean))].sort();
+  const years  = [...new Set(allGames.map(g=>g.releaseDate?.slice(0,4)).filter(Boolean))].sort();
+
+  const gSel = document.getElementById('genreFilter');
+  genres.forEach(v => gSel.innerHTML += `<option value="${v}">${v}</option>`);
+
+  const mSel = document.getElementById('makerFilter');
+  makers.forEach(v => mSel.innerHTML += `<option value="${esc(v)}">${v}</option>`);
+
+  const ySel = document.getElementById('yearFilter');
+  years.forEach(v => ySel.innerHTML += `<option value="${v}">${v}年</option>`);
+}
+
+// ── フィルタ・ソート ──
+function applyFilters() {
+  const q      = document.getElementById('searchInput').value.trim().toLowerCase();
+  const genre  = document.getElementById('genreFilter').value;
+  const maker  = document.getElementById('makerFilter').value;
+  const year   = document.getElementById('yearFilter').value;
+  const owned_f= document.getElementById('ownedFilter').value;
+  const owned  = getOwned();
+  const wish   = getWish();
+
+  filtered = allGames.filter(g => {
+    if (q && !g.title.toLowerCase().includes(q) && !g.maker.toLowerCase().includes(q)) return false;
+    if (genre && g.genre !== genre) return false;
+    if (maker && g.maker !== maker) return false;
+    if (year  && !g.releaseDate?.startsWith(year)) return false;
+    if (owned_f === 'owned'   && !owned[g.id]?.s) return false;
+    if (owned_f === 'unowned' && owned[g.id]?.s)  return false;
+    if (owned_f === 'wished'  && !wish[g.id])      return false;
+    return true;
+  });
+
+  // sort
+  filtered.sort((a, b) => {
+    let va = a[sortCol] ?? '';
+    let vb = b[sortCol] ?? '';
+    if (sortCol === 'price') { va = Number(va)||0; vb = Number(vb)||0; }
+    if (va < vb) return -1 * sortDir;
+    if (va > vb) return  1 * sortDir;
+    return 0;
+  });
+
+  currentPage = 1;
+  renderTable();
+  renderPagination();
+  updateStats();
+}
+
+// ── テーブル描画 ──
+function renderTable() {
+  const owned = getOwned();
+  const wish  = getWish();
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page  = filtered.slice(start, start + PAGE_SIZE);
+
+  document.getElementById('resultCount').innerHTML =
+    `<span>${filtered.length.toLocaleString()}</span> 件表示（全 ${allGames.length} タイトル）`;
+
+  const rows = page.map((g, i) => {
+    const o   = owned[g.id] || {};
+    const isOwned = !!o.s;
+    const priceStr = g.price ? `¥${g.price.toLocaleString()}` : '—';
+    const dateStr  = g.releaseDate || '—';
+    return `
+    <tr class="${isOwned ? 'is-owned' : ''}" id="row-${g.id}">
+      <td style="color:var(--text3);font-size:0.78rem;">${start + i + 1}</td>
+      <td class="title-cell">${esc(g.title)}</td>
+      <td style="font-size:0.82rem;white-space:nowrap;">${esc(g.maker)}</td>
+      <td><span class="genre-badge">${esc(g.genre)}</span></td>
+      <td style="font-size:0.82rem;white-space:nowrap;">${dateStr}</td>
+      <td class="price-cell" style="font-size:0.82rem;">${priceStr}</td>
+      <td class="check-cell"><button class="check-btn ${o.s?'checked':''}" onclick="toggle('${g.id}','s')" title="ソフト所持" aria-label="${esc(g.title)} ソフト">${o.s?'✓':''}</button></td>
+      <td class="check-cell"><button class="check-btn ${o.b?'checked':''}" onclick="toggle('${g.id}','b')" title="箱あり" aria-label="${esc(g.title)} 箱">${o.b?'✓':''}</button></td>
+      <td class="check-cell"><button class="check-btn ${o.m?'checked':''}" onclick="toggle('${g.id}','m')" title="説明書あり" aria-label="${esc(g.title)} 説明書">${o.m?'✓':''}</button></td>
+      <td class="check-cell"><button class="wish-btn ${wish[g.id]?'wished':''}" onclick="toggleWish('${g.id}')" title="Wishlist" aria-label="${esc(g.title)} Wishlist">⭐</button></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('gameBody').innerHTML = rows;
+}
+
+// ── チェック操作 ──
+function toggle(id, key) {
+  const owned = getOwned();
+  if (!owned[id]) owned[id] = {};
+  owned[id][key] = !owned[id][key];
+  if (!owned[id].s && !owned[id].b && !owned[id].m) delete owned[id];
+  saveOwned(owned);
+
+  // 行のUI更新
+  const row = document.getElementById(`row-${id}`);
+  if (row) {
+    const cells = {s:6, b:7, m:8};
+    const btn = row.cells[cells[key]].querySelector('.check-btn');
+    const o = getOwned()[id] || {};
+    btn.classList.toggle('checked', !!o[key]);
+    btn.textContent = o[key] ? '✓' : '';
+    row.classList.toggle('is-owned', !!o.s);
+  }
+  updateStats();
+  showToast(getOwned()[id]?.[key] ? '✓ チェックしました' : 'チェックを外しました');
+}
+
+function toggleWish(id) {
+  const wish = getWish();
+  wish[id] = !wish[id];
+  if (!wish[id]) delete wish[id];
+  saveWish(wish);
+
+  const row = document.getElementById(`row-${id}`);
+  if (row) {
+    const btn = row.cells[9].querySelector('.wish-btn');
+    btn.classList.toggle('wished', !!getWish()[id]);
+  }
+  updateStats();
+  showToast(getWish()[id] ? '⭐ Wishlistに追加しました' : 'Wishlistから外しました');
+}
+
+// ── 統計更新 ──
+function updateStats() {
+  const owned = getOwned();
+  const wish  = getWish();
+  const total = allGames.length;
+  let s=0, b=0, m=0;
+  allGames.forEach(g => {
+    const o = owned[g.id] || {};
+    if (o.s) s++;
+    if (o.b) b++;
+    if (o.m) m++;
+  });
+  const rate = ((s / total) * 100).toFixed(1);
+  document.getElementById('statOwned').textContent = s;
+  document.getElementById('statBox').textContent   = b;
+  document.getElementById('statManual').textContent= m;
+  document.getElementById('statWish').textContent  = Object.keys(wish).length;
+  document.getElementById('statRate').textContent  = `${rate}%`;
+  document.getElementById('progressFill').style.width = `${rate}%`;
+  document.getElementById('wishCount').textContent = Object.keys(wish).length;
+}
+
+// ── ページネーション ──
+function renderPagination() {
+  const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
+  const el = document.getElementById('pagination');
+  if (totalPages <= 1) { el.innerHTML = ''; return; }
+
+  let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+
+  const pages = getPageNums(currentPage, totalPages);
+  let prev = null;
+  pages.forEach(p => {
+    if (prev !== null && p - prev > 1) html += `<span class="page-info">…</span>`;
+    html += `<button class="page-btn ${p===currentPage?'active':''}" onclick="goPage(${p})">${p}</button>`;
+    prev = p;
+  });
+
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
+  html += `<span class="page-info">${currentPage} / ${totalPages} ページ</span>`;
+  el.innerHTML = html;
+}
+
+function getPageNums(cur, total) {
+  const set = new Set([1, total, cur-1, cur, cur+1].filter(p => p>=1 && p<=total));
+  return [...set].sort((a,b)=>a-b);
+}
+
+function goPage(p) {
+  const total = Math.ceil(filtered.length / PAGE_SIZE);
+  if (p < 1 || p > total) return;
+  currentPage = p;
+  renderTable();
+  renderPagination();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── ソート ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('th[data-col]').forEach(th => {
+    th.innerHTML += ' <span class="sort-icon">↕</span>';
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (sortCol === col) sortDir *= -1;
+      else { sortCol = col; sortDir = 1; }
+      document.querySelectorAll('th').forEach(t => { t.classList.remove('sorted'); if(t.querySelector('.sort-icon')) t.querySelector('.sort-icon').textContent='↕'; });
+      th.classList.add('sorted');
+      th.querySelector('.sort-icon').textContent = sortDir===1?'↑':'↓';
+      applyFilters();
+    });
+  });
+
+  // 検索・フィルタイベント
+  let searchTimer;
+  document.getElementById('searchInput').addEventListener('input', () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilters, 200);
+  });
+  ['genreFilter','makerFilter','yearFilter','ownedFilter'].forEach(id => {
+    document.getElementById(id).addEventListener('change', applyFilters);
+  });
+
+  loadGames();
+});
+
+// ── Wishlist ──
+function openWishlist() {
+  const wish  = getWish();
+  const ids   = Object.keys(wish).filter(k => wish[k]);
+  const games = allGames.filter(g => ids.includes(g.id));
+  const body  = document.getElementById('wishlistBody');
+  if (!games.length) {
+    body.innerHTML = '<div class="wishlist-empty">Wishlistは空です</div>';
+  } else {
+    body.innerHTML = games.map(g => `
+      <div class="wishlist-item">
+        <span style="font-size:0.85rem;">${esc(g.title)}</span>
+        <button class="check-btn btn-sm" onclick="toggleWish('${g.id}');openWishlist()" style="width:24px;height:24px;font-size:0.75rem;">✕</button>
+      </div>
+    `).join('');
+  }
+  document.getElementById('wishlistPanel').classList.add('open');
+}
+function closeWishlist() { document.getElementById('wishlistPanel').classList.remove('open'); }
+
+// ── CSV エクスポート ──
+function exportCSV() {
+  const owned = getOwned();
+  const wish  = getWish();
+  const rows  = [['ID','タイトル','メーカー','ジャンル','発売日','定価','ソフト','箱','説明書','Wishlist']];
+  allGames.forEach(g => {
+    const o = owned[g.id] || {};
+    rows.push([g.id, g.title, g.maker, g.genre, g.releaseDate||'', g.price||'',
+      o.s?'1':'0', o.b?'1':'0', o.m?'1':'0', wish[g.id]?'1':'0']);
+  });
+  const csv  = rows.map(r => r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8;'});
+  const url  = URL.createObjectURL(blob);
+  const a    = Object.assign(document.createElement('a'), {href:url, download:`sfc-checker-${new Date().toISOString().slice(0,10)}.csv`});
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('📥 CSVをダウンロードしました');
+}
+
+// ── CSV インポート ──
+function openImport()  { document.getElementById('importModal').classList.add('open'); }
+function closeImport() { document.getElementById('importModal').classList.remove('open'); }
+
+function importCSV() {
+  const text = document.getElementById('importText').value.trim();
+  if (!text) { showToast('CSVデータを貼り付けてください'); return; }
+  const lines = text.split('\n').slice(1); // ヘッダーをスキップ
+  const owned = {};
+  const wish  = {};
+  let count   = 0;
+  lines.forEach(line => {
+    const cols = line.split(',').map(c => c.replace(/^"|"$/g,'').replace(/""/g,'"'));
+    if (cols.length < 10) return;
+    const [id,,,,,, s, b, m, w] = cols;
+    if (s==='1'||b==='1'||m==='1') owned[id] = {s:s==='1',b:b==='1',m:m==='1'};
+    if (w==='1') wish[id] = true;
+    count++;
+  });
+  saveOwned(owned);
+  saveWish(wish);
+  closeImport();
+  updateStats();
+  renderTable();
+  showToast(`✅ ${count}件をインポートしました`);
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+// ── Escape ──
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+
+</body>
+</html>

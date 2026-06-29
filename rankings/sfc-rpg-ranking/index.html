@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFC RPGおすすめランキング TOP20 — 名作スーファミRPG | Dragon Tools</title>
+  <meta name="description" content="スーファミの名作RPGを知名度・再プレイ性・希少性・検索需要で独自ランキング。コレクターにも初心者にもおすすめのSFC RPG TOP20。">
+  <link rel="canonical" href="https://example.com/rankings/sfc-rpg-ranking/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SFC RPGおすすめランキング TOP20 | Dragon Tools">
+  <meta property="og:description" content="スーファミ名作RPGを独自ランキング。コレクターにも初心者にもおすすめ。">
+  <meta property="og:url" content="https://example.com/rankings/sfc-rpg-ranking/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-layout page-layout--sidebar">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🎮 ゲーム / ランキング</div>
+            <h1 class="page-hero__title">SFC RPGおすすめランキング TOP20</h1>
+            <p class="page-hero__desc">スーパーファミコンの名作RPGを知名度・再プレイ性・希少性・検索需要の4軸で独自評価。コレクターにも初心者にもおすすめ。</p>
+          </div>
+
+          <div class="ranking-header">
+            <div style="font-size:var(--text-sm);color:var(--color-text-3);margin-bottom:var(--space-3);">選定基準：</div>
+            <div class="ranking-criteria" id="rankingCriteria"></div>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-6);" id="rankingList">
+            <!-- JS で描画 -->
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" style="margin:var(--space-8) 0;" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <div class="related-links" style="margin-top:var(--space-8);">
+            <div class="related-links__title">関連ツール</div>
+            <div class="related-links__grid">
+              <a href="/tools/sfc-checker/" class="tool-card">
+                <div class="tool-card__category">🎮 ゲーム</div>
+                <div class="tool-card__title">SFCコンプリートチェッカー</div>
+                <p class="tool-card__excerpt">1447タイトルの所持管理。ジャンル・発売日フィルタ付き。</p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-sticky" aria-label="サイドバー">
+          <div class="ad-slot ad-slot--sidebar" id="ad-sidebar-desktop" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    DragonTools.renderBreadcrumb([
+      { label: 'ゲーム', href: '/games/' },
+      { label: 'SFC RPGランキング' },
+    ]);
+
+    const ranking = await DragonTools.fetchJSON('/data/rankings/sfc-rpg-ranking.json');
+    if (!ranking) return;
+
+    // Criteria
+    const critEl = document.getElementById('rankingCriteria');
+    critEl.innerHTML = ranking.criteria.map(c => `<span class="ranking-criterion">${c}</span>`).join('');
+
+    // List
+    const listEl = document.getElementById('rankingList');
+    listEl.innerHTML = ranking.items.map((item, i) => `
+      <div class="ranking-card" onclick="DragonTools.gtag_event('ranking_click',{ranking_slug:'sfc-rpg-ranking',item_slug:'${item.id}',position:${i+1}})">
+        <div class="ranking-card__rank ranking-card__rank--${i+1}">${i+1}</div>
+        <div style="flex:1;">
+          <div class="ranking-card__title">${item.title}</div>
+          <div class="ranking-card__maker">メーカー: ${item.maker}</div>
+          <div class="ranking-card__reason">${item.reason}</div>
+        </div>
+        <div class="ranking-card__score" title="スコア">${item.score}</div>
+      </div>
+    `).join('');
+
+    // JSON-LD Article
+    DragonTools.injectJSONLD({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: ranking.title,
+      description: 'スーパーファミコンの名作RPGを独自ランキング',
+      datePublished: ranking.updatedAt,
+      dateModified: ranking.updatedAt,
+      author: { '@type': 'Organization', name: 'Dragon Tools' },
+    }, 'ranking-jsonld');
+  });
+  </script>
+</body>
+</html>

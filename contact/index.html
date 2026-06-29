@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ | Dragon Tools</title>
+  <meta name="description" content="Dragon Toolsへのお問い合わせはこちら。ツールの不具合・ご要望・ご意見をお気軽にどうぞ。">
+  <link rel="canonical" href="https://example.com/contact/">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-hero">
+        <h1 class="page-hero__title">お問い合わせ</h1>
+        <p class="page-hero__desc">ツールの不具合・ご要望・ご意見をお気軽にお送りください。</p>
+      </div>
+
+      <div class="contact-form" role="form" aria-label="お問い合わせフォーム">
+        <!-- 注意: 静的サイトのため、フォーム送信にはFormspree / Netlify Forms / Cloudflare Pages Functions を使用してください -->
+        <!-- 本番環境では action="https://formspree.io/f/XXXXXXXX" method="POST" に変更する -->
+        <div id="contactSuccess" class="hidden" role="alert" style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);border-radius:var(--radius-md);padding:var(--space-4);margin-bottom:var(--space-5);color:var(--color-success);">
+          ✅ お問い合わせを送信しました。2〜3営業日以内にご返信します。
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="contact-name">お名前 <span style="color:var(--color-error);">*</span></label>
+          <input class="input" type="text" id="contact-name" name="name" placeholder="例: 山田 太郎" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="contact-email">メールアドレス <span style="color:var(--color-error);">*</span></label>
+          <input class="input" type="email" id="contact-email" name="email" placeholder="例: taro@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="contact-type">お問い合わせ種別</label>
+          <select class="input" id="contact-type" name="type">
+            <option value="bug">ツールの不具合報告</option>
+            <option value="request">機能・ツールのご要望</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="label" for="contact-message">お問い合わせ内容 <span style="color:var(--color-error);">*</span></label>
+          <textarea class="input" id="contact-message" name="message" rows="6" placeholder="お問い合わせ内容をご記入ください" required style="resize:vertical;"></textarea>
+        </div>
+
+        <p style="font-size:var(--text-xs);color:var(--color-text-3);margin-bottom:var(--space-4);">
+          ご入力いただいた情報は返信目的のみに使用し、第三者に提供しません。<br>
+          詳しくは<a href="/privacy/" style="color:var(--color-primary-light);">プライバシーポリシー</a>をご確認ください。
+        </p>
+
+        <button class="btn btn--primary" type="button" id="contactSubmit" onclick="handleContactSubmit()">送信する</button>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-info__item">
+          <span>📧</span>
+          <span>通常2〜3営業日以内にご返信します</span>
+        </div>
+        <div class="contact-info__item">
+          <span>🔒</span>
+          <span>SSL暗号化通信で安全に送信されます</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([{ label: 'お問い合わせ' }]);
+  });
+
+  function handleContactSubmit() {
+    const name    = document.getElementById('contact-name').value.trim();
+    const email   = document.getElementById('contact-email').value.trim();
+    const message = document.getElementById('contact-message').value.trim();
+
+    if (!name || !email || !message) {
+      DragonTools.showToast('必須項目を入力してください', 2500);
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      DragonTools.showToast('メールアドレスの形式が正しくありません', 2500);
+      return;
+    }
+
+    // 本番では Formspree / Cloudflare Pages Functions に fetch POST する
+    // 現在はデモ表示
+    document.getElementById('contactSuccess').classList.remove('hidden');
+    document.getElementById('contactSubmit').disabled = true;
+    document.getElementById('contactSubmit').textContent = '送信済み';
+  }
+  </script>
+</body>
+</html>

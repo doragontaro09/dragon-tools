@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>年齢計算ツール — 生年月日から今日の年齢を即計算 | Dragon Tools</title>
+  <meta name="description" content="生年月日を入力するだけで今日の年齢を即計算。学年・干支・星座・元号・生きた日数・次の誕生日まであと何日かも表示。無料。">
+  <link rel="canonical" href="https://example.com/tools/age-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="年齢計算ツール | Dragon Tools">
+  <meta property="og:description" content="生年月日→今日の年齢・学年・干支・星座を即計算。無料。">
+  <meta property="og:url" content="https://example.com/tools/age-calculator/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-layout page-layout--sidebar">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🏠 生活</div>
+            <h1 class="page-hero__title">年齢計算ツール</h1>
+            <p class="page-hero__desc">生年月日を入れるだけで今日の年齢を即計算。学年・干支・星座・元号・次の誕生日まであと何日かも表示します。</p>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <div class="tool-form-card" style="margin-top:var(--space-6);">
+            <div class="tool-form-card__title">🎂 年齢を計算する</div>
+            <div class="form-group">
+              <label class="label" for="birthDate">生年月日</label>
+              <input class="input" type="date" id="birthDate" aria-required="true">
+            </div>
+            <p id="ageError" style="color:var(--color-error);font-size:var(--text-sm);margin-bottom:var(--space-3);" role="alert" aria-live="polite"></p>
+            <div class="tool-actions">
+              <button class="btn btn--primary" onclick="AgeTool.calcAge()">計算する</button>
+              <button class="btn btn--outline" onclick="AgeTool.resetAge()">リセット</button>
+            </div>
+
+            <div class="result-panel is-hidden" id="ageResult" aria-live="polite">
+              <div class="result-panel__label">計算結果</div>
+              <div class="result-panel__value" id="age-main"></div>
+              <div class="result-panel__grid" style="margin-top:var(--space-5);">
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">元号</div>
+                  <div class="result-panel__item-value" id="age-era"></div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">生きた日数</div>
+                  <div class="result-panel__item-value" id="age-days"></div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">次の誕生日まで</div>
+                  <div class="result-panel__item-value" id="age-next"></div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">干支</div>
+                  <div class="result-panel__item-value" id="age-zodiac"></div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">星座</div>
+                  <div class="result-panel__item-value" id="age-star"></div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">学年</div>
+                  <div class="result-panel__item-value" id="age-school"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ad-slot ad-slot--rectangle" id="ad-mid-content" style="margin:var(--space-8) 0;" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <section class="prose">
+            <h2>年齢計算について</h2>
+            <p>日本では「誕生日の前日に1歳加算」が正式（年齢計算に関する法律）です。このツールは法律に準拠した計算を行います。</p>
+            <h3>学年の計算について</h3>
+            <p>日本では4月2日から翌年4月1日生まれが同じ学年です。このツールはその基準で学年を計算します。</p>
+          </section>
+
+          <div class="related-links" style="margin-top:var(--space-10);">
+            <div class="related-links__title">関連ツール</div>
+            <div class="related-links__grid">
+              <a href="/tools/gross-profit-calculator/" class="tool-card">
+                <div class="tool-card__category">📊 Excelツール</div>
+                <div class="tool-card__title">粗利率計算ツール</div>
+                <p class="tool-card__excerpt">売価・原価から粗利率を即計算。</p>
+              </a>
+            </div>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" style="margin:var(--space-8) 0;" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+        </div>
+
+        <aside class="sidebar-sticky" aria-label="サイドバー">
+          <div class="ad-slot ad-slot--sidebar" id="ad-sidebar-desktop" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script src="/assets/js/tool-modules/age.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([
+      { label: '生活', href: '/life/' },
+      { label: '年齢計算ツール' },
+    ]);
+    DragonTools.injectSoftwareAppLD(
+      '年齢計算ツール',
+      '生年月日から今日の年齢・学年・干支・星座を即計算',
+      'https://example.com/tools/age-calculator/'
+    );
+  });
+  </script>
+</body>
+</html>

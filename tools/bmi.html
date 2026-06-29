@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI計算ツール — 身長・体重から即計算 | Dragon Tools</title>
+  <meta name="description" content="身長と体重を入力するだけでBMIを即計算。肥満度判定・標準体重も表示。登録不要・無料。">
+  <link rel="canonical" href="https://dragon-tools.pages.dev/tools/bmi.html">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず"><ol class="breadcrumb" id="breadcrumb"></ol></nav>
+      <div class="page-layout page-layout--sidebar">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🏠 生活</div>
+            <h1 class="page-hero__title">BMI計算ツール</h1>
+            <p class="page-hero__desc">身長と体重を入力するだけでBMIと肥満度を即計算。標準体重も表示します。</p>
+          </div>
+
+          <div class="ad-placeholder" style="margin-bottom:var(--space-6);">広告掲載予定</div>
+
+          <div class="tool-form-card">
+            <div class="tool-form-card__title">⚖️ BMIを計算する</div>
+            <div class="form-group">
+              <label class="label" for="height">身長（cm）</label>
+              <input class="input" type="number" id="height" placeholder="例: 170" min="50" max="250" step="0.1">
+            </div>
+            <div class="form-group">
+              <label class="label" for="weight">体重（kg）</label>
+              <input class="input" type="number" id="weight" placeholder="例: 65" min="1" max="300" step="0.1">
+            </div>
+            <p id="bmiError" style="color:var(--color-error);font-size:var(--text-sm);margin-bottom:var(--space-3);" role="alert" aria-live="polite"></p>
+            <div class="tool-actions">
+              <button class="btn btn--primary" onclick="calcBMI()">計算する</button>
+              <button class="btn btn--outline" onclick="resetBMI()">リセット</button>
+            </div>
+
+            <div class="result-panel is-hidden" id="bmiResult" aria-live="polite">
+              <div class="result-panel__label">計算結果</div>
+              <div class="result-panel__grid">
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">BMI値</div>
+                  <div class="result-panel__item-value" id="bmiValue">—</div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">判定</div>
+                  <div class="result-panel__item-value" id="bmiJudge">—</div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">標準体重</div>
+                  <div class="result-panel__item-value" id="bmiStandard">—</div>
+                </div>
+                <div class="result-panel__item">
+                  <div class="result-panel__item-label">標準との差</div>
+                  <div class="result-panel__item-value" id="bmiDiff">—</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ad-placeholder" style="margin:var(--space-8) 0;">広告掲載予定</div>
+
+          <section class="prose">
+            <h2>BMIとは</h2>
+            <p>BMI（Body Mass Index）は体重と身長の関係から肥満度を表す指標です。計算式は <strong>BMI = 体重(kg) ÷ 身長(m)²</strong> です。</p>
+            <table>
+              <thead><tr><th>BMI値</th><th>判定</th></tr></thead>
+              <tbody>
+                <tr><td>18.5未満</td><td>低体重（痩せ型）</td></tr>
+                <tr><td>18.5〜25未満</td><td>普通体重</td></tr>
+                <tr><td>25〜30未満</td><td>肥満（1度）</td></tr>
+                <tr><td>30〜35未満</td><td>肥満（2度）</td></tr>
+                <tr><td>35〜40未満</td><td>肥満（3度）</td></tr>
+                <tr><td>40以上</td><td>肥満（4度）</td></tr>
+              </tbody>
+            </table>
+            <p>標準体重はBMI=22を基準に計算します（<strong>身長(m)² × 22</strong>）。BMIはあくまで目安の指標です。筋肉量や体型によって異なりますので、詳しくは医療機関にご相談ください。</p>
+          </section>
+
+          <div class="related-links" style="margin-top:var(--space-8);">
+            <div class="related-links__title">関連ツール</div>
+            <div class="related-links__grid">
+              <a href="/tools/age.html" class="tool-card">
+                <div class="tool-card__category">🏠 生活</div>
+                <div class="tool-card__title">年齢計算ツール</div>
+                <p class="tool-card__excerpt">生年月日から今日の年齢を即計算。</p>
+              </a>
+              <a href="/tools/wareki.html" class="tool-card">
+                <div class="tool-card__category">🏠 生活</div>
+                <div class="tool-card__title">和暦・西暦変換ツール</div>
+                <p class="tool-card__excerpt">令和・平成・昭和を即変換。</p>
+              </a>
+            </div>
+          </div>
+
+          <div class="ad-placeholder" style="margin:var(--space-8) 0;">広告掲載予定</div>
+        </div>
+
+        <aside class="sidebar-sticky" aria-label="サイドバー">
+          <div class="ad-placeholder" style="min-height:400px;">広告掲載予定</div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([{ label: '生活', href: '/life/' }, { label: 'BMI計算' }]);
+    ['height','weight'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', e => { if(e.key==='Enter') calcBMI(); });
+    });
+  });
+
+  function calcBMI() {
+    const h = parseFloat(document.getElementById('height').value);
+    const w = parseFloat(document.getElementById('weight').value);
+    const err = document.getElementById('bmiError');
+    err.textContent = '';
+    if (isNaN(h) || isNaN(w)) { err.textContent = '身長と体重を入力してください'; return; }
+    if (h < 50 || h > 250) { err.textContent = '身長は50〜250cmの範囲で入力してください'; return; }
+    if (w < 1 || w > 300)  { err.textContent = '体重は1〜300kgの範囲で入力してください'; return; }
+
+    const hm  = h / 100;
+    const bmi = w / (hm * hm);
+    const std = hm * hm * 22;
+    const diff= w - std;
+
+    let judge = '', color = '';
+    if      (bmi < 18.5) { judge = '低体重（痩せ型）'; color = 'var(--color-accent-2)'; }
+    else if (bmi < 25)   { judge = '普通体重 ✓';       color = 'var(--color-success)'; }
+    else if (bmi < 30)   { judge = '肥満（1度）';       color = 'var(--color-warning)'; }
+    else if (bmi < 35)   { judge = '肥満（2度）';       color = 'var(--color-error)'; }
+    else if (bmi < 40)   { judge = '肥満（3度）';       color = 'var(--color-error)'; }
+    else                  { judge = '肥満（4度）';       color = 'var(--color-error)'; }
+
+    document.getElementById('bmiValue').textContent    = bmi.toFixed(1);
+    document.getElementById('bmiJudge').textContent    = judge;
+    document.getElementById('bmiJudge').style.color    = color;
+    document.getElementById('bmiStandard').textContent = `${std.toFixed(1)} kg`;
+    document.getElementById('bmiDiff').textContent     = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} kg`;
+    document.getElementById('bmiResult').classList.remove('is-hidden');
+
+    if (window.DragonTools) DragonTools.gtag_event('tool_submit', { tool_slug: 'bmi', category: 'life' });
+  }
+
+  function resetBMI() {
+    document.getElementById('height').value = '';
+    document.getElementById('weight').value = '';
+    document.getElementById('bmiResult').classList.add('is-hidden');
+    document.getElementById('bmiError').textContent = '';
+  }
+  </script>
+</body>
+</html>

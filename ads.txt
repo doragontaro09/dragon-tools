@@ -1,0 +1,14 @@
+# Dragon Tools ads.txt
+# AdSenseのパブリッシャーIDを取得後、以下の行を書き換えてください
+# 書き換え前: google.com, pub-XXXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# 書き換え後: google.com, pub-【あなたのID】, DIRECT, f08c47fec0942fa0
+
+# ── Google AdSense ──
+# google.com, pub-XXXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+
+# ── 参考: ads.txt 設定手順 ──
+# 1. Google AdSense にログイン
+# 2. アカウント → アカウント情報 → パブリッシャーID をコピー (ca-pub-XXXXXXXXX)
+# 3. 上記の XXXXXXXXXXXXXXXXX 部分を置き換え
+# 4. コメント行 (#) を削除してから本番サーバーにアップロード
+# 5. https://example.com/ads.txt にアクセスして確認

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>青果POPジェネレーター — 印刷できる値札をその場で作成 | Dragon Tools</title>
+  <meta name="description" content="商品名・産地・価格を入力するだけで印刷できる青果POPを即生成。スーパー・八百屋の値札作りに。登録不要・無料。">
+  <link rel="canonical" href="https://example.com/tools/pop-generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="青果POPジェネレーター | Dragon Tools">
+  <meta property="og:description" content="商品名・産地・価格を入れるだけで印刷できる青果POPを即生成。無料。">
+  <meta property="og:url" content="https://example.com/tools/pop-generator/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <style>
+    @media print {
+      body > *:not(main) { display: none !important; }
+      .site-main > * > *:not(.pop-print-area) { display: none !important; }
+      .pop-print-area { display: block !important; }
+      #popPreview { width: 200mm; height: 120mm; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-layout page-layout--sidebar">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🏪 スーパー業務</div>
+            <h1 class="page-hero__title">青果POPジェネレーター</h1>
+            <p class="page-hero__desc">商品名・産地・価格を入力するだけで、そのまま印刷できる青果値札POPを即生成。スーパー・八百屋の現場で使えます。</p>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr;gap:var(--space-6);margin-top:var(--space-6);">
+
+            <!-- フォーム -->
+            <div class="tool-form-card">
+              <div class="tool-form-card__title">🥬 POP情報を入力</div>
+
+              <div class="form-group">
+                <label class="label" for="pop-name">商品名</label>
+                <input class="input" type="text" id="pop-name" placeholder="例: トマト" maxlength="20" aria-required="true">
+              </div>
+              <div class="form-group">
+                <label class="label" for="pop-origin">産地（任意）</label>
+                <input class="input" type="text" id="pop-origin" placeholder="例: 熊本" maxlength="15">
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+                <div class="form-group">
+                  <label class="label" for="pop-price">価格</label>
+                  <input class="input" type="number" id="pop-price" placeholder="例: 198" min="0">
+                </div>
+                <div class="form-group">
+                  <label class="label" for="pop-unit">単位</label>
+                  <select class="input" id="pop-unit">
+                    <option value="円">円</option>
+                    <option value="円(税込)">円(税込)</option>
+                    <option value="円/袋">円/袋</option>
+                    <option value="円/本">円/本</option>
+                    <option value="円/個">円/個</option>
+                    <option value="円/kg">円/kg</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="label" for="pop-color">カラーテーマ</label>
+                <select class="input" id="pop-color">
+                  <option value="red">赤（定番）</option>
+                  <option value="green">緑（野菜向け）</option>
+                  <option value="orange">オレンジ（果物向け）</option>
+                  <option value="blue">青（鮮魚向け）</option>
+                  <option value="yellow">黄（特売向け）</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex-direction:row;align-items:center;gap:var(--space-3);">
+                <input type="checkbox" id="pop-tax" checked style="width:18px;height:18px;accent-color:var(--color-primary);">
+                <label for="pop-tax" class="label" style="margin:0;cursor:pointer;">税込表示を追加</label>
+              </div>
+
+              <div class="tool-actions">
+                <button class="btn btn--primary" onclick="POPTool.renderPOP()">POP生成</button>
+                <button class="btn btn--outline" onclick="POPTool.resetPOP()">リセット</button>
+              </div>
+            </div>
+
+            <!-- プレビュー -->
+            <div>
+              <div style="font-size:var(--text-sm);color:var(--color-text-3);margin-bottom:var(--space-3);">📄 プレビュー</div>
+              <div class="pop-print-area">
+                <div class="pop-preview" id="popPreview" style="box-shadow:var(--shadow-lg);">
+                  <span style="color:#ccc;font-size:1rem;">プレビューがここに表示されます</span>
+                </div>
+              </div>
+              <div class="tool-actions is-hidden" id="popActions" style="margin-top:var(--space-4);">
+                <button class="btn btn--primary" onclick="POPTool.printPOP()">🖨️ 印刷する</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-mid-content" style="margin:var(--space-8) 0;" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <section class="prose">
+            <h2>使い方</h2>
+            <p>商品名・産地・価格を入力して「POP生成」ボタンを押すと、プレビューが表示されます。「印刷する」ボタンでブラウザの印刷ダイアログが開きます。A4用紙横向きでの印刷を推奨します。</p>
+            <h3>印刷のコツ</h3>
+            <p>印刷設定で「背景のグラフィック」を有効にすると、カラー背景がきれいに印刷されます。またA4用紙の場合、用紙の向きを「横」に設定すると見栄えが良くなります。</p>
+          </section>
+
+          <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" style="margin:var(--space-8) 0;" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+        </div>
+
+        <aside class="sidebar-sticky" aria-label="サイドバー">
+          <div class="ad-slot ad-slot--sidebar" id="ad-sidebar-desktop" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script src="/assets/js/tool-modules/pop-generator.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([
+      { label: 'スーパー業務', href: '/supermarket/' },
+      { label: '青果POPジェネレーター' },
+    ]);
+    DragonTools.injectSoftwareAppLD(
+      '青果POPジェネレーター',
+      '商品名・産地・価格を入力して印刷できる青果値札POPを即生成',
+      'https://example.com/tools/pop-generator/'
+    );
+  });
+  </script>
+</body>
+</html>

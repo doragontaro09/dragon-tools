@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スーパー業務ツール一覧 — POP生成・発注量・PI値 | Dragon Tools</title>
+  <meta name="description" content="青果POP生成・旬カレンダー・発注量計算・PI値・歩留まり計算など、スーパー業務に特化したツール集。登録不要・無料。">
+  <link rel="canonical" href="https://example.com/supermarket/">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず"><ol class="breadcrumb" id="breadcrumb"></ol></nav>
+      <div class="page-hero">
+        <div class="page-hero__category">🏪 スーパー業務</div>
+        <h1 class="page-hero__title">スーパー業務ツール</h1>
+        <p class="page-hero__desc">青果POP生成・旬カレンダー・発注量計算など、スーパーの現場で使えるツール集。競合が少ないジャンルの独自ツール。</p>
+      </div>
+      <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告"><span class="ad-slot__placeholder" aria-hidden="true">広告</span></div>
+      <section class="section--sm">
+        <div class="card-grid card-grid--3" id="toolsGrid"></div>
+      </section>
+      <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" style="margin:var(--space-8) 0;" aria-label="広告"><span class="ad-slot__placeholder" aria-hidden="true">広告</span></div>
+    </div>
+  </main>
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    DragonTools.renderBreadcrumb([{ label: 'スーパー業務', href: '/supermarket/' }]);
+    const tools = await DragonTools.fetchJSON('/data/tools/index.json') || [];
+    const filtered = tools.filter(t => t.category === 'supermarket');
+    const grid = document.getElementById('toolsGrid');
+    grid.innerHTML = filtered.length ? filtered.map(t => `
+      <a href="/tools/${t.slug}/" class="tool-card">
+        <div class="tool-card__category">${t.category}</div>
+        <div class="tool-card__title">${t.title}</div>
+        <p class="tool-card__excerpt">${t.excerpt}</p>
+        <div class="tool-card__tags">${(t.tags||[]).map(tag=>`<span class="tag-chip">${tag}</span>`).join('')}</div>
+      </a>
+    `).join('') : '<div class="empty-state"><div class="empty-state__icon">🏪</div><div class="empty-state__title">ツールは準備中です</div><div class="empty-state__desc">近日公開予定</div></div>';
+  });
+  </script>
+</body>
+</html>

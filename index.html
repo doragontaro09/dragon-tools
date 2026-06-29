@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dragon Tools — ゲーム・仕事・生活で使える便利ツール集</title>
+  <meta name="description" content="スーファミチェッカー・粗利計算・青果POP生成など、ゲームから仕事・生活まで使える無料Webツール集。登録不要ですぐ使えます。">
+  <link rel="canonical" href="https://example.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dragon Tools — ゲーム・仕事・生活で使える便利ツール集">
+  <meta property="og:description" content="スーファミチェッカー・粗利計算・青果POP生成など無料Webツール集">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Dragon Tools",
+    "url": "https://example.com",
+    "description": "ゲーム・仕事・生活で使える便利ツール集",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://example.com/search/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ═══ HEADER ═══ -->
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <!-- ═══ SEARCH OVERLAY ═══ -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…" aria-label="検索キーワード">
+        <button onclick="closeSearch()" aria-label="検索を閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults" role="listbox"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__eyebrow">🐉 Dragon Tools</div>
+        <h1 class="hero__title">
+          ゲームも、仕事も、生活も。<br>
+          <span class="text-gradient">必要なツールがここに。</span>
+        </h1>
+        <p class="hero__subtitle">
+          スーファミコンプリートチェッカーから粗利計算・青果POP生成まで、<br>
+          登録不要・完全無料で使えるWebツール集です。
+        </p>
+        <div class="hero__actions">
+          <a href="/games/" class="btn btn--primary btn--lg">🎮 ゲームツールを見る</a>
+          <a href="/excel-tools/" class="btn btn--outline btn--lg">📊 Excelツールを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ AD SLOT: TOP BANNER ═══ -->
+    <div class="container">
+      <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+        <!-- AdSense: ad-top-banner slot -->
+        <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+      </div>
+    </div>
+
+    <!-- ═══ STATS ═══ -->
+    <section class="section--sm">
+      <div class="container">
+        <div class="home-stats">
+          <div class="home-stat">
+            <span class="home-stat__value" id="stat-tools">—</span>
+            <span class="home-stat__label">無料ツール数</span>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat__value">5</span>
+            <span class="home-stat__label">カテゴリ</span>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat__value">1447</span>
+            <span class="home-stat__label">SFCタイトル収録</span>
+          </div>
+          <div class="home-stat">
+            <span class="home-stat__value">0円</span>
+            <span class="home-stat__label">登録・利用料</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CATEGORIES ═══ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__eyebrow">カテゴリ</div>
+          <h2 class="section-head__title">何を探していますか？</h2>
+        </div>
+        <div class="card-grid card-grid--5" id="categoryGrid">
+          <!-- JS で描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ POPULAR TOOLS ═══ -->
+    <section class="section" style="background:rgba(124,58,237,0.04);border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__eyebrow">人気ツール</div>
+          <h2 class="section-head__title">よく使われているツール</h2>
+        </div>
+        <div class="card-grid card-grid--4" id="popularToolsGrid">
+          <!-- JS で描画 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ AD SLOT: MID CONTENT ═══ -->
+    <div class="container" style="padding-top:var(--space-8);">
+      <div class="ad-slot ad-slot--banner" id="ad-mid-content" aria-label="広告">
+        <!-- AdSense: ad-mid-content slot -->
+        <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+      </div>
+    </div>
+
+    <!-- ═══ LATEST ARTICLES ═══ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__eyebrow">記事</div>
+          <h2 class="section-head__title">新着記事</h2>
+        </div>
+        <div class="card-grid card-grid--3" id="articlesGrid">
+          <!-- JS で描画 -->
+        </div>
+        <div class="text-center mt-8">
+          <a href="/articles/" class="btn btn--outline">記事一覧を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ RANKING PREVIEW ═══ -->
+    <section class="section" style="background:rgba(124,58,237,0.04);border-top:1px solid var(--color-border);">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__eyebrow">ランキング</div>
+          <h2 class="section-head__title">SFC RPGおすすめTOP5</h2>
+        </div>
+        <div id="rankingPreview">
+          <!-- JS で描画 -->
+        </div>
+        <div class="text-center mt-8">
+          <a href="/rankings/sfc-rpg-ranking/" class="btn btn--outline">全ランキングを見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ AD SLOT: BOTTOM BANNER ═══ -->
+    <div class="container" style="padding:var(--space-8) 0;">
+      <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" aria-label="広告">
+        <!-- AdSense: ad-bottom-banner slot -->
+        <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  async function initHome() {
+    // Categories
+    const cats = await DragonTools.fetchJSON('/data/categories.json') || [];
+    const catGrid = document.getElementById('categoryGrid');
+    if (catGrid && cats.length) {
+      catGrid.innerHTML = cats.map(c => `
+        <a href="/${c.slug}/" class="category-card" style="--cat-color:${c.color}">
+          <div class="category-card__icon" aria-hidden="true">${c.icon}</div>
+          <div class="category-card__name">${c.name}</div>
+          <p class="category-card__desc">${c.description}</p>
+          <div class="category-card__arrow">見る <span aria-hidden="true">→</span></div>
+        </a>
+      `).join('');
+    }
+
+    // Popular tools
+    const tools = await DragonTools.fetchJSON('/data/tools/index.json') || [];
+    const toolsGrid = document.getElementById('popularToolsGrid');
+    if (toolsGrid && tools.length) {
+      document.getElementById('stat-tools').textContent = tools.length + '+';
+      toolsGrid.innerHTML = tools.map(t => `
+        <a href="/tools/${t.slug}/" class="tool-card" onclick="DragonTools.gtag_event('related_tool_click',{source_slug:'home',target_slug:'${t.slug}',section:'popular'})">
+          <div class="tool-card__category">${t.category}</div>
+          <div class="tool-card__title">${t.title}</div>
+          <p class="tool-card__excerpt">${t.excerpt}</p>
+          <div class="tool-card__tags">${(t.tags||[]).slice(0,3).map(tag=>`<span class="tag-chip">${tag}</span>`).join('')}</div>
+        </a>
+      `).join('');
+    }
+
+    // Articles
+    const articles = await DragonTools.fetchJSON('/data/articles/index.json') || [];
+    const artGrid = document.getElementById('articlesGrid');
+    if (artGrid && articles.length) {
+      artGrid.innerHTML = articles.slice(0, 6).map(a => `
+        <a href="/articles/${a.slug}/" class="article-card">
+          <div class="article-card__date">${a.publishedAt}</div>
+          <div class="article-card__title">${a.title}</div>
+          <p class="article-card__summary">${a.summary}</p>
+        </a>
+      `).join('');
+    }
+
+    // Ranking preview
+    const ranking = await DragonTools.fetchJSON('/data/rankings/sfc-rpg-ranking.json');
+    const rankEl = document.getElementById('rankingPreview');
+    if (rankEl && ranking) {
+      rankEl.innerHTML = `<div style="display:flex;flex-direction:column;gap:var(--space-3);">` +
+        ranking.items.slice(0, 5).map((item, i) => `
+          <div class="ranking-card" onclick="DragonTools.gtag_event('ranking_click',{ranking_slug:'sfc-rpg-ranking',item_slug:'${item.id}',position:${i+1}})">
+            <div class="ranking-card__rank ranking-card__rank--${i+1}">${i+1}</div>
+            <div class="flex-1">
+              <div class="ranking-card__title">${item.title}</div>
+              <div class="ranking-card__maker">${item.maker}</div>
+              <div class="ranking-card__reason">${item.reason}</div>
+            </div>
+            <div class="ranking-card__score">${item.score}</div>
+          </div>
+        `).join('') +
+      '</div>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initHome);
+  </script>
+</body>
+</html>

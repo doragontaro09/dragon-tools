@@ -1,0 +1,12 @@
+# Dragon Tools robots.txt
+# https://example.com を実際のドメインに変更してください
+
+User-agent: *
+Allow: /
+
+# 管理・開発用ファイルはクロール除外
+Disallow: /.github/
+Disallow: /node_modules/
+
+# サイトマップ
+Sitemap: https://example.com/sitemap.xml

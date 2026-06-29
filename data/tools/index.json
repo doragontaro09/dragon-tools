@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "gross-profit-calculator",
+    "category": "excel-tools",
+    "title": "粗利率計算ツール",
+    "excerpt": "売価・原価から粗利率と利益額を即時計算。価格設定や値下げ判断に。",
+    "tags": ["粗利", "利益率", "価格設定", "原価"],
+    "updatedAt": "2026-06-29",
+    "relatedArticles": ["adsense-review-checklist"],
+    "relatedTools": ["age-calculator"]
+  },
+  {
+    "slug": "age-calculator",
+    "category": "life",
+    "title": "年齢計算ツール",
+    "excerpt": "生年月日を入力するだけで今日の年齢を即計算。学年・干支・星座も表示。",
+    "tags": ["年齢", "生年月日", "学年", "干支"],
+    "updatedAt": "2026-06-29",
+    "relatedArticles": [],
+    "relatedTools": ["gross-profit-calculator"]
+  },
+  {
+    "slug": "pop-generator",
+    "category": "supermarket",
+    "title": "青果POPジェネレーター",
+    "excerpt": "商品名・産地・価格を入力するだけで、印刷できる青果POPを即生成。",
+    "tags": ["POP", "青果", "スーパー", "値札"],
+    "updatedAt": "2026-06-29",
+    "relatedArticles": [],
+    "relatedTools": []
+  }
+]

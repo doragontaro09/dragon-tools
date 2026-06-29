@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "games",
+    "name": "ゲーム",
+    "description": "レトロゲームの所持管理・発売日・ランキング・プレミア価格まで。SFC・PS・64など機種別チェッカーを揃えています。",
+    "icon": "🎮",
+    "priority": 1,
+    "color": "#7c3aed"
+  },
+  {
+    "slug": "excel-tools",
+    "name": "Excelツール",
+    "description": "粗利計算・棚卸・利益率・勤務表など、仕事で毎日使う計算をWebで即解決。Excel不要で使えます。",
+    "icon": "📊",
+    "priority": 2,
+    "color": "#0891b2"
+  },
+  {
+    "slug": "supermarket",
+    "name": "スーパー業務",
+    "description": "青果POP生成・旬カレンダー・発注量計算・PI値・歩留まり計算など、スーパー業務に特化したツール集。",
+    "icon": "🏪",
+    "priority": 3,
+    "color": "#16a34a"
+  },
+  {
+    "slug": "life",
+    "name": "生活",
+    "description": "年齢計算・和暦西暦変換・BMI・手取り試算・家計シミュレーションなど、毎日の生活で使える計算ツール。",
+    "icon": "🏠",
+    "priority": 4,
+    "color": "#ea580c"
+  },
+  {
+    "slug": "ai",
+    "name": "AI",
+    "description": "プロンプト生成・敬語変換・メール作成・要約など、AIを活用した文章・業務効率化ツール。",
+    "icon": "✨",
+    "priority": 5,
+    "color": "#db2777"
+  }
+]

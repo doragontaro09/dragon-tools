@@ -1,0 +1,24 @@
+{
+  "siteName": "Dragon Tools",
+  "baseUrl": "https://example.com",
+  "defaultMeta": {
+    "titleSuffix": " | Dragon Tools",
+    "description": "ゲーム・仕事・生活で使える便利ツール集。スーファミチェッカー、粗利計算、青果POP生成など無料で使えます。",
+    "ogImage": "/assets/og/default.png",
+    "robots": "index,follow"
+  },
+  "adSlots": {
+    "topBanner": true,
+    "midContent": true,
+    "bottomBanner": true,
+    "sidebarDesktop": true,
+    "anchorAutoAds": true
+  },
+  "nav": [
+    { "label": "ゲーム", "href": "/games/", "icon": "gamepad" },
+    { "label": "Excelツール", "href": "/excel-tools/", "icon": "table" },
+    { "label": "スーパー業務", "href": "/supermarket/", "icon": "store" },
+    { "label": "生活", "href": "/life/", "icon": "home" },
+    { "label": "AI", "href": "/ai/", "icon": "sparkles" }
+  ]
+}

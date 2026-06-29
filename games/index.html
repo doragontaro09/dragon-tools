@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ゲームツール一覧 — 機種別チェッカー・ランキング | Dragon Tools</title>
+  <meta name="description" content="スーファミ・PS・64など機種別のゲームコンプリートチェッカー。所持管理・発売日・プレミア価格・ランキングを一覧で確認できます。">
+  <link rel="canonical" href="https://example.com/games/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ゲームツール一覧 | Dragon Tools">
+  <meta property="og:description" content="機種別ゲームチェッカー・所持管理・ランキング">
+  <meta property="og:url" content="https://example.com/games/">
+  <meta property="og:image" content="https://example.com/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb"></ol>
+      </nav>
+
+      <div class="page-hero">
+        <div class="page-hero__category">🎮 ゲーム</div>
+        <h1 class="page-hero__title">ゲームツール</h1>
+        <p class="page-hero__desc">
+          機種別コンプリートチェッカー・ランキング・プレミア価格情報。<br>
+          レトロゲームコレクターに役立つツールを揃えています。
+        </p>
+      </div>
+
+      <!-- AD: TOP -->
+      <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+        <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+      </div>
+
+      <!-- 機種別チェッカー -->
+      <section class="section--sm">
+        <div class="section-head">
+          <div class="section-head__eyebrow">機種別チェッカー</div>
+          <h2 class="section-head__title">所持管理ツール</h2>
+        </div>
+        <div class="card-grid card-grid--3" id="checkerGrid">
+          <!-- JS で描画 -->
+        </div>
+      </section>
+
+      <!-- ランキング -->
+      <section class="section--sm">
+        <hr class="divider">
+        <div class="section-head">
+          <div class="section-head__eyebrow">ランキング</div>
+          <h2 class="section-head__title">おすすめ・人気ランキング</h2>
+        </div>
+        <div class="card-grid card-grid--3" id="rankingGrid">
+          <a href="/rankings/sfc-rpg-ranking/" class="tool-card">
+            <div class="tool-card__category">🎮 SFC</div>
+            <div class="tool-card__title">SFC RPGおすすめランキング TOP20</div>
+            <p class="tool-card__excerpt">スーファミの名作RPGを知名度・再プレイ性・希少性で独自ランキング。</p>
+            <div class="tool-card__tags"><span class="tag-chip">RPG</span><span class="tag-chip">おすすめ</span><span class="tag-chip">コレクター</span></div>
+          </a>
+        </div>
+      </section>
+
+      <!-- AD: BOTTOM -->
+      <div class="ad-slot ad-slot--banner" id="ad-bottom-banner" style="margin:var(--space-8) 0;" aria-label="広告">
+        <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+      </div>
+
+      <!-- 関連記事 -->
+      <section class="section--sm">
+        <div class="related-links">
+          <div class="related-links__title">関連記事</div>
+          <div class="related-links__grid" id="relatedArticles"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  const CHECKERS = [
+    { slug: 'sfc-checker', platform: 'SFC', label: 'スーパーファミコン', count: 1447, icon: '🎮', href: '/tools/sfc-checker/', available: true },
+    { slug: 'ps1-checker', platform: 'PS1', label: 'プレイステーション', count: 3000, icon: '🎮', href: '#', available: false },
+    { slug: 'n64-checker', platform: 'N64', label: 'ニンテンドー64', count: 206, icon: '🎮', href: '#', available: false },
+    { slug: 'gba-checker', platform: 'GBA', label: 'ゲームボーイアドバンス', count: 800, icon: '🎮', href: '#', available: false },
+    { slug: 'ds-checker',  platform: 'DS',  label: 'ニンテンドーDS', count: 1200, icon: '🎮', href: '#', available: false },
+    { slug: 'switch-checker', platform: 'Switch', label: 'ニンテンドースイッチ', count: 2000, icon: '🎮', href: '#', available: false },
+  ];
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    DragonTools.renderBreadcrumb([{ label: 'ゲーム', href: '/games/' }]);
+
+    const grid = document.getElementById('checkerGrid');
+    grid.innerHTML = CHECKERS.map(c => `
+      <a href="${c.href}" class="tool-card" ${!c.available ? 'aria-disabled="true" style="opacity:0.5;pointer-events:none;"' : ''}>
+        <div class="tool-card__category">${c.platform}</div>
+        <div class="tool-card__title">${c.label} コンプリートチェッカー</div>
+        <p class="tool-card__excerpt">${c.label}の全${c.count.toLocaleString()}タイトルを所持管理。ジャンル・発売日でフィルタ・ソート可能。</p>
+        <div class="tool-card__tags">
+          <span class="tag-chip">所持管理</span>
+          <span class="tag-chip">${c.count.toLocaleString()}タイトル</span>
+          ${!c.available ? '<span class="tag-chip" style="color:var(--color-warning)">準備中</span>' : '<span class="tag-chip" style="color:var(--color-success)">公開中</span>'}
+        </div>
+      </a>
+    `).join('');
+
+    // Related articles
+    const articles = await DragonTools.fetchJSON('/data/articles/index.json') || [];
+    const gameArticles = articles.filter(a => a.category === 'games').slice(0, 4);
+    const relEl = document.getElementById('relatedArticles');
+    if (relEl) {
+      relEl.innerHTML = gameArticles.map(a => `
+        <a href="/articles/${a.slug}/" class="article-card">
+          <div class="article-card__date">${a.publishedAt}</div>
+          <div class="article-card__title">${a.title}</div>
+          <p class="article-card__summary">${a.summary}</p>
+        </a>
+      `).join('') || '<p style="color:var(--color-text-3);font-size:var(--text-sm);">記事はまもなく公開予定です</p>';
+    }
+  });
+  </script>
+</body>
+</html>

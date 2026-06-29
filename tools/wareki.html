@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>和暦・西暦変換ツール — 令和・平成・昭和・大正・明治 | Dragon Tools</title>
+  <meta name="description" content="和暦と西暦を即変換。令和・平成・昭和・大正・明治に対応。早見表付き。登録不要・無料。">
+  <link rel="canonical" href="https://dragon-tools.pages.dev/tools/wareki.html">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+    <div class="search-box">
+      <div class="search-box__input-row">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…">
+        <button onclick="closeSearch()" aria-label="閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="search-box__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず"><ol class="breadcrumb" id="breadcrumb"></ol></nav>
+      <div class="page-layout page-layout--sidebar">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🏠 生活</div>
+            <h1 class="page-hero__title">和暦・西暦変換ツール</h1>
+            <p class="page-hero__desc">令和・平成・昭和・大正・明治と西暦を即変換。早見表付き。</p>
+          </div>
+
+          <div class="ad-placeholder" style="margin-bottom:var(--space-6);">広告掲載予定</div>
+
+          <!-- 西暦→和暦 -->
+          <div class="tool-form-card" style="margin-bottom:var(--space-6);">
+            <div class="tool-form-card__title">📅 西暦 → 和暦</div>
+            <div class="form-group">
+              <label class="label" for="seireki">西暦（年）</label>
+              <input class="input" type="number" id="seireki" placeholder="例: 1989" min="1868" max="2100">
+            </div>
+            <div class="tool-actions">
+              <button class="btn btn--primary" onclick="convToWareki()">変換する</button>
+            </div>
+            <div class="result-panel is-hidden" id="wareki-result" aria-live="polite">
+              <div class="result-panel__label">変換結果</div>
+              <div class="result-panel__value" id="wareki-out"></div>
+            </div>
+          </div>
+
+          <!-- 和暦→西暦 -->
+          <div class="tool-form-card">
+            <div class="tool-form-card__title">📅 和暦 → 西暦</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);">
+              <div class="form-group">
+                <label class="label" for="era">元号</label>
+                <select class="input" id="era">
+                  <option value="reiwa">令和</option>
+                  <option value="heisei">平成</option>
+                  <option value="showa">昭和</option>
+                  <option value="taisho">大正</option>
+                  <option value="meiji">明治</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="label" for="wareki-year">年</label>
+                <input class="input" type="number" id="wareki-year" placeholder="例: 1" min="1" max="99">
+              </div>
+            </div>
+            <div class="tool-actions">
+              <button class="btn btn--primary" onclick="convToSeireki()">変換する</button>
+            </div>
+            <div class="result-panel is-hidden" id="seireki-result" aria-live="polite">
+              <div class="result-panel__label">変換結果</div>
+              <div class="result-panel__value" id="seireki-out"></div>
+            </div>
+          </div>
+
+          <div class="ad-placeholder" style="margin:var(--space-8) 0;">広告掲載予定</div>
+
+          <!-- 早見表 -->
+          <section class="prose">
+            <h2>和暦・西暦 早見表</h2>
+            <table>
+              <thead><tr><th>元号</th><th>期間（西暦）</th><th>備考</th></tr></thead>
+              <tbody>
+                <tr><td>令和（れいわ）</td><td>2019年〜現在</td><td>5月1日〜（令和元年）</td></tr>
+                <tr><td>平成（へいせい）</td><td>1989〜2019年</td><td>1月8日〜4月30日</td></tr>
+                <tr><td>昭和（しょうわ）</td><td>1926〜1989年</td><td>12月25日〜1月7日</td></tr>
+                <tr><td>大正（たいしょう）</td><td>1912〜1926年</td><td>7月30日〜12月24日</td></tr>
+                <tr><td>明治（めいじ）</td><td>1868〜1912年</td><td>〜7月29日</td></tr>
+              </tbody>
+            </table>
+            <h3>計算方法</h3>
+            <p>令和 = 西暦 − 2018、平成 = 西暦 − 1988、昭和 = 西暦 − 1925、大正 = 西暦 − 1911、明治 = 西暦 − 1867 で計算できます。</p>
+          </section>
+
+          <div class="ad-placeholder" style="margin:var(--space-8) 0;">広告掲載予定</div>
+        </div>
+
+        <aside class="sidebar-sticky" aria-label="サイドバー">
+          <div class="ad-placeholder" style="min-height:400px;">広告掲載予定</div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/js/app.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  const ERAS = {
+    reiwa:  { name: '令和', start: 2019, month: 5,  day: 1  },
+    heisei: { name: '平成', start: 1989, month: 1,  day: 8  },
+    showa:  { name: '昭和', start: 1926, month: 12, day: 25 },
+    taisho: { name: '大正', start: 1912, month: 7,  day: 30 },
+    meiji:  { name: '明治', start: 1868, month: 1,  day: 25 },
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    DragonTools.renderBreadcrumb([{ label: '生活', href: '/life/' }, { label: '和暦西暦変換' }]);
+    document.getElementById('seireki').addEventListener('keydown', e => { if(e.key==='Enter') convToWareki(); });
+    document.getElementById('wareki-year').addEventListener('keydown', e => { if(e.key==='Enter') convToSeireki(); });
+  });
+
+  function convToWareki() {
+    const y = parseInt(document.getElementById('seireki').value);
+    if (isNaN(y) || y < 1868 || y > 2100) { DragonTools.showToast('1868〜2100の西暦を入力してください'); return; }
+    let results = [];
+    if (y >= 2019) results.push(`令和${y - 2018}年`);
+    if (y >= 1989 && y <= 2019) results.push(`平成${y - 1988}年`);
+    if (y === 1989) results.push('（平成元年は1月8日〜）');
+    if (y >= 1926 && y <= 1989) results.push(`昭和${y - 1925}年`);
+    if (y >= 1912 && y <= 1926) results.push(`大正${y - 1911}年`);
+    if (y >= 1868 && y <= 1912) results.push(`明治${y - 1867}年`);
+    document.getElementById('wareki-out').textContent = results.join(' / ');
+    document.getElementById('wareki-result').classList.remove('is-hidden');
+    if (window.DragonTools) DragonTools.gtag_event('tool_submit', { tool_slug: 'wareki', category: 'life' });
+  }
+
+  function convToSeireki() {
+    const era = document.getElementById('era').value;
+    const n   = parseInt(document.getElementById('wareki-year').value);
+    if (isNaN(n) || n < 1) { DragonTools.showToast('年を入力してください'); return; }
+    const e = ERAS[era];
+    const y = e.start + n - 1;
+    document.getElementById('seireki-out').textContent = `西暦 ${y} 年（${e.name}${n}年）`;
+    document.getElementById('seireki-result').classList.remove('is-hidden');
+    if (window.DragonTools) DragonTools.gtag_event('tool_submit', { tool_slug: 'wareki', category: 'life' });
+  }
+  </script>
+</body>
+</html>
