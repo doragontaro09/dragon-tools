@@ -41,7 +41,7 @@
 
     /* Header */
     .header { position: sticky; top: 0; z-index: 100; background: rgba(10,6,18,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 16px; }
-    .header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 12px; height: 56px; flex-wrap: wrap; }
+    .header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; gap: 12px; min-height: 56px; flex-wrap: wrap; }
     .logo { font-size: 1.1rem; font-weight: 800; background: linear-gradient(90deg, var(--primary-l), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; white-space: nowrap; }
     .header-title { font-size: 0.85rem; color: var(--text2); white-space: nowrap; }
     .header-spacer { flex: 1; }
@@ -65,7 +65,7 @@
     .search-input:focus { border-color: var(--primary-l); }
     .search-input::placeholder { color: var(--text3); }
     .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
-    .select-filter { background: rgba(255,255,255,0.06); border: 1px solid var(--border-a); border-radius: var(--radius); padding: 8px 10px; color: var(--text2); font-size: 0.85rem; outline: none; cursor: pointer; }
+    .select-filter { background: rgba(255,255,255,0.06); border: 1px solid var(--border-a); border-radius: var(--radius); padding: 8px 10px; color: var(--text2); font-size: 0.85rem; outline: none; cursor: pointer; min-width: 0; max-width: 100%; }
     .select-filter:focus { border-color: var(--primary-l); }
     .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius); font-size: 0.82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; white-space: nowrap; }
     .btn-primary { background: var(--primary); color: #fff; }

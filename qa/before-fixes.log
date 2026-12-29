@@ -1,0 +1,58 @@
+FAIL search-ui:/articles/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/articles/chrono-vs-ff6/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/articles/n64-mario64/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/makers/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/genres/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/years/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/games/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/games/sfc-0281/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/makers/任天堂/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc/years/1995/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/about/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/privacy/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/contact/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/terms | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/game-finder/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/sfc-history/ | page.waitForSelector: Timeout 5000ms exceeded.
+FAIL search-ui:/no-such-page/ | page.waitForSelector: Timeout 5000ms exceeded.
+PASS search-ui:/ai/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/adsense-review-checklist/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/premium-sfc-games | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/recommended-sfc-games | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/excel-tools/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/games/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/life/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/rankings/sfc-rpg-ranking/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/supermarket/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/age-calculator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/age | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/bmi | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/gross-profit-calculator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/pop-generator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/wareki | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+FAIL search-ui:loading-message | page.textContent: Timeout 2000ms exceeded.
+FAIL articles:135件すべて掲載・重複なし | cards=101 unique=101 missing=34
+PASS articles:全リンク200
+FAIL articles:件数表記が135
+FAIL overflow:360px | /articles/recommended-sfc-games +86, /articles/premium-sfc-games +55, /sfc/makers/ビクターインタラクティブソフトウェア-パック-イン-ソフト/ +40, /tools/sfc-checker/ +56
+FAIL overflow:390px | /articles/recommended-sfc-games +56, /articles/premium-sfc-games +25, /sfc/makers/ビクターインタラクティブソフトウェア-パック-イン-ソフト/ +10, /tools/sfc-checker/ +26
+PASS overflow:768px
+PASS overflow:1280px
+FAIL links:/sfc/games/ | /category/article/ 404, /category/tools/ 404
+FAIL links:/sfc/makers/ | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/sfc/genres/ | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/sfc/years/ | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/sfc/makers/?q=任天堂 | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/sfc/genres/?q=RPG | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/sfc/years/?q=1995 | /sfc/ 404, /category/article/ 404, /category/tools/ 404, https://dragon-tools.net/sfc/ 404
+FAIL links:/articles/recommended-sfc-games | undefined 404
+FAIL links:/articles/premium-sfc-games | undefined 404
+PASS asset:参照は1種類でハッシュ一致 | app.3cf98a370d9d.js sha=3cf98a370d9d pages=1782
+PASS asset:immutable | public, max-age=31536000, immutable
+PASS asset:旧URLも200で内容不変 | 200
+PASS csv-name:sfc | sfc-checker-2026-12-29.csv
+FAIL csv-name:gb | sfc-checker-2026-12-29.csv
+FAIL csv-name:n64 | sfc-checker-2026-12-29.csv
+PASS no-pageerror
+TOTAL 24 / 57

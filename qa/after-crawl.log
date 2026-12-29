@@ -1,0 +1,19 @@
+sitemap 1592 uniq sitemap visited 1592 pages 1787
+nav fail 0
+non200 0
+redirected 1
+    ('/articles/template', '/articles/', False)
+overflow>1px 1
+    (0, 980, 980, '/google8fec008c5065f563')
+pageerror 0
+local bad responses 2
+    ('404 /data/n64-prices.json', 1)
+    ('404 /data/gb-prices.json', 1)
+no canonical 2
+    /404
+    /google8fec008c5065f563
+canonical mismatch(sitemap pages) 0
+noindex in sitemap 0
+broken links 0
+broken unique targets 0
+missing fragments 0

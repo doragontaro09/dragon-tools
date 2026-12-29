@@ -107,6 +107,9 @@
 .btn--outline:hover { background: rgba(124,58,237,0.12); }
 .btn--sm { padding: var(--space-2) var(--space-4); font-size: var(--text-xs); }
 .btn--lg { padding: var(--space-4) var(--space-8); font-size: var(--text-lg); }
+@media (max-width: 480px) {
+  .btn--lg { max-width: 100%; white-space: normal; text-align: center; padding-inline: var(--space-4); }
+}
 
 /* ── Inputs ── */
 .input {

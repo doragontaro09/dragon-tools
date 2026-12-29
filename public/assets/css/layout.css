@@ -183,13 +183,13 @@
 /* ── Page layout with optional sidebar ── */
 .page-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   align-items: start;
 }
 @media (min-width: 1024px) {
   .page-layout--sidebar {
-    grid-template-columns: 1fr var(--width-sidebar);
+    grid-template-columns: minmax(0, 1fr) var(--width-sidebar);
   }
 }
 

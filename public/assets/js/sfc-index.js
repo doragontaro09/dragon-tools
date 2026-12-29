@@ -17,6 +17,8 @@
   const DATA_PATH = cfg.dataPath || '/data/games/sfc.json';
   const BASE_PATH = cfg.basePath || '/sfc';
   const BASE_URL = 'https://dragon-tools.net';
+  // パンくずの機種名の行き先（/sfc/ にはページがないためソフト一覧へ）
+  const HUB_PATH = cfg.hubPath || 'games/';
 
   // URLパラメータ取得
   const params = new URLSearchParams(location.search);
@@ -59,7 +61,7 @@
       canonical: `${BASE_URL}${BASE_PATH}/makers/`,
       breadcrumb: [
         { name: 'ホーム', path: '' },
-        { name: `${CONSOLE_SHORT}`, path: `${BASE_PATH.slice(1)}/` },
+        { name: `${CONSOLE_SHORT}`, path: HUB_PATH },
         { name: 'メーカー別一覧' }
       ],
       filterParam: filterValue,
@@ -74,7 +76,7 @@
       canonical: `${BASE_URL}${BASE_PATH}/genres/`,
       breadcrumb: [
         { name: 'ホーム', path: '' },
-        { name: `${CONSOLE_SHORT}`, path: `${BASE_PATH.slice(1)}/` },
+        { name: `${CONSOLE_SHORT}`, path: HUB_PATH },
         { name: 'ジャンル別一覧' }
       ],
       filterParam: filterValue,
@@ -89,7 +91,7 @@
       canonical: `${BASE_URL}${BASE_PATH}/years/`,
       breadcrumb: [
         { name: 'ホーム', path: '' },
-        { name: `${CONSOLE_SHORT}`, path: `${BASE_PATH.slice(1)}/` },
+        { name: `${CONSOLE_SHORT}`, path: HUB_PATH },
         { name: '発売年別一覧' }
       ],
       filterParam: filterValue,
@@ -185,7 +187,7 @@
     const backPath = groupKey === 'maker' ? 'makers' : groupKey === 'genre' ? 'genres' : 'years';
     renderBreadcrumb([
       { name: 'ホーム', path: '' },
-      { name: CONSOLE_SHORT, path: `${BASE_PATH.slice(1)}/` },
+      { name: CONSOLE_SHORT, path: HUB_PATH },
       { name: `${groupLabel}別一覧`, path: `${BASE_PATH.slice(1)}/${backPath}/` },
       { name: filterValue }
     ]);

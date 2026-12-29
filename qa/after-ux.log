@@ -1,0 +1,82 @@
+PASS search:chrono-first | SFCソフト:クロノ・トリガー / 記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:『クロノ・トリガー』は今遊んでも面白い？時間
+PASS search:hit-200 /sfc/games/sfc-0281/
+PASS search:hit-200 /articles/chrono-vs-ff6/
+PASS search:hit-200 /articles/chrono-trigger-masterpiece/
+PASS search:click-navigates | クロノ・トリガー（スーパーファミコン）のレビュー・相場 | Dragon Tools
+INFO q= ｸﾛﾉ･ﾄﾘｶﾞｰ {"n":3,"top":"SFCソフト:クロノ・トリガー / 記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:『クロノ・トリガー』は今遊んでも面白い？時間"}
+INFO q= クロノ･トリガー {"n":3,"top":"SFCソフト:クロノ・トリガー / 記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:『クロノ・トリガー』は今遊んでも面白い？時間"}
+INFO q= ＦＦ６ {"n":2,"top":"記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:FF5とFF6はどちらから遊ぶべきか｜違いと"}
+INFO q= ff6 {"n":2,"top":"記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:FF5とFF6はどちらから遊ぶべきか｜違いと"}
+INFO q= ＲＰＧ {"n":8,"top":"記事:N64RPG・アドベンチャーおすすめ｜今遊び / 記事:SFC時代のRPG戦闘システムの魅力｜コマン / 記事:スーパーファミコンRPGおすすめ30選｜名作 / 記事:SFC RPG初心者が最初に遊ぶべき名作｜遊 / 記事:大人になってから遊びたいSFC RPG｜重厚 / 記事:2026年版 "}
+INFO q= rpg {"n":8,"top":"記事:N64RPG・アドベンチャーおすすめ｜今遊び / 記事:SFC時代のRPG戦闘システムの魅力｜コマン / 記事:スーパーファミコンRPGおすすめ30選｜名作 / 記事:SFC RPG初心者が最初に遊ぶべき名作｜遊 / 記事:大人になってから遊びたいSFC RPG｜重厚 / 記事:2026年版 "}
+INFO q= ｓｆｃ {"n":8,"top":"記事:2026年版 SFCアクションランキング｜今 / 記事:SFCアドベンチャーおすすめ｜今遊んでも面白 / 記事:バッテリーバックアップ対応SFCソフトの注意 / 記事:SFC時代のRPG戦闘システムの魅力｜コマン / 記事:SFCコレクターにおすすめの関連書籍｜資料・ / 記事:箱・説明書付き"}
+INFO q= クロノ {"n":3,"top":"記事:クロノ・トリガーとFF6を比較する｜どちらを / 記事:『クロノ・トリガー』は今遊んでも面白い？時間 / SFCソフト:クロノ・トリガー"}
+INFO q= クロノトリガー {"n":1,"top":"記事:クロノ・トリガーとFF6を比較する｜どちらを"}
+INFO q= くろのとりがー {"n":0,"top":"「くろのとりがー」の検索結果はありません"}
+INFO q= クロノ　トリガー {"n":0,"top":"「クロノ　トリガー」の検索結果はありません"}
+INFO q= ゼルダ 神々 {"n":0,"top":"「ゼルダ 神々」の検索結果はありません"}
+INFO q= ドラゴンクエスト {"n":8,"top":"記事:『ドラゴンクエストV 天空の花嫁』は今遊んで / 記事:『ドラゴンクエストVI 幻の大地』は今遊んで / 記事:『ドラゴンクエストIII そして伝説へ』SF / SFCソフト:ドラゴンクエストI・II / SFCソフト:ドラゴンクエストIII　そして伝説へ… / SFCソフト:ドラゴンクエスト"}
+PASS search:halfwidth-kana
+PASS search:fullwidth-alnum
+PASS search:zero | 「zzzz存在しない語」の検索結果はありません
+PASS search:blank
+PASS search:html-inert <img src=x onerror=alert(1)> | 「<img src=x onerror=alert(1)>」の検索結果はありません
+PASS search:html-inert <script>alert(1)</script> | 「<script>alert(1)</script>」の検索結果はありません
+PASS search:html-inert "><svg onload=alert(1)> | 「"><svg onload=alert(1)>」の検索結果はありません
+PASS search:html-inert &amp;<b>太字</b> | 「&amp;<b>太字</b>」の検索結果はありません
+PASS search:long-input
+PASS search:close-button
+PASS search:close-escape
+PASS search:ctrl-k
+PASS search:close-backdrop
+INFO errors {"p":[],"bad":[]}
+PASS search:early-input-slow-load | loading="検索データを読み込んでいます…" first=/sfc/games/sfc-0281/
+INFO before site.json: searchButton= 0 ctrlK opens= true
+PASS search:fetch-fail-then-retry | 一部のデータを読み込めませんでした。検索を開き直して再試行してください。
+INFO search on /games/ { btn: true, overlay: true }
+INFO search on /articles/ { btn: true, overlay: true }
+INFO search on /articles/chrono-vs-ff6/ { btn: true, overlay: true }
+INFO search on /sfc/makers/ { btn: true, overlay: true }
+INFO search on /sfc/games/sfc-0281/ { btn: true, overlay: true }
+INFO search on /404-nothing/ { btn: true, overlay: true }
+PASS responsive:360px no-horizontal-scroll
+INFO 360 visible {"nav":false,"menuBtn":true,"searchBtn":true}
+PASS mobile-menu:360 | /games/=200 /sfc/makers/=200 /sfc/genres/=200 /sfc/years/=200 /articles/=200 /game-finder/=200 /sfc-history/=200
+PASS responsive:390px no-horizontal-scroll
+INFO 390 visible {"nav":false,"menuBtn":true,"searchBtn":true}
+PASS mobile-menu:390 | /games/=200 /sfc/makers/=200 /sfc/genres/=200 /sfc/years/=200 /articles/=200 /game-finder/=200 /sfc-history/=200
+PASS responsive:768px no-horizontal-scroll
+INFO 768 visible {"nav":false,"menuBtn":true,"searchBtn":true}
+PASS responsive:1280px no-horizontal-scroll
+INFO 1280 visible {"nav":true,"menuBtn":false,"searchBtn":true}
+PASS home:links-200 (21)
+PASS home:新着6件 | /articles/n64-best-ranking/ 2026-07-08 , /articles/n64-multiplayer/ 2026-07-08 , /articles/n64-beginner/ 2026-07-08 , /articles/n64-action/ 2026-07-08 , /articles/n64-race/ 2026-07-08 , /articles/n64-sports/ 2026-07-08
+PASS home:ranking5
+INFO ranking card clickable links 0
+INFO /articles/ distinct article links 135
+PASS jp-url:makers index links=144
+PASS jp-url:makers click+reload | http://127.0.0.1:8787/sfc/makers/?q=バンダイ メーカー別SFCソフト一覧 | Dragon Tools
+PASS jp-url:genres index links=12
+PASS jp-url:genres click+reload | http://127.0.0.1:8787/sfc/genres/?q=アクション ジャンル別SFCソフト一覧 | Dragon Tools
+PASS 404:/nope/ | 404
+PASS 404:/nope | 404
+PASS 404:/sfc/games/sfc-9999/ | 404
+PASS 404:/sfc/makers/%E5%AD%98%E5%9C%A8%E3%81%97%E3%81%AA%E3%81%84/ | 404
+PASS 404:/a/b/c/d | 404
+PASS 404:/admin.html | 404
+PASS 404:/admin | 404
+PASS 404:/ai-template.html | 404
+PASS 404:/article-check.html | 404
+PASS 404:/adsense-check.html | 404
+PASS 404:/search/?q=test | 404
+PASS 404:/CLAUDE.md | 404
+PASS 404:/wrangler.toml | 404
+PASS 404:/_headers | 404
+PASS 404:/README.md | 404
+PASS 404:/%E0%A4%A | 404
+PASS 404:styled-nested | ページが見つかりません (404) | Dragon Tools
+INFO corrupted storage after one click: {"sfc-0001":{"s":true}}
+INFO owned-filter after import: rows= 1 statOwned= 2
+INFO bad links on /articles/premium-sfc-games []
+INFO bad links on /sfc/genres/ []
+TOTAL 50 / 50 FAILED: []

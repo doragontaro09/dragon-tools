@@ -52,7 +52,7 @@
 /* ── PC 2カラムレイアウト（サイドバーあり） ─────────────────── */
 .layout-with-sidebar {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -67,6 +67,8 @@
     top: 1rem;
   }
 }
+
+.breadcrumb, .breadcrumb ol, .breadcrumb li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
 /* ── パンくずリスト ─────────────────────────────────────────── */
 .breadcrumb {

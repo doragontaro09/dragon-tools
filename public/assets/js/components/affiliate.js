@@ -104,13 +104,13 @@ const DragonAffiliate = (() => {
           </a>
         </div>
         <div class="site-cta__item">
-          <a href="/category/article/" class="site-cta__btn">
+          <a href="/articles/" class="site-cta__btn">
             📖 人気記事はこちら
             <span class="site-cta__sub">SFC攻略・レトロゲーム情報</span>
           </a>
         </div>
         <div class="site-cta__item">
-          <a href="/category/tools/" class="site-cta__btn">
+          <a href="/tools/gross-profit-calculator/" class="site-cta__btn">
             🛠️ 便利ツールはこちら
             <span class="site-cta__sub">粗利計算・年齢計算など</span>
           </a>

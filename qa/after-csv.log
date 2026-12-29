@@ -1,0 +1,145 @@
+PASS sfc:export | file=sfc-checker-2026-12-29.csv dataRows=1447/1447
+PASS sfc:roundtrip-import | toast=✅ 1447件をインポートしました o={"sfc-0001":{"s":true,"b":true,"m":true},"sfc-0002":{"s":true,"b":false,"m":false},"sfc-0004":{"s":false,"b":true,"m":false}} w={"sfc-0003":true}
+PASS sfc:reload-persist | {"o":"2","b":"2","m":"1","w":"1","chk":true}
+PASS sfc:reject:empty | writes=0 toast=CSVデータを貼り付けてください
+PASS sfc:reject:whitespace | writes=0 toast=CSVデータを貼り付けてください
+PASS sfc:reject:header-only | writes=0 toast=取込できません：ゲームデータがありません
+PASS sfc:reject:header+newlines | writes=0 toast=取込できません：ゲームデータがありません
+PASS sfc:reject:BOM-only | writes=0 toast=CSVデータを貼り付けてください
+PASS sfc:reject:unknown-id | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:duplicate-id | writes=0 toast=取込できません：1449行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:duplicate-replacing | writes=0 toast=取込できません：3行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:9-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:11-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:trailing-commas-row | writes=0 toast=取込できません：1449行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:flag-2 | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:flag-true | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:flag-blank | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:flag-space | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:flag-fullwidth | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:unclosed-quote | writes=0 toast=取込できません：CSVの引用符が閉じていません
+PASS sfc:reject:stray-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS sfc:reject:text-after-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS sfc:reject:wrong-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS sfc:reject:no-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS sfc:reject:tsv | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS sfc:reject:truncated-mid-row | writes=0 toast=取込できません：723行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:reject:other-console | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS sfc:partial-nonempty-cancel | writes=0 dialog=1447タイトル中2件の部分データです。含まれないゲームの記録は消えます。
+現在の所持・Wishlistを上書きしますか？
+PASS sfc:partial-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？ toast=インポートを取り消しました
+PASS sfc:allzero-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？
+PASS sfc:accept:CRLF+trailingNL | ✅ 1447件をインポートしました
+PASS sfc:accept:noBOM | ✅ 1447件をインポートしました
+PASS sfc:accept:quoted-comma-newline-dq | ✅ 1447件をインポートしました
+PASS sfc:accept:legacy-header | ✅ 1447件をインポートしました
+PASS sfc:accept:unquoted-rows | ✅ 1447件をインポートしました
+PASS sfc:save-exception:owned | 保存に失敗しました。既存データは変更していません o={"sfc-0001":{"s":true,"b":true,"m":true},"sfc-0002":{"s":true,"b":false,"m":false},"sfc-0004":{"s":false,"b":true,"m":false}}
+PASS sfc:save-exception-after-reload:owned
+PASS sfc:save-exception:wish | 保存に失敗しました。既存データは変更していません o={"sfc-0001":{"s":true,"b":true,"m":true},"sfc-0002":{"s":true,"b":false,"m":false},"sfc-0004":{"s":false,"b":true,"m":false}}
+PASS sfc:save-exception-after-reload:wish
+PASS sfc:save-exception:restore-also-fails (警告が出るか) | 保存に失敗しました。元のCSVを保管し、データをご確認ください ownedChanged=true
+PASS sfc:save-exception:from-empty | {"o":null,"w":null}
+PASS sfc:partial-accept:allzero-row | ✅ 1件をインポートしました
+PASS sfc:partial-accept:nonempty | o={"sfc-0001":{"s":true,"b":true,"m":true},"sfc-0002":{"s":true,"b":false,"m":false}} toast=✅ 2件をインポートしました
+errors sfc {"page":[],"console":["Failed to load resource: net::ERR_FAILED @https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD","Failed to load resource: net::ERR_FAILED @https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164"],"bad":[]}
+blocked sfc www.googletagmanager.com,pagead2.googlesyndication.com
+PASS gb:export | file=gb-checker-2026-12-29.csv dataRows=1259/1259
+PASS gb:roundtrip-import | toast=✅ 1259件をインポートしました o={"gb-0001":{"s":true,"b":true,"m":true},"gb-0002":{"s":true,"b":false,"m":false},"gb-0004":{"s":false,"b":true,"m":false}} w={"gb-0003":true}
+PASS gb:reload-persist | {"o":"2","b":"2","m":"1","w":"1","chk":true}
+PASS gb:reject:empty | writes=0 toast=CSVデータを貼り付けてください
+PASS gb:reject:whitespace | writes=0 toast=CSVデータを貼り付けてください
+PASS gb:reject:header-only | writes=0 toast=取込できません：ゲームデータがありません
+PASS gb:reject:header+newlines | writes=0 toast=取込できません：ゲームデータがありません
+PASS gb:reject:BOM-only | writes=0 toast=CSVデータを貼り付けてください
+PASS gb:reject:unknown-id | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:duplicate-id | writes=0 toast=取込できません：1261行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:duplicate-replacing | writes=0 toast=取込できません：3行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:9-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:11-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:trailing-commas-row | writes=0 toast=取込できません：1261行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:flag-2 | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:flag-true | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:flag-blank | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:flag-space | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:flag-fullwidth | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:reject:unclosed-quote | writes=0 toast=取込できません：CSVの引用符が閉じていません
+PASS gb:reject:stray-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS gb:reject:text-after-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS gb:reject:wrong-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS gb:reject:no-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS gb:reject:tsv | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS gb:reject:truncated-mid-row | writes=0 toast=取込できません：CSVの引用符が閉じていません
+PASS gb:reject:other-console | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS gb:partial-nonempty-cancel | writes=0 dialog=1259タイトル中2件の部分データです。含まれないゲームの記録は消えます。
+現在の所持・Wishlistを上書きしますか？
+PASS gb:partial-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？ toast=インポートを取り消しました
+PASS gb:allzero-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？
+PASS gb:accept:CRLF+trailingNL | ✅ 1259件をインポートしました
+PASS gb:accept:noBOM | ✅ 1259件をインポートしました
+PASS gb:accept:quoted-comma-newline-dq | ✅ 1259件をインポートしました
+PASS gb:accept:legacy-header | ✅ 1259件をインポートしました
+PASS gb:accept:unquoted-rows | ✅ 1259件をインポートしました
+PASS gb:save-exception:owned | 保存に失敗しました。既存データは変更していません o={"gb-0001":{"s":true,"b":true,"m":true},"gb-0002":{"s":true,"b":false,"m":false},"gb-0004":{"s":false,"b":true,"m":false}}
+PASS gb:save-exception-after-reload:owned
+PASS gb:save-exception:wish | 保存に失敗しました。既存データは変更していません o={"gb-0001":{"s":true,"b":true,"m":true},"gb-0002":{"s":true,"b":false,"m":false},"gb-0004":{"s":false,"b":true,"m":false}}
+PASS gb:save-exception-after-reload:wish
+PASS gb:save-exception:restore-also-fails (警告が出るか) | 保存に失敗しました。元のCSVを保管し、データをご確認ください ownedChanged=true
+PASS gb:save-exception:from-empty | {"o":null,"w":null}
+PASS gb:partial-accept:allzero-row | ✅ 1件をインポートしました
+PASS gb:partial-accept:nonempty | o={"gb-0001":{"s":true,"b":true,"m":true},"gb-0002":{"s":true,"b":false,"m":false}} toast=✅ 2件をインポートしました
+errors gb {"page":[],"console":["Failed to load resource: net::ERR_FAILED @https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD","Failed to load resource: net::ERR_FAILED @https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164","Failed to load resource: the server responded with a status of 404 (Not Found) @http://127.0.0.1:8787/data/gb-prices.json"],"bad":["404 http://127.0.0.1:8787/data/gb-prices.json"]}
+blocked gb www.googletagmanager.com,pagead2.googlesyndication.com
+PASS n64:export | file=n64-checker-2026-12-29.csv dataRows=208/208
+PASS n64:roundtrip-import | toast=✅ 208件をインポートしました o={"n64-001":{"s":true,"b":true,"m":true},"n64-002":{"s":true,"b":false,"m":false},"n64-004":{"s":false,"b":true,"m":false}} w={"n64-003":true}
+PASS n64:reload-persist | {"o":"2","b":"2","m":"1","w":"1","chk":true}
+PASS n64:reject:empty | writes=0 toast=CSVデータを貼り付けてください
+PASS n64:reject:whitespace | writes=0 toast=CSVデータを貼り付けてください
+PASS n64:reject:header-only | writes=0 toast=取込できません：ゲームデータがありません
+PASS n64:reject:header+newlines | writes=0 toast=取込できません：ゲームデータがありません
+PASS n64:reject:BOM-only | writes=0 toast=CSVデータを貼り付けてください
+PASS n64:reject:unknown-id | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:duplicate-id | writes=0 toast=取込できません：210行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:duplicate-replacing | writes=0 toast=取込できません：3行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:9-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:11-cols | writes=0 toast=取込できません：4行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:trailing-commas-row | writes=0 toast=取込できません：210行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:flag-2 | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:flag-true | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:flag-blank | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:flag-space | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:flag-fullwidth | writes=0 toast=取込できません：6行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:reject:unclosed-quote | writes=0 toast=取込できません：CSVの引用符が閉じていません
+PASS n64:reject:stray-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS n64:reject:text-after-quote | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS n64:reject:wrong-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS n64:reject:no-header | writes=0 toast=取込できません：対応するCSVのヘッダーではありません
+PASS n64:reject:tsv | writes=0 toast=取込できません：CSVの引用符が正しくありません
+PASS n64:reject:truncated-mid-row | writes=0 toast=取込できません：CSVの引用符が閉じていません
+PASS n64:reject:other-console | writes=0 toast=取込できません：2行目のIDまたは項目が不正です。既存データは変更していません
+PASS n64:partial-nonempty-cancel | writes=0 dialog=208タイトル中2件の部分データです。含まれないゲームの記録は消えます。
+現在の所持・Wishlistを上書きしますか？
+PASS n64:partial-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？ toast=インポートを取り消しました
+PASS n64:allzero-cancel | writes=0 dialog=所持・Wishlistがすべて空になるデータです。
+現在の所持・Wishlistを上書きしますか？
+PASS n64:accept:CRLF+trailingNL | ✅ 208件をインポートしました
+PASS n64:accept:noBOM | ✅ 208件をインポートしました
+PASS n64:accept:quoted-comma-newline-dq | ✅ 208件をインポートしました
+PASS n64:accept:legacy-header | ✅ 208件をインポートしました
+PASS n64:accept:unquoted-rows | ✅ 208件をインポートしました
+PASS n64:save-exception:owned | 保存に失敗しました。既存データは変更していません o={"n64-001":{"s":true,"b":true,"m":true},"n64-002":{"s":true,"b":false,"m":false},"n64-004":{"s":false,"b":true,"m":false}}
+PASS n64:save-exception-after-reload:owned
+PASS n64:save-exception:wish | 保存に失敗しました。既存データは変更していません o={"n64-001":{"s":true,"b":true,"m":true},"n64-002":{"s":true,"b":false,"m":false},"n64-004":{"s":false,"b":true,"m":false}}
+PASS n64:save-exception-after-reload:wish
+PASS n64:save-exception:restore-also-fails (警告が出るか) | 保存に失敗しました。元のCSVを保管し、データをご確認ください ownedChanged=true
+PASS n64:save-exception:from-empty | {"o":null,"w":null}
+PASS n64:partial-accept:allzero-row | ✅ 1件をインポートしました
+PASS n64:partial-accept:nonempty | o={"n64-001":{"s":true,"b":true,"m":true},"n64-002":{"s":true,"b":false,"m":false}} toast=✅ 2件をインポートしました
+errors n64 {"page":[],"console":["Failed to load resource: net::ERR_FAILED @https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD","Failed to load resource: net::ERR_FAILED @https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164","Failed to load resource: the server responded with a status of 404 (Not Found) @http://127.0.0.1:8787/data/n64-prices.json"],"bad":["404 http://127.0.0.1:8787/data/n64-prices.json"]}
+blocked n64 www.googletagmanager.com,pagead2.googlesyndication.com
+TOTAL 129 / 129

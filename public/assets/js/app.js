@@ -176,6 +176,27 @@ function closeSearch() {
   document.getElementById('searchOverlay')?.classList.remove('is-open');
 }
 
+/**
+ * 検索オーバーレイを持たないページでは、ホームと同じ構造をここで生成する。
+ * HTMLに元からある場合や、同じIDを使うページでは何もしない。
+ */
+function ensureSearchOverlay() {
+  if (!document.getElementById('site-header')) return;
+  if (['searchOverlay', 'searchInput', 'searchResults'].some(id => document.getElementById(id))) return;
+  document.body.insertAdjacentHTML('beforeend', `
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="サイト内検索" aria-modal="true">
+      <div class="search-box">
+        <div class="search-box__input-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…" aria-label="検索キーワード">
+          <button type="button" aria-label="検索を閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+        </div>
+        <div class="search-box__results" id="searchResults" role="listbox"></div>
+      </div>
+    </div>`);
+  document.querySelector('#searchOverlay button').addEventListener('click', closeSearch);
+}
+
 function searchNormalize(value) {
   return String(value || '').normalize('NFKC').toLowerCase().trim();
 }
@@ -277,7 +298,7 @@ function renderBreadcrumb(items, containerId = 'breadcrumb') {
     const isLast = i === fullItems.length - 1;
     return `
       <li class="breadcrumb__item" ${isLast ? 'aria-current="page"' : ''}>
-        ${isLast
+        ${isLast || !item.href
           ? `<span class="breadcrumb__current">${item.label}</span>`
           : `<a href="${item.href}" class="breadcrumb__link">${item.label}</a>`
         }
@@ -434,6 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initLayout();
 
   // Search overlay
+  ensureSearchOverlay();
   const overlay = document.getElementById('searchOverlay');
   if (overlay) {
     overlay.addEventListener('click', e => { if (e.target === overlay) closeSearch(); });

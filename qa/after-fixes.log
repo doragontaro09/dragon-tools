@@ -1,0 +1,58 @@
+PASS search-ui:/articles/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/chrono-vs-ff6/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/n64-mario64/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/makers/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/genres/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/years/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/games/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/games/sfc-0281/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/makers/任天堂/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc/years/1995/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/about/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/privacy/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/contact/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/terms | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/game-finder/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/sfc-history/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/no-such-page/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/ai/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/adsense-review-checklist/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/premium-sfc-games | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/articles/recommended-sfc-games | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/excel-tools/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/games/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/life/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/rankings/sfc-rpg-ranking/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/supermarket/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/age-calculator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/age | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/bmi | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/gross-profit-calculator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/pop-generator/ | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:/tools/wareki | open=true focus=searchInput first=/sfc/games/sfc-0281/ gaEvents=1 esc=true ctrlK=true close=true backdrop=true overlays=1
+PASS search-ui:loading-message | 検索データを読み込んでいます…
+PASS articles:135件すべて掲載・重複なし | cards=135 unique=135 missing=0
+PASS articles:全リンク200
+PASS articles:件数表記が135
+PASS overflow:360px
+PASS overflow:390px
+PASS overflow:768px
+PASS overflow:1280px
+PASS links:/sfc/games/ | /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/makers/ | / /games/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/genres/ | / /games/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/years/ | / /games/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/makers/?q=任天堂 | / /games/ /sfc/makers/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/genres/?q=RPG | / /games/ /sfc/genres/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/sfc/years/?q=1995 | / /games/ /sfc/years/ /tools/sfc-checker/ /articles/ /tools/gross-profit-calculator/
+PASS links:/articles/recommended-sfc-games | / /articles/
+PASS links:/articles/premium-sfc-games | / /articles/
+PASS asset:参照は1種類でハッシュ一致 | app.3f3c09e5a202.js sha=3f3c09e5a202 pages=1782
+PASS asset:immutable | public, max-age=31536000, immutable
+PASS asset:旧URLも200で内容不変 | 200
+PASS csv-name:sfc | sfc-checker-2026-12-29.csv
+PASS csv-name:gb | gb-checker-2026-12-29.csv
+PASS csv-name:n64 | n64-checker-2026-12-29.csv
+PASS no-pageerror
+TOTAL 57 / 57
