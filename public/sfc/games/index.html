@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">SFCゲーム詳細 | Dragon Tools</title>
+  <meta name="description" id="page-desc" content="">
+  <link rel="canonical" id="page-canonical" href="https://dragon-tools.net/sfc/games/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" id="og-title" content="">
+  <meta property="og:description" id="og-desc" content="">
+  <meta property="og:url" id="og-url" content="">
+  <meta property="og:image" content="https://dragon-tools.net/assets/og/default.png">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/ads-and-layout.css">
+  <link rel="stylesheet" href="/assets/css/sfc-pages.css">
+  <!-- Google Analytics GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WBECEJGKGD');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <nav class="breadcrumb" id="breadcrumb" aria-label="パンくずリスト"></nav>
+
+  <div class="layout-with-sidebar container">
+    <main id="game-main">
+
+      <!-- ローディング -->
+      <div id="game-loading" style="text-align:center;padding:3rem;">
+        <p>読み込み中...</p>
+      </div>
+
+      <!-- ゲーム詳細（JS描画） -->
+      <div id="game-detail" style="display:none;">
+
+        <div class="game-hero">
+          <div class="game-hero__info">
+            <div class="game-hero__badges" id="game-badges"></div>
+            <h1 class="game-hero__title" id="game-title"></h1>
+            <div class="game-hero__meta" id="game-meta"></div>
+          </div>
+        </div>
+
+        <div data-ad-slot="top"></div>
+
+        <!-- スペック表 -->
+        <section class="game-section">
+          <h2 class="game-section__title">基本情報</h2>
+          <table class="game-spec-table" id="game-spec"></table>
+        </section>
+
+        <!-- 紹介文 -->
+        <section class="game-section" id="game-desc-section">
+          <h2 class="game-section__title">ゲーム紹介</h2>
+          <div id="game-description"></div>
+        </section>
+
+        <div data-ad-slot="middle"></div>
+
+        <!-- SFCチェッカー導線（Priority 2の核心） -->
+        <section class="game-checker-cta">
+          <div class="game-checker-cta__inner">
+            <p class="game-checker-cta__question">このゲームを持っていますか？</p>
+            <p class="game-checker-cta__sub">SFCチェッカーで所持状況を管理しよう</p>
+            <a href="/tools/sfc-checker/" class="game-checker-cta__btn" id="checker-link">
+              🎮 SFCチェッカーで管理する
+            </a>
+          </div>
+        </section>
+
+        <!-- アフィリエイト導線（Priority 3） -->
+        <section class="game-section">
+          <div id="affiliate-area"></div>
+        </section>
+
+        <!-- 関連ページ（Priority 4） -->
+        <section class="game-section" id="related-section">
+          <h2 class="game-section__title">関連ページ</h2>
+          <div id="related-content"></div>
+        </section>
+
+        <div data-ad-slot="bottom"></div>
+
+        <!-- 共通CTA -->
+        <div id="site-cta"></div>
+
+      </div><!-- #game-detail -->
+
+    </main>
+
+    <aside>
+      <div data-ad-slot="sidebar"></div>
+    </aside>
+  </div>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/assets/js/app.3cf98a370d9d.js"></script>
+  <script defer src="/assets/js/components/affiliate.js"></script>
+  <script defer src="/assets/js/sfc-game-detail.js"></script>
+</body>
+</html>

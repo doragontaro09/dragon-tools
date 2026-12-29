@@ -1,0 +1,1895 @@
+{
+  "articles": [
+    {
+      "slug": "chrono-trigger-masterpiece",
+      "title": "『クロノ・トリガー』は今遊んでも面白い？時間移動・連携技・強くてニューゲームの魅力と中古相場を解説",
+      "description": "SFC『クロノ・トリガー』を実際の手触りから解説。時間移動の物語、連携技、強くてニューゲームの魅力、正直な欠点、成約価格ベースの中古相場（4,000円前後・箱説付きは5,000〜8,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "クロノ・トリガー",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "chrono-vs-ff6",
+      "title": "クロノ・トリガーとFF6を比較する｜どちらを先に遊ぶ？",
+      "description": "SFCを代表する名作RPG『クロノ・トリガー』と『ファイナルファンタジーVI』を比較。テンポ・周回重視のクロノと、群像劇・ボリューム重視のFF6の違いと選び方を解説します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "クロノトリガー",
+        "FF6",
+        "比較"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "dq5-sfc-recommend",
+      "title": "『ドラゴンクエストV 天空の花嫁』は今遊んでも面白い？親子三代・仲間モンスター・花嫁選びの魅力と中古相場を解説",
+      "description": "SFC『ドラゴンクエストV 天空の花嫁』を実際の手触りから解説。親子三代の物語、仲間モンスター、花嫁選びの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き2,000〜4,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ドラゴンクエストV",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "dq5-vs-dq6",
+      "title": "ドラクエ5とドラクエ6はどちらがおすすめか｜違いと選び方",
+      "description": "SFCの『ドラゴンクエストV』と『VI』はどちらがおすすめか比較。家族三代の物語で泣けるVと、転職と二つの世界で育成が楽しいVIの違い、初めての人への選び方を解説します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ドラクエ5",
+        "ドラクエ6",
+        "比較"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "f-zero-sfc",
+      "title": "F-ZEROがスーパーファミコン初期を代表する理由｜今遊んでも面白い？",
+      "description": "SFCローンチ級タイトル『F-ZERO』の魅力を解説。回転拡大縮小を活かした疑似3Dの高速レースと名曲BGM、今遊んでも色あせない爽快感、中古で探すときのポイントまで紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "F-ZERO",
+        "SFC",
+        "評価"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "ff5-vs-ff6",
+      "title": "FF5とFF6はどちらから遊ぶべきか｜違いと選び方を解説",
+      "description": "SFCの『ファイナルファンタジーV』と『VI』、どちらから遊ぶべきか迷う人へ。育成の自由度重視のVと、群像劇・物語重視のVIの違いをわかりやすく比較します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "FF5",
+        "FF6",
+        "比較"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "ff6-masterpiece",
+      "title": "『ファイナルファンタジーVI』は今遊んでも面白い？群像劇・魔石システム・世界崩壊の魅力と中古相場を解説",
+      "description": "SFC『ファイナルファンタジーVI』を実際の手触りから解説。14人の群像劇、魔石システム、世界崩壊の構成、正直な欠点、成約価格ベースの中古相場（平均1,600〜1,900円と手頃）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ファイナルファンタジーVI",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "mario-kart-sfc",
+      "title": "スーパーマリオカートはなぜ定番になったのか｜魅力と今の楽しみ方",
+      "description": "『スーパーマリオカート』が対戦レースの定番になった理由を解説。アイテムの駆け引き、2人対戦やバトルモードの面白さ、今遊んでも盛り上がる魅力と中古のポイントを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スーパーマリオカート",
+        "SFC",
+        "評価"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "mario-world-vs-yoshi",
+      "title": "スーパーマリオワールドとヨッシーアイランドの違い｜どっちが好み？",
+      "description": "SFCの『スーパーマリオワールド』と『ヨッシーアイランド』の違いを解説。王道マリオアクションと、卵アクション＋絵本タッチのヨッシー、それぞれの魅力と選び方をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "マリオワールド",
+        "ヨッシーアイランド",
+        "比較"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "mother2-popular",
+      "title": "『MOTHER2 ギーグの逆襲』は今遊んでも面白い？現代世界の冒険・独特のユーモア・音楽の魅力と中古相場を解説",
+      "description": "SFC『MOTHER2 ギーグの逆襲』を実際の手触りから解説。現代を舞台にした冒険、糸井重里らしい言葉とユーモア、独特の音楽、正直な欠点、成約価格ベースの中古相場（箱説付き良品3,000〜5,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "MOTHER2",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "romancing-saga3-guide",
+      "title": "『ロマンシング サ・ガ3』は今遊んでも面白い？自由度・閃き・8人の主人公の魅力と中古相場を解説",
+      "description": "SFC『ロマンシング サ・ガ3』を実際の手触りから解説。フリーシナリオの自由度、戦闘中の閃き、8人の主人公の魅力、正直な欠点、成約価格ベースの中古相場（箱説付き2,500〜4,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ロマンシング サ・ガ3",
+        "RPG",
+        "自由度",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "romasaga2-vs-3",
+      "title": "ロマサガ2とロマサガ3はどちらが遊びやすいか｜違いと選び方",
+      "description": "SFCの『ロマンシング サ・ガ2』と『3』はどちらが遊びやすいか比較。継承システムで歯ごたえのある2と、より遊びやすい自由度の3の違いと、初めての人への選び方を解説します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ロマサガ2",
+        "ロマサガ3",
+        "比較"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sf2-vs-turbo",
+      "title": "ストリートファイターIIとターボの違い｜どっちを選ぶ？",
+      "description": "SFCの『ストリートファイターII』と『ストリートファイターIIターボ』の違いを解説。スピードや調整の違いを整理し、今から遊ぶならどちらを選ぶべきかをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スト2",
+        "ターボ",
+        "違い"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1990",
+      "title": "1990年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1990年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1990年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1991",
+      "title": "1991年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1991年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1991年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1992",
+      "title": "1992年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1992年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1992年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1993",
+      "title": "1993年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1993年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1993年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1994",
+      "title": "1994年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1994年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1994年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1995",
+      "title": "1995年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1995年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1995年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-1996",
+      "title": "1996年発売のスーパーファミコン名作まとめ｜この年の代表作を実タイトルで紹介",
+      "description": "1996年に発売されたスーパーファミコンソフトから、今も語られる代表作を実タイトルで紹介。各作品のゲームページやレビュー、中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "1996年",
+        "発売ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-action-30",
+      "title": "スーパーファミコンアクションおすすめ30選｜名作を実タイトルで紹介",
+      "description": "スーパーファミコンのアクションゲームから、今遊んでも面白い名作を実タイトルで紹介。王道プラットフォーマーから探索型・高難度まで幅広くまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "アクション",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-action-ranking-2026",
+      "title": "2026年版 SFCアクションランキング｜今遊んでも面白い名作TOP10",
+      "description": "2026年版・スーパーファミコンのアクションゲームおすすめランキング。今の遊びやすさ・完成度・人気で選んだ名作TOP10を、実タイトルと中古の探し方つきで紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "アクション",
+        "ランキング",
+        "2026"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-adventure",
+      "title": "SFCアドベンチャーおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのアドベンチャーゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "アドベンチャー",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-atlus",
+      "title": "アトラスのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "アトラスのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "アトラス",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-bandai",
+      "title": "バンダイのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "バンダイのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "バンダイ",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-banpresto",
+      "title": "バンプレストのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "バンプレストのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "バンプレスト",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-battery-backup-list",
+      "title": "バッテリーバックアップ対応SFCソフトの注意点｜セーブ保持の仕組み",
+      "description": "バッテリーバックアップでセーブを保持するスーパーファミコンソフトの注意点を解説。電池切れのリスクや、パスワード式との違い、長く遊ぶための心得をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "バッテリーバックアップ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-battle-system",
+      "title": "SFC時代のRPG戦闘システムの魅力｜コマンドからATB・アクションまで",
+      "description": "スーパーファミコン時代のRPG戦闘システムの魅力を解説。コマンド式からアクティブタイムバトル、リアルタイムのアクション戦闘まで、進化の面白さを実タイトルとともに紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "RPG",
+        "戦闘システム"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-beginner-50",
+      "title": "初心者におすすめのスーパーファミコン名作｜まず遊びたい定番を厳選",
+      "description": "初心者におすすめのスーパーファミコン名作を、ジャンル横断で厳選して紹介。まず遊びたい定番を、RPG・アクション・パズルなどジャンルごとに実タイトルでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スーパーファミコン",
+        "おすすめ",
+        "初心者"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "sfc-best-1990s",
+      "title": "90年代を代表するスーパーファミコン名作まとめ｜時代を作った傑作を厳選",
+      "description": "1990年代を代表するスーパーファミコンの名作を、ジャンルを横断して厳選。SFC黄金期を象徴する傑作を実タイトルで紹介し、各レビューや年別まとめへ案内します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "90年代",
+        "SFC",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-books",
+      "title": "SFCコレクターにおすすめの関連書籍｜資料・カタログの楽しみ方",
+      "description": "スーパーファミコンのコレクターにおすすめの関連書籍・資料の楽しみ方を解説。全ソフトカタログや名作ガイドなど、収集や振り返りに役立つ書籍の選び方を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "関連書籍",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-box-manual-value",
+      "title": "箱・説明書付きSFCソフトの価値が高い理由｜完品が重宝される背景",
+      "description": "箱・説明書付きのスーパーファミコンソフト（完品）の価値が高い理由を解説。現存数の少なさやコレクター需要など、完品が重宝される背景をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "箱",
+        "説明書",
+        "価値"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-buy-used",
+      "title": "中古SFCソフトを買う前に確認したいこと｜失敗しないチェックリスト",
+      "description": "中古のスーパーファミコンソフトを買う前に確認すべきポイントを解説。動作確認・電池・端子・付属品・相場の見方まで、失敗しないためのチェックリストをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "中古",
+        "SFC",
+        "ソフト",
+        "注意点"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-capcom-list",
+      "title": "カプコンのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "カプコンのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "カプコン",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-checker-howto",
+      "title": "SFCチェッカーの使い方とコレクション管理術｜所持ソフトを一元管理",
+      "description": "Dragon ToolsのSFCチェッカーの使い方とコレクション管理術を解説。全1447タイトルの所持・箱・説明書の状態を記録し、重複購入や買い忘れを防ぐ方法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFCチェッカー",
+        "使い方"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-children-games",
+      "title": "子どもにも遊びやすいSFCソフトまとめ｜やさしくて楽しい名作",
+      "description": "子どもにも遊びやすいスーパーファミコンの名作を実タイトルで紹介。操作がやさしく、明るく楽しめるソフトを親目線でまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "子供",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-cleaning-storage",
+      "title": "スーパーファミコンソフトの保管と清掃方法｜長持ちさせるコツ",
+      "description": "スーパーファミコンソフトを長持ちさせる保管と清掃の方法を解説。端子の清掃、湿気・直射日光を避けた保管など、状態を保つための基本をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "ソフト",
+        "保管",
+        "清掃"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-cleaning-tools",
+      "title": "SFCソフト清掃に使える道具まとめ｜端子・ラベルのお手入れ",
+      "description": "スーパーファミコンソフトの清掃に使える道具をまとめて紹介。端子清掃の無水エタノールや綿棒、ラベルのお手入れなど、状態を保つための道具を解説します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "清掃",
+        "道具"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-collect-checklist",
+      "title": "SFCコレクション管理にチェックリストが必要な理由｜抜け漏れ防止",
+      "description": "スーパーファミコンのコレクション管理にチェックリストが必要な理由を解説。1447タイトルという数を前に、抜け漏れや重複を防ぐための管理の考え方を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "コレクション",
+        "管理"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-collection-ranking",
+      "title": "コレクション向けSFCソフトランキング｜棚に置きたい名作・定番",
+      "description": "コレクションとして所有満足度の高いスーパーファミコンソフトを実タイトルで紹介。名作としての価値・人気・入手性のバランスで、棚に揃えたい定番をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "コレクション",
+        "ランキング"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-collection-start",
+      "title": "スーパーファミコン収集の始め方｜初心者が失敗しないステップ",
+      "description": "スーパーファミコンソフト収集の始め方を初心者向けに解説。方針の決め方、まず集めたい定番、相場や状態の確認など、失敗しないためのステップを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スーパーファミコン",
+        "収集",
+        "始め方"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-complete-collection",
+      "title": "SFC全タイトルコンプリートを目指す前に知ること｜1447本の道のり",
+      "description": "スーパーファミコン全1447タイトルのコンプリートを目指す前に知っておきたいことを解説。プレミアソフトの壁や予算・保管の現実、無理なく進めるコツを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "全タイトル",
+        "コンプリート"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-condition",
+      "title": "中古SFCソフトの状態ランクの見方｜美品・良品・並品の違い",
+      "description": "中古スーパーファミコンソフトの状態ランク（美品・良品・並品・ジャンク）の見方を解説。ラベルの色あせや端子の状態など、価格に影響するポイントをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "状態",
+        "ランク"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-coop-games",
+      "title": "協力プレイが楽しいSFCソフト｜2人で協力できる名作まとめ",
+      "description": "2人で協力して遊べるスーパーファミコンの名作を実タイトルで紹介。誰かと一緒に盛り上がれる協力プレイ対応のソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "協力プレイ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-csv-backup",
+      "title": "SFCコレクションデータをCSVでバックアップする理由｜データを守る",
+      "description": "スーパーファミコンのコレクションデータをCSVでバックアップする理由を解説。せっかくの記録を失わないための、エクスポート・保存の考え方と活用法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "CSV",
+        "バックアップ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-data-east",
+      "title": "データイーストのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "データイーストのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "データイースト",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-difficult-games",
+      "title": "難易度が高いSFCソフトまとめ｜歯ごたえ抜群の名作",
+      "description": "難易度が高く、歯ごたえのあるスーパーファミコンの名作を実タイトルで紹介。腕に自信のある人向けの、やり応えのあるソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "難しい",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-display",
+      "title": "SFCソフトを飾る収納・ディスプレイの考え方｜見せる収納のコツ",
+      "description": "スーパーファミコンソフトを「飾る」ディスプレイ収納の考え方を解説。箱を見せる並べ方や、色あせ・ホコリを防ぐ工夫など、見せる収納のコツを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "ソフト",
+        "飾る"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-enix-list",
+      "title": "エニックスのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "エニックスのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "エニックス",
+        "SFC",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-expensive-caution",
+      "title": "高額SFCソフトを買うときの注意点｜偽物・状態・相場の確認",
+      "description": "高額なスーパーファミコンソフトを買うときの注意点を解説。偽物・海賊版のリスク、状態による価格差、成約価格の確認など、失敗しないためのポイントを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "高額ソフト",
+        "注意"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-family-games",
+      "title": "家族で遊びやすいSFCソフトまとめ｜みんなで楽しめる名作",
+      "description": "家族みんなで遊びやすいスーパーファミコンの名作を実タイトルで紹介。世代を問わず盛り上がる、パーティ・対戦向けのソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "家族",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-fighting",
+      "title": "SFC対戦格闘おすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンの対戦格闘ゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "格闘ゲーム",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-first-10",
+      "title": "最初に集めたいSFCソフト10本｜まず揃えたい定番名作",
+      "description": "これからSFCを集める人へ。まず揃えたい定番名作10本を実タイトルで紹介。人気・評価・入手性のバランスで選んだ、最初の一歩におすすめのソフトです。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "集めたい",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-genre-search",
+      "title": "ジャンルからSFCソフトを探すメリットと使い方｜Dragon Tools",
+      "description": "スーパーファミコンのソフトをジャンルから探すメリットと具体的な使い方を解説。RPG・アクション・シューティングなど、好みに合った名作を効率よく見つける方法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "ジャンル検索"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-gift",
+      "title": "レトロゲーム好きへのプレゼントに向くSFC関連グッズ｜喜ばれる選び方",
+      "description": "レトロゲーム好きへのプレゼントに向くスーパーファミコン関連グッズの選び方を解説。名作ソフトや周辺グッズ、収納アイテムなど、喜ばれる贈り物のヒントを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "レトロゲーム",
+        "プレゼント"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-hidden-gems",
+      "title": "スーパーファミコンの隠れた名作まとめ｜知る人ぞ知る良作",
+      "description": "スーパーファミコンの隠れた名作・知る人ぞ知る良作を実タイトルで紹介。知名度は高くないものの、遊べば満足度の高い作品をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "隠れた名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-hudson",
+      "title": "ハドソンのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "ハドソンのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ハドソン",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-jaleco",
+      "title": "ジャレコのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "ジャレコのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ジャレコ",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-jan-code",
+      "title": "SFCソフトのJANコード・型番を調べる意味｜正確な管理と売買に",
+      "description": "スーパーファミコンソフトのJANコードや型番を調べる意味を解説。正確なタイトル管理や、フリマ・買取での取り違え防止など、コードを活用するメリットを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "JANコード",
+        "型番"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-koei",
+      "title": "光栄（コーエー）のスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "光栄（コーエー）のSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "光栄",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-konami-list",
+      "title": "コナミのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "コナミのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "コナミ",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-long-games",
+      "title": "長く遊べるSFCソフトまとめ｜やり込み・ボリューム重視の名作",
+      "description": "長く遊べる、ボリュームたっぷりのスーパーファミコンの名作を実タイトルで紹介。やり込み要素が豊富で、じっくり腰を据えて楽しめるソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "長く遊べる"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-low-price",
+      "title": "安く集めやすいSFC名作ソフト｜手頃な相場で楽しめる定番",
+      "description": "手頃な相場で集めやすいスーパーファミコンの名作を実タイトルで紹介。流通量が多く安価ながら、今遊んでも面白い定番RPG・名作をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "安い",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-manufacturer-search",
+      "title": "メーカーからSFCソフトを探すメリット｜好みのブランドで見つける",
+      "description": "スーパーファミコンソフトをメーカーから探すメリットを解説。好みのブランドで名作を効率よく見つける方法や、メーカーごとの特色の楽しみ方を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "メーカー検索"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-model-number",
+      "title": "SFCソフトの型番とは？見方と管理方法｜SHVC-の意味",
+      "description": "スーパーファミコンソフトの型番（SHVC-）の意味と見方、管理への活かし方を解説。同じタイトルの版違いを見分けるなど、型番を知るメリットを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "型番",
+        "見方"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-music-best",
+      "title": "音楽が素晴らしいSFCソフト｜名曲・名サウンドトラックの名作",
+      "description": "音楽・BGMが高く評価されるスーパーファミコンの名作を実タイトルで紹介。光田康典・植松伸夫・菊田裕樹ら名作曲家による、耳に残るサウンドの作品をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "音楽",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-namco",
+      "title": "ナムコのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "ナムコのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ナムコ",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-nintendo-list",
+      "title": "任天堂のスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "任天堂のSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "任天堂",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-no-save-games",
+      "title": "セーブなしでも遊びやすいSFCソフト｜すぐ遊べる名作",
+      "description": "セーブがなくても、あるいは気にせず気軽に遊べるスーパーファミコンの名作を実タイトルで紹介。電池切れが心配な中古でも安心して楽しめる作品をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "セーブなし",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-nostalgia",
+      "title": "懐かしいSFCソフトを探すときのポイント｜思い出の一本を見つける",
+      "description": "懐かしいスーパーファミコンソフトを探すときのポイントを解説。うろ覚えのタイトルを、発売年やジャンル、メーカーの記憶から探し当てる方法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "懐かしい",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-platformer",
+      "title": "SFC横スクロールアクションおすすめ｜名作プラットフォーマー",
+      "description": "スーパーファミコンの横スクロールアクション（プラットフォーマー）の名作を実タイトルで紹介。王道から高難度まで、今遊んでも面白い作品をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "横スクロール",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-premium-causes",
+      "title": "SFCソフトが高額化する理由｜プレミア化する条件とは",
+      "description": "スーパーファミコンソフトが高額化・プレミア化する理由を解説。生産数・人気・状態・再販の有無など、価格が上がる条件を具体的に整理しました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "高額",
+        "理由"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-premium-ranking",
+      "title": "スーパーファミコンのプレミアソフトランキング2026｜高額レア10選と相場・注意点",
+      "description": "スーパーファミコンのプレミア（高額）ソフトを最新相場つきで紹介。レンダリング・レンジャーR2やマジカルポップンなど高額レア10選と、高騰の理由・偽物への注意・売買のコツまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "プレミア",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "sfc-price-check",
+      "title": "SFCソフトの相場を調べるときの注意点｜成約価格の見方",
+      "description": "スーパーファミコンソフトの中古相場を正しく調べる方法を解説。成約価格（実際に売れた価格）を基準にする理由や、状態・付属品による価格差の見方をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "相場",
+        "調べ方"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-puzzle",
+      "title": "SFCパズルおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのパズルゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "パズル",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-racing",
+      "title": "SFCレースおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのレースゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "レースゲーム",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-rare-howto",
+      "title": "レアなSFCソフトを見分けるポイント｜希少タイトルの特徴",
+      "description": "レアなスーパーファミコンソフトを見分けるポイントを解説。後期発売・少数生産・非売品など、希少タイトルに共通する特徴と、探すときの注意点を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "レアソフト",
+        "見分け方"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-remake-port",
+      "title": "SFCソフトの移植・リメイクで遊ぶ方法｜実機以外の選択肢",
+      "description": "スーパーファミコンの名作を、移植・リメイクで遊ぶ方法を解説。現行機やアプリで遊べる選択肢と、実機で遊ぶ場合との違い、それぞれの向き不向きを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "移植",
+        "リメイク"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-retro-game-market",
+      "title": "レトロゲーム市場でSFCが人気の理由｜相場が動く背景",
+      "description": "レトロゲーム市場でスーパーファミコンが人気を集める理由を解説。名作の多さ、コレクター需要、海外人気や円安など、SFCの相場が動く背景をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "レトロゲーム",
+        "SFC",
+        "人気"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-rpg-30",
+      "title": "スーパーファミコンRPGおすすめ30選｜名作を実タイトルで一挙紹介",
+      "description": "スーパーファミコンのRPGから、今遊んでも面白いおすすめ名作を実タイトルで一挙紹介。王道から隠れ名作まで、詳しいレビューへのリンク付きでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "RPG",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "sfc-rpg-beginner",
+      "title": "SFC RPG初心者が最初に遊ぶべき名作｜遊びやすさ重視で厳選",
+      "description": "SFC RPG初心者に向けて、遊びやすさ重視で最初の一本を厳選。テンポ・分かりやすさ・入手しやすさの観点で、外しにくい名作を実タイトルで紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "RPG",
+        "初心者"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-rpg-for-adults",
+      "title": "大人になってから遊びたいSFC RPG｜重厚な物語・歯ごたえで選ぶ",
+      "description": "大人になった今こそ味わえるSFC RPGを厳選。重厚な物語、選択の重み、じっくり考える戦略性など、深みのある名作を実タイトルで紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "RPG",
+        "大人",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-rpg-ranking-2026",
+      "title": "2026年版 SFC RPGランキング｜今遊んでも面白い名作15選【中古相場つき】",
+      "description": "2026年版・スーパーファミコンRPGおすすめランキング15選。今の遊びやすさ・物語・独自性・入手しやすさで選定し、各作品の魅力と成約価格ベースの中古相場、詳しいレビューへのリンクまでまとめました。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "RPG",
+        "ランキング",
+        "おすすめ",
+        "2026"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "sfc-save-battery",
+      "title": "SFCカセットのセーブ電池とは？確認と注意点｜セーブが消える前に",
+      "description": "スーパーファミコンカセットのセーブ電池（内蔵バックアップ電池）について解説。電池切れでセーブが消える仕組みや、購入時の確認・交換の考え方をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "セーブ",
+        "電池"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-shooting",
+      "title": "SFCシューティングおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのシューティングゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "シューティング",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-short-games",
+      "title": "短時間で遊びやすいSFCソフトまとめ｜スキマ時間に楽しめる名作",
+      "description": "短時間・スキマ時間で遊びやすいスーパーファミコンの名作を実タイトルで紹介。区切りよく遊べる、忙しい人にもおすすめのソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "短時間",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-simulation",
+      "title": "SFCシミュレーションおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのシミュレーションゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "シミュレーション",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-sports",
+      "title": "SFCスポーツおすすめ｜今遊んでも面白い名作を実タイトルで紹介",
+      "description": "スーパーファミコンのスポーツゲームから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品のゲームページや中古で探すときのポイントまでまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "スポーツ",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-square-list",
+      "title": "スクウェアのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "スクウェアのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・レビュー・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スクウェア",
+        "SFC",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-storage-case",
+      "title": "SFCソフト収納ケースの選び方｜まとめて保管・持ち運びに",
+      "description": "スーパーファミコンソフトの収納ケースの選び方を解説。まとめて保管できる収納、ホコリや衝撃から守るケースなど、コレクションを守る収納のポイントを紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "収納",
+        "ケース"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-story-best",
+      "title": "ストーリーが評価されるSFCソフト｜物語で泣ける・引き込まれる名作",
+      "description": "物語・ストーリーが高く評価されるスーパーファミコンの名作を実タイトルで紹介。泣ける、引き込まれる、考えさせられる——物語の力が強い作品をまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "ストーリー",
+        "名作"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-switch-online",
+      "title": "Nintendo Switch Onlineで遊べるSFC名作｜手軽に遊ぶ選択肢",
+      "description": "Nintendo Switch OnlineでスーパーファミコンのSFC名作を手軽に遊ぶ方法を解説。サービスの特徴や、実機で集める場合との違い、最新ラインナップの確認方法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "Switch",
+        "Online",
+        "SFC",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-taito",
+      "title": "タイトーのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "タイトーのSFCソフトから、いま遊ぶ・集める価値のある代表作を実タイトルで紹介。各作品のゲームページ・中古で探すときの注意点までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "タイトー",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-tecmo",
+      "title": "テクモのスーパーファミコン名作一覧｜代表作と中古で集めるときのポイント",
+      "description": "テクモのSFCソフトから代表作を実タイトルで紹介。キャプテン翼シリーズやテクモスーパーボウルなど、スポーツ・キャラゲーの人気作と中古で探すときのポイントをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "テクモ",
+        "SFC",
+        "ソフト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-two-player",
+      "title": "2人で遊べるSFCソフトおすすめ｜対戦・協力で盛り上がる名作",
+      "description": "2人で遊べるスーパーファミコンの名作を実タイトルで紹介。対戦・協力で盛り上がる、みんなで遊ぶのにぴったりのソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "2人プレイ",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-vs-games",
+      "title": "対戦が楽しいSFCソフト｜みんなで白熱する対戦の名作",
+      "description": "対戦で白熱するスーパーファミコンの名作を実タイトルで紹介。格闘・パズル・レース・パーティまで、みんなで盛り上がれる対戦ソフトをまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "対戦",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-wishlist",
+      "title": "欲しいSFCソフトをリスト化するメリット｜買い逃し・重複を防ぐ",
+      "description": "欲しいスーパーファミコンソフトをリスト化するメリットを解説。買い逃しや重複購入を防ぎ、予算内で効率よく集めるための、ウィッシュリスト活用術を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "欲しいリスト"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "sfc-year-search",
+      "title": "発売年からSFCソフトを探すメリットと使い方｜Dragon Tools",
+      "description": "スーパーファミコンのソフトを発売年から探すメリットと使い方を解説。年ごとの名作の傾向を知り、思い出の一本や当時の話題作を効率よく見つける方法を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "SFC",
+        "発売年検索"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "street-fighter2-sfc",
+      "title": "ストリートファイターIIがSFCで支持された理由｜魅力と今遊ぶ価値",
+      "description": "『ストリートファイターII』がスーパーファミコンで熱狂的に支持された理由を解説。完成度の高い移植、豊富なキャラと必殺技、家で対戦できた意義、今遊ぶ価値までまとめました。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "ストリートファイター2",
+        "SFC",
+        "評価"
+      ],
+      "status": "published",
+      "popular": false
+    },
+    {
+      "slug": "super-mario-world-guide",
+      "title": "スーパーマリオワールドが初心者にもおすすめな理由｜今遊ぶ魅力",
+      "description": "『スーパーマリオワールド』が初心者にもおすすめな理由を解説。素直な操作性、ちょうどよい難易度、ヨッシーやマント飛行、隠しゴール探しの楽しさなど、今遊ぶ魅力を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "スーパーマリオワールド",
+        "評価",
+        "おすすめ"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "zelda-triforce-gods",
+      "title": "ゼルダの伝説 神々のトライフォースの魅力｜2Dゼルダの完成形",
+      "description": "『ゼルダの伝説 神々のトライフォース』の魅力を解説。表と裏の二つの世界、練り込まれたダンジョン設計、アイテムを活かした謎解きなど、2Dゼルダの完成形と呼ばれる理由を紹介します。",
+      "date": "2026-07-04",
+      "category": "sfc",
+      "tags": [
+        "神々のトライフォース",
+        "評価",
+        "名作"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "seiken-densetsu-2",
+      "title": "『聖剣伝説2』は今遊んでも面白い？リングコマンド・3人協力・BGMの魅力と中古相場を解説",
+      "description": "SFC『聖剣伝説2』を実際の手触りから解説。リングコマンド戦闘・3人協力プレイ・菊田裕樹のBGMの魅力、正直な欠点、成約価格ベースの中古相場（2,000〜5,000円が中心）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "聖剣伝説2",
+        "アクションRPG",
+        "協力プレイ",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "seiken-densetsu-3",
+      "title": "『聖剣伝説3』は今遊んでも面白い？主人公選択・クラスチェンジ・2人協力の魅力と中古相場を解説",
+      "description": "SFC『聖剣伝説3』を実際の手触りから解説。6人から主人公を選ぶ構成、クラスチェンジ、2人協力プレイの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き3,000〜5,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "聖剣伝説3",
+        "アクションRPG",
+        "協力プレイ",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "live-a-live",
+      "title": "『ライブ・ア・ライブ』は今遊んでも面白い？7つの時代・オムニバス構成・後半の仕掛けの魅力と中古相場を解説",
+      "description": "SFC『ライブ・ア・ライブ』を実際の手触りから解説。7つの時代のオムニバス構成、章ごとに変わる遊び、後半の仕掛けの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き3,000〜5,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ライブ・ア・ライブ",
+        "RPG",
+        "オムニバス",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "final-fantasy-5",
+      "title": "『ファイナルファンタジーV』は今遊んでも面白い？ジョブチェンジ・アビリティ育成の自由度と中古相場を解説",
+      "description": "SFC『ファイナルファンタジーV』を実際の手触りから解説。ジョブチェンジとアビリティ育成の自由度、育てる楽しさ、正直な欠点、成約価格ベースの中古相場（箱説付き1,500〜3,000円と手頃）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ファイナルファンタジーV",
+        "RPG",
+        "ジョブチェンジ",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "tactics-ogre",
+      "title": "『タクティクスオウガ』は今遊んでも面白い？重厚な物語・分岐ルート・高低差バトルの魅力と中古相場を解説",
+      "description": "SFC『タクティクスオウガ』を実際の手触りから解説。重厚な物語、選択で変わる分岐ルート、高低差のあるシミュレーションバトルの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き2,500〜4,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "タクティクスオウガ",
+        "シミュレーションRPG",
+        "戦略",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "super-mario-rpg",
+      "title": "『スーパーマリオRPG』は今遊んでも面白い？アクションコマンド・仲間・軽快な冒険の魅力と中古相場を解説",
+      "description": "SFC『スーパーマリオRPG』を実際の手触りから解説。マリオ初のRPG、アクションコマンド、個性的な仲間、軽快な冒険の魅力、正直な欠点、成約価格ベースの中古相場（箱説付き3,500〜6,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "スーパーマリオRPG",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "dragon-quest-6",
+      "title": "『ドラゴンクエストVI 幻の大地』は今遊んでも面白い？二つの世界・転職・仲間モンスターの魅力と中古相場を解説",
+      "description": "SFC『ドラゴンクエストVI 幻の大地』を実際の手触りから解説。夢と現実の二つの世界、転職システム、仲間モンスターの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き2,500〜4,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ドラゴンクエストVI",
+        "RPG",
+        "転職",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "final-fantasy-4",
+      "title": "『ファイナルファンタジーIV』は今遊んでも面白い？アクティブタイムバトルと群像ドラマの魅力と中古相場を解説",
+      "description": "SFC『ファイナルファンタジーIV』を実際の手触りから解説。ATB（アクティブタイムバトル）の導入、セシルの物語と群像ドラマの魅力、正直な欠点、成約価格ベースの中古相場（箱説付き2,000〜3,000円と手頃）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ファイナルファンタジーIV",
+        "RPG",
+        "名作",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "romancing-saga-2",
+      "title": "『ロマンシング サ・ガ2』は今遊んでも面白い？皇帝の継承・閃き・自由度の魅力と中古相場を解説",
+      "description": "SFC『ロマンシング サ・ガ2』を実際の手触りから解説。世代を超える皇帝の継承システム、戦闘中の閃き、高い自由度の魅力、正直な欠点、成約価格ベースの中古相場（箱説付き3,000〜4,500円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ロマンシング サ・ガ2",
+        "RPG",
+        "自由度",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "dragon-quest-3-sfc",
+      "title": "『ドラゴンクエストIII そして伝説へ』SFC版は今遊んでも面白い？性格・転職・王道の魅力と中古相場を解説",
+      "description": "SFC版『ドラゴンクエストIII そして伝説へ…』を実際の手触りから解説。性格システム、転職、仲間を自由に編成する王道の魅力、SFC版の追加要素、成約価格ベースの中古相場（箱説付き2,500〜4,000円）、買う前のチェック点、FAQまで。",
+      "date": "2026-07-03",
+      "category": "sfc",
+      "tags": [
+        "ドラゴンクエストIII",
+        "RPG",
+        "王道",
+        "中古相場"
+      ],
+      "status": "published",
+      "popular": true
+    },
+    {
+      "slug": "n64-best-ranking",
+      "title": "NINTENDO64 名作ランキング｜今遊びたいN64ソフトおすすめTOP15",
+      "description": "ニンテンドウ64の名作を厳選ランキング。スーパーマリオ64やゼルダ時のオカリナ、スマブラなど、今遊んでも面白いN64おすすめソフトを実タイトルで紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "ランキング",
+        "名作",
+        "おすすめ"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-multiplayer",
+      "title": "みんなで盛り上がるN64ソフトおすすめ｜4人対戦・協力の名作",
+      "description": "コントローラー4つを活かした多人数対戦・協力プレイが魅力のN64。パーティ・対戦・協力で盛り上がる、みんなで遊べるN64おすすめソフトを実タイトルで紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "多人数",
+        "対戦",
+        "パーティ"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-beginner",
+      "title": "N64入門におすすめの名作｜初めての1本に最適なソフト",
+      "description": "これからニンテンドウ64を遊ぶ人へ。操作がわかりやすく、今でも入手しやすい入門向けのN64名作を実タイトルで紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "初心者",
+        "入門",
+        "おすすめ"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-action",
+      "title": "N64アクションおすすめ｜今遊びたい名作を実タイトルで紹介",
+      "description": "ニンテンドウ64のアクションから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "アクション",
+        "おすすめ",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-race",
+      "title": "N64レースおすすめ｜今遊びたい名作を実タイトルで紹介",
+      "description": "ニンテンドウ64のレースから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "レース",
+        "おすすめ",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-sports",
+      "title": "N64スポーツおすすめ｜今遊びたい名作を実タイトルで紹介",
+      "description": "ニンテンドウ64のスポーツから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "スポーツ",
+        "おすすめ",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-rpg",
+      "title": "N64RPG・アドベンチャーおすすめ｜今遊びたい名作を実タイトルで紹介",
+      "description": "ニンテンドウ64のRPG・アドベンチャーから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "RPG・アドベンチャー",
+        "おすすめ",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-mario64",
+      "title": "スーパーマリオ64の魅力｜3Dアクションを変えた名作",
+      "description": "N64ローンチタイトル『スーパーマリオ64』の魅力を解説。箱庭を自由に動き回る3Dアクションの原点として、今遊んでも色あせない面白さと中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "スーパーマリオ64",
+        "N64",
+        "アクション",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-zelda-oot",
+      "title": "ゼルダの伝説 時のオカリナの魅力｜3Dゼルダの金字塔",
+      "description": "『ゼルダの伝説 時のオカリナ』の魅力を解説。3D空間での謎解きと冒険、Z注目システムなど、今なお高く評価される名作の面白さと中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "ゼルダの伝説",
+        "時のオカリナ",
+        "N64",
+        "アクション"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-smash-bros",
+      "title": "初代スマブラ（N64）の魅力｜対戦アクションの原点",
+      "description": "『ニンテンドウオールスター! 大乱闘スマッシュブラザーズ』の魅力を解説。任天堂キャラが集結する4人対戦アクションの原点として、今も愛される面白さを紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "スマブラ",
+        "大乱闘スマッシュブラザーズ",
+        "N64",
+        "対戦格闘"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-mario-kart-64",
+      "title": "マリオカート64の魅力｜対戦レースの決定版",
+      "description": "『マリオカート64』の魅力を解説。4人対戦やバトルモードで盛り上がる、N64を代表する対戦レースの定番。今も色あせない面白さと中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "マリオカート64",
+        "N64",
+        "レース",
+        "対戦"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-price-collection",
+      "title": "N64ソフトの相場とコレクションの始め方｜集める前に知ること",
+      "description": "ニンテンドウ64ソフトの中古相場の考え方と、コレクションの始め方を解説。状態による価格差、完品の価値、集め方のコツと、所持管理に便利なN64チェッカーを紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "相場",
+        "コレクション",
+        "中古"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-goldeneye",
+      "title": "ゴールデンアイ007の魅力｜FPSブームを作ったN64の名作",
+      "description": "『ゴールデンアイ 007』の魅力を解説。映画007を題材に、4人対戦の分割画面で社会現象を起こしたFPSの金字塔。今も語り継がれる面白さと中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "ゴールデンアイ007",
+        "N64",
+        "シューティング",
+        "FPS"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-perfect-dark",
+      "title": "パーフェクトダークの魅力｜ゴールデンアイの系譜を継ぐN64のFPS",
+      "description": "『パーフェクトダーク』の魅力を解説。ゴールデンアイのスタッフが手がけた、SF世界の本格FPS。ボリュームと完成度で高く評価される名作の面白さを紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "パーフェクトダーク",
+        "N64",
+        "シューティング",
+        "FPS"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-banjo",
+      "title": "バンジョーとカズーイの大冒険の魅力｜収集3Dアクションの傑作",
+      "description": "『バンジョーとカズーイの大冒険』の魅力を解説。クマと鳥のコンビで広大なステージを探索する収集型3Dアクションの傑作。続編や中古の探し方も紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "バンジョーとカズーイの大冒険",
+        "N64",
+        "アクション",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-donkey-kong-64",
+      "title": "ドンキーコング64の魅力｜ボリューム満点の3Dアクション",
+      "description": "『ドンキーコング64』の魅力を解説。5体のコングを切り替えて遊ぶ、圧倒的ボリュームの3Dアクション。大量の収集要素と中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "ドンキーコング64",
+        "N64",
+        "アクション",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-zelda-mujura",
+      "title": "ゼルダの伝説 ムジュラの仮面の魅力｜3日間ループの異色ゼルダ",
+      "description": "『ゼルダの伝説 ムジュラの仮面』の魅力を解説。3日間の時間ループと仮面変身が生む緊張感と濃密な世界。時のオカリナの続編的名作の面白さを紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "ゼルダの伝説",
+        "ムジュラの仮面",
+        "N64",
+        "アクション"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-star-fox-64",
+      "title": "スターフォックス64の魅力｜振動を体感する3Dシューティング",
+      "description": "『スターフォックス64』の魅力を解説。振動パック同梱で話題を呼んだ、爽快な3Dシューティング。分岐ルートや名台詞、中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "スターフォックス64",
+        "N64",
+        "シューティング",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-mario-party",
+      "title": "マリオパーティ（N64）の魅力｜パーティゲームの定番を作った一本",
+      "description": "初代『マリオパーティ』の魅力を解説。すごろくとミニゲームで盛り上がる、パーティゲームの定番を確立したN64の名作。みんなで遊ぶ楽しさを紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "マリオパーティ",
+        "N64",
+        "パーティ",
+        "テーブル"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-sin-and-punishment",
+      "title": "罪と罰 〜地球の継承者〜の魅力｜カルト的人気のN64シューティング",
+      "description": "『罪と罰 地球の継承者』の魅力を解説。トレジャーが手がけた、後年さらに評価が高まったカルト的3Dガンアクション。硬派な面白さと中古の探し方を紹介します。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "罪と罰",
+        "N64",
+        "シューティング",
+        "名作"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-shooting",
+      "title": "N64シューティング・FPSおすすめ｜対戦で盛り上がる名作",
+      "description": "ニンテンドウ64のシューティング・FPSから、今遊んでも面白いおすすめ名作を実タイトルで紹介。ゴールデンアイやパーフェクトダークなど、対戦でも盛り上がる作品をまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "シューティング",
+        "FPS",
+        "おすすめ"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-year",
+      "title": "N64発売タイトルの歴史・年表｜1996〜2001年の代表作",
+      "description": "ニンテンドウ64のソフトを発売年で振り返る年表。1996年のローンチから2001年まで、各年の代表作を実タイトルで紹介し、N64の歩みをまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "歴史",
+        "年表",
+        "発売年"
+      ],
+      "status": "published"
+    },
+    {
+      "slug": "n64-controller",
+      "title": "N64コントローラーと周辺機器の基礎知識｜3本足・振動パック・メモリー",
+      "description": "ニンテンドウ64のコントローラーと周辺機器を解説。特徴的な3本足デザインや3Dスティック、振動パック、コントローラーパック（メモリー）、拡張パックの役割を、集める前に知っておきたいポイントとしてまとめました。",
+      "date": "2026-07-08",
+      "category": "n64",
+      "tags": [
+        "N64",
+        "コントローラー",
+        "周辺機器",
+        "解説"
+      ],
+      "status": "published"
+    }
+  ],
+  "updated": "2026-07-01",
+  "count": 134
+}

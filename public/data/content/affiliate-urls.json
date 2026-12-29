@@ -1,0 +1,34 @@
+{
+  "_comment": "アフィリエイトURLの一元管理ファイル。各プログラムに承認されたら、そのプロバイダの enabled を true にして ID/タグを入れるだけで、全1447ゲームページと相場ページに一括反映されます（app.js が読み込んで buy-btn を書き換えます）。承認前は enabled:false のままにしておけば、リンクは素の検索URL（収益なし）のまま動きます。",
+  "amazon": {
+    "enabled": false,
+    "_howto": "Amazonアソシエイト承認後: associateTag に自分のトラッキングID（例 yourname-22）を入れ、enabled を true に。",
+    "associateTag": "XXXXXXXX-22",
+    "searchUrlTemplate": "https://www.amazon.co.jp/s?k={query}&tag={tag}"
+  },
+  "rakuten": {
+    "enabled": false,
+    "_howto": "楽天アフィリエイト承認後: affiliateId に自分のアフィリエイトID（20桁前後の英数.区切り）を入れ、enabled を true に。app.js が hb.afl.rakuten.co.jp のアフィリンクでラップします。",
+    "affiliateId": "",
+    "searchUrlTemplate": "https://search.rakuten.co.jp/search/mall/{query}/"
+  },
+  "surugaya": {
+    "enabled": false,
+    "_howto": "駿河屋アフィリエイト承認後: affiliateParam に管理画面で発行されるトラッキングパラメータ（例 aff_id=XXXXX の形。正確な形式はダッシュボードで確認）を入れ、enabled を true に。買う・売る（買取）両方で報酬対象。",
+    "affiliateParam": "",
+    "searchUrlTemplate": "https://www.suruga-ya.jp/search?category=&search_word={query}",
+    "sellUrlTemplate": "https://www.suruga-ya.jp/search?category=&search_word={query}",
+    "showSell": true
+  },
+  "yahoo": {
+    "enabled": false,
+    "_howto": "Yahoo!ショッピングはバリューコマース(MyLink)経由。導入する場合は valueCommerceId を設定。現状の静的ページにYahooボタンは無いため任意。",
+    "valueCommerceId": "",
+    "searchUrlTemplate": "https://shopping.yahoo.co.jp/search?p={query}"
+  },
+  "a8": {
+    "enabled": false,
+    "mediaId": "",
+    "campaigns": []
+  }
+}

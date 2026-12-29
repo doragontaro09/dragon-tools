@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+
+# CSS/JSはクロール許可（レンダリングに必要）
+
+# SFC以外のカテゴリ（noindex済み・クロール不要）
+Disallow: /excel-tools/
+Disallow: /supermarket/
+Disallow: /life/
+Disallow: /ai/
+Disallow: /admin.html
+Disallow: /ai-template.html
+Disallow: /article-check.html
+Disallow: /adsense-check.html
+
+Sitemap: https://dragon-tools.net/sitemap.xml

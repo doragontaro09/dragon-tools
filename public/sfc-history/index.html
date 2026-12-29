@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スーパーファミコンの歴史と豆知識｜知って面白いSFCトリビア集 | Dragon Tools</title>
+  <meta name="description" content="スーパーファミコンの歴史を年表で解説し、Mode 7や特殊チップなどの技術、名作にまつわる豆知識まで38連発。カテゴリ別に選べる豆知識ガチャで、SFCトリビアを楽しく学べます。無料。">
+  <link rel="canonical" href="https://dragon-tools.net/sfc-history/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="スーパーファミコンの歴史と豆知識｜知って面白いSFCトリビア集">
+  <meta property="og:description" content="SFCの歴史を年表で解説。技術・名作・プレミアの豆知識38連発をカテゴリ別に楽しめます。">
+  <meta property="og:url" content="https://dragon-tools.net/sfc-history/">
+  <meta property="og:image" content="https://dragon-tools.net/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WBECEJGKGD');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164" crossorigin="anonymous"></script>
+  <style>
+    .trivia-card { border: 2px solid #a855f7; border-radius: 14px; padding: 22px; margin: var(--space-4) 0;
+      background: linear-gradient(180deg, rgba(124,58,237,.07), transparent); text-align: center; }
+    .trivia-card__label { font-size: var(--text-sm); font-weight: 700; color: #7c3aed; }
+    .trivia-card__cat { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:999px; background:#f0e6ff; color:#7c3aed; margin-left:6px; }
+    .trivia-card__text { font-size: 1.15rem; line-height: 1.75; margin: 12px 0 18px; min-height: 3.6em; display:flex; align-items:center; justify-content:center; }
+    .trivia-filters { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px; }
+    .trivia-chip { font-size:.85rem; padding:6px 14px; border-radius:999px; border:1.5px solid var(--color-border,#e5e5e5); background:var(--color-surface,#fff); color:inherit; cursor:pointer; }
+    .trivia-chip.is-active { background:#7c3aed; color:#fff; border-color:#7c3aed; }
+    .tl { list-style:none; padding:0; margin: var(--space-4) 0; }
+    .tl__item { position:relative; padding:0 0 18px 22px; border-left:2px solid var(--color-border,#e5e5e5); }
+    .tl__item:last-child { border-left:2px solid transparent; }
+    .tl__dot { position:absolute; left:-7px; top:2px; width:12px; height:12px; border-radius:50%; background:#a855f7; }
+    .tl__year { font-weight:800; color:#7c3aed; }
+    .tl__body { margin-top:2px; }
+    .fact-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:var(--space-4) 0; }
+    .fact { border:1px solid var(--color-border,#e5e5e5); border-radius:12px; padding:16px; }
+    .fact__h { font-weight:700; margin-bottom:6px; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb">
+          <li><a href="/">ホーム</a></li>
+          <li aria-current="page">スーパーファミコンの歴史と豆知識</li>
+        </ol>
+      </nav>
+
+      <div class="page-layout">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">📚 歴史・豆知識</div>
+            <h1 class="page-hero__title">スーパーファミコンの歴史と豆知識</h1>
+            <p class="page-hero__desc">スーパーファミコンの歩みを年表で振り返り、技術・名作・プレミアにまつわる豆知識を38連発で紹介。カテゴリを選んでボタンを押すたびに、新しいトリビアが楽しめます。</p>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <section aria-label="SFC豆知識">
+            <h2>🎲 SFC豆知識ガチャ</h2>
+            <div class="trivia-filters" id="triviaFilters">
+              <button class="trivia-chip is-active" data-cat="all">すべて</button>
+              <button class="trivia-chip" data-cat="tech">⚙️ 技術</button>
+              <button class="trivia-chip" data-cat="game">🎮 名作エピソード</button>
+              <button class="trivia-chip" data-cat="history">🕰️ 歴史・文化</button>
+              <button class="trivia-chip" data-cat="premium">💎 プレミア</button>
+            </div>
+            <div class="trivia-card">
+              <div><span class="trivia-card__label">SFC豆知識</span><span class="trivia-card__cat" id="triviaCat"></span></div>
+              <div class="trivia-card__text" id="triviaText">ボタンを押すと豆知識が表示されます。</div>
+              <button class="btn btn--primary" id="triviaBtn">別の豆知識を見る 🎲</button>
+            </div>
+          </section>
+
+          <section aria-label="SFCの歴史年表">
+            <h2>📅 スーパーファミコンの歴史年表</h2>
+            <ul class="tl">
+              <li class="tl__item"><span class="tl__dot"></span><span class="tl__year">1990年</span><div class="tl__body">スーパーファミコン発売。前世代のファミコンを継ぐ16ビット機として登場し、『スーパーマリオワールド』『F-ZERO』などが初期を彩りました。回転・拡大縮小の表現が話題を呼びました。</div></li>
+              <li class="tl__item"><span class="tl__dot"></span><span class="tl__year">1991〜1992年</span><div class="tl__body">ラインナップが一気に拡充。『ファイナルファンタジーIV』『ゼルダの伝説 神々のトライフォース』『ドラゴンクエストV』『スーパーマリオカート』『ストリートファイターII』など、後の定番が続々登場しました。</div></li>
+              <li class="tl__item"><span class="tl__dot"></span><span class="tl__year">1993〜1994年</span><div class="tl__body">円熟期から黄金期へ。『スターフォックス』が特殊チップでポリゴン表示に挑み、『ファイナルファンタジーVI』『スーパードンキーコング』『MOTHER2』など、表現・完成度の両面で頂点に近づきました。</div></li>
+              <li class="tl__item"><span class="tl__dot"></span><span class="tl__year">1995年</span><div class="tl__body">名作RPGラッシュの最盛期。『クロノ・トリガー』『ロマンシング サ・ガ3』『聖剣伝説3』『タクティクスオウガ』『天地創造』などが集中。衛星でゲームを配信する「サテラビュー」も登場しました。</div></li>
+              <li class="tl__item"><span class="tl__dot"></span><span class="tl__year">1996年〜</span><div class="tl__body">NINTENDO64の登場で次世代へ移行。それでも『スーパーマリオRPG』『星のカービィ スーパーデラックス』など後期の名作が生まれ、本体は日本で2000年代前半まで生産が続きました。</div></li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>⚙️ 知っておくと面白い技術のトリビア</h2>
+            <div class="fact-grid">
+              <div class="fact"><div class="fact__h">Mode 7（背景の回転・拡大縮小）</div><div>背景を回転・拡大縮小できる機能。F-ZEROやマリオカートの立体的なコース表現は、これによって実現されました。</div></div>
+              <div class="fact"><div class="fact__h">特殊チップ入りカセット</div><div>『スターフォックス』のスーパーFXチップや、処理を高速化するSA-1など、カセット側で本体の性能を拡張する仕組みがありました。</div></div>
+              <div class="fact"><div class="fact__h">豊かなサウンド</div><div>内蔵音源はソニーが開発に関わり、当時としては豊かなBGMを実現。名曲揃いのRPGを支えました。</div></div>
+              <div class="fact"><div class="fact__h">色数</div><div>32,768色の中から画面に多くの色を同時表示でき、鮮やかで表現力の高いグラフィックを可能にしました。</div></div>
+            </div>
+          </section>
+
+          <section>
+            <h2>もっと楽しむ</h2>
+            <ul>
+              <li><a href="/game-finder/">SFCソフト相性診断であなたに合う1本を見つける</a></li>
+              <li><a href="/articles/sfc-year-search/">発売年からSFCソフトを探す</a></li>
+              <li><a href="/articles/sfc-retro-game-market/">レトロゲーム市場でSFCが人気の理由</a></li>
+              <li><a href="/articles/sfc-battle-system/">SFC時代のRPG戦闘システムの魅力</a></li>
+              <li><a href="/games/">SFCチェッカーで所持ソフトを管理する</a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.3cf98a370d9d.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  (function () {
+    var CATLABEL = { tech:'⚙️ 技術', game:'🎮 名作エピソード', history:'🕰️ 歴史・文化', premium:'💎 プレミア' };
+    var TRIVIA = [
+      {c:'tech', t:'F-ZEROやスーパーマリオカートの立体的なコース表現は、背景を回転・拡大縮小できる「Mode 7」という機能によるものです。'},
+      {c:'tech', t:'『スターフォックス』は、カセットに搭載された「スーパーFXチップ」でポリゴン表示を実現しました。カセット側で本体の性能を拡張していたのです。'},
+      {c:'tech', t:'スーパーファミコンの内蔵音源は、ソニーが開発に関わったことで知られています。豊かなBGMの土台になりました。'},
+      {c:'tech', t:'SFCは32,768色の中から画面に多くの色を同時表示でき、鮮やかなグラフィックを可能にしました。'},
+      {c:'tech', t:'『スーパーマリオRPG』や『星のカービィ スーパーデラックス』など、一部のソフトは「SA-1」という補助チップで処理を高速化していました。'},
+      {c:'tech', t:'RPGなどセーブ機能のあるソフトの多くは、カセット内の電池でセーブを保持しています。電池が切れるとセーブが消えることがあります。'},
+      {c:'game', t:'『聖剣伝説2』は、幻に終わったSFC用CD-ROM周辺機器向けの企画を、カセットに収まる形へ作り直して発売された経緯があります。'},
+      {c:'game', t:'『クロノ・トリガー』は、坂口博信・堀井雄二・鳥山明という豪華メンバーによる「ドリームプロジェクト」として制作されました。'},
+      {c:'game', t:'クリア後に強さを引き継いで最初から遊ぶ「強くてニューゲーム」は、『クロノ・トリガー』で広く知られるようになりました。'},
+      {c:'game', t:'『MOTHER2 ギーグの逆襲』のキャッチコピーは、糸井重里による「おとなも こどもも、おねーさんも。」です。'},
+      {c:'game', t:'『MOTHER2』には「どせいさん」という独特のキャラクターが登場します。'},
+      {c:'game', t:'『ドラゴンクエストV』は、倒したモンスターが仲間になる「仲間モンスター」を大きく取り入れた作品として知られています。'},
+      {c:'game', t:'『ドラゴンクエストV』では結婚相手を選ぶことができ、その選択によって物語が変化します。'},
+      {c:'game', t:'『ファイナルファンタジーVI』には、14人もの操作可能キャラクターが登場します。群像劇と呼ばれるゆえんです。'},
+      {c:'game', t:'『ファイナルファンタジーVI』には、印象的なオペラの場面があることでも知られています。'},
+      {c:'game', t:'『ファイナルファンタジーIV』は、時間の流れの中で戦う「アクティブタイムバトル」を初めて採用した作品です。'},
+      {c:'game', t:'サガシリーズの「閃き」は、戦闘中にふいに新しい技をひらめくシステム。狙って出せないぶん、決まったときの喜びが大きいのが魅力です。'},
+      {c:'game', t:'ロマンシング サ・ガシリーズは、進め方を自分で決める「フリーシナリオ」が特徴です。'},
+      {c:'game', t:'『聖剣伝説3』では、6人の主人公から3人を選んでパーティを組み、選んだ組み合わせで物語が変わります。'},
+      {c:'game', t:'『聖剣伝説2』は最大3人、『聖剣伝説3』は最大2人の同時プレイに対応しています。'},
+      {c:'game', t:'『ライブ・ア・ライブ』は、原始・幕末・西部・近未来など7つの時代の短編で構成されたオムニバスRPGです。'},
+      {c:'game', t:'『スーパーメトロイド』は、能力を増やして行ける場所を広げていく探索型の設計が高く評価されています。'},
+      {c:'game', t:'『ゼルダの伝説 神々のトライフォース』には「表の世界」と「裏の世界」があり、行き来して謎を解きます。'},
+      {c:'game', t:'『スーパーマリオカート』には、風船を割り合う「バトルモード」があり、対戦を盛り上げました。'},
+      {c:'game', t:'『ストリートファイターII』は、社会現象になるほどの対戦格闘ブームを巻き起こしました。'},
+      {c:'game', t:'『星のカービィ スーパーデラックス』は、複数のモードを1本に収録した豪華な作りで知られます。'},
+      {c:'game', t:'『タクティクスオウガ』は、プレイヤーの選択によって物語が複数のルートに分岐します。'},
+      {c:'game', t:'『スーパーマリオRPG』は、任天堂とスクウェアが共同で手がけた、マリオ初のRPGです。'},
+      {c:'history', t:'海外では「Super Nintendo Entertainment System（SNES）」として展開され、本体やカセットの形は日本版と異なります。'},
+      {c:'history', t:'スーパーファミコンは、世界で累計約4,900万台を売り上げたとされています。'},
+      {c:'history', t:'本体は日本で2000年代前半まで生産が続けられました。ロングセラーのハードでもあります。'},
+      {c:'history', t:'1995年には、衛星データ放送でゲームを配信する「サテラビュー」という周辺機器も登場しました。'},
+      {c:'history', t:'スーパーファミコンで発売されたソフトは、当サイトの収録で全1447タイトル。RPGの黄金期を築いたハードでもあります。'},
+      {c:'history', t:'名作RPGは1994〜1995年に集中して発売され、この時期はSFC史でも屈指の充実ぶりでした。'},
+      {c:'history', t:'「スーパーファミコン」の名は、前世代のファミリーコンピュータ（ファミコン）の上位機種であることを表しています。'},
+      {c:'premium', t:'『レンダリング・レンジャーR2』は、通常発売されたSFCソフトの中でも最高峰のプレミア価格で知られています。'},
+      {c:'premium', t:'『マジカルポップン』など一部の高額プレミアソフトは、精巧な偽物が出回っているため、購入時は注意が必要です。'},
+      {c:'premium', t:'プレミア化しやすいのは、後期発売で生産数が少なく、リメイクや移植のないソフト。希少性が価格を押し上げます。'}
+    ];
+    var cat = 'all', last = -1;
+    var textEl = document.getElementById('triviaText');
+    var catEl = document.getElementById('triviaCat');
+    var btn = document.getElementById('triviaBtn');
+
+    function pool() { return cat === 'all' ? TRIVIA : TRIVIA.filter(function (x){ return x.c === cat; }); }
+    function shuffle() {
+      var arr = pool(); if (!arr.length) return;
+      var i; do { i = Math.floor(Math.random()*arr.length); } while (arr.length>1 && arr[i].t===textEl.textContent);
+      var item = arr[i];
+      textEl.textContent = item.t;
+      catEl.textContent = CATLABEL[item.c] || '';
+      try { gtag('event','trivia_shuffle',{cat:cat}); } catch(e){}
+    }
+    btn.addEventListener('click', shuffle);
+    document.getElementById('triviaFilters').addEventListener('click', function (e) {
+      var b = e.target.closest('.trivia-chip'); if (!b) return;
+      cat = b.getAttribute('data-cat');
+      Array.prototype.forEach.call(this.querySelectorAll('.trivia-chip'), function (c){ c.classList.toggle('is-active', c===b); });
+      shuffle();
+    });
+    shuffle();
+  })();
+  </script>
+</body>
+</html>

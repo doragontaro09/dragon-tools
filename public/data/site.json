@@ -1,0 +1,54 @@
+{
+  "siteName": "Dragon Tools",
+  "baseUrl": "https://dragon-tools.net",
+  "defaultMeta": {
+    "titleSuffix": " | Dragon Tools",
+    "description": "スーパーファミコン全1447タイトルの所持管理・発売日・ジャンル別・メーカー別・プレミア価格まで。SFCコレクター向け完全ガイド。SFCチェッカー無料。",
+    "ogImage": "/assets/og/default.png",
+    "robots": "index,follow"
+  },
+  "adSlots": {
+    "topBanner": true,
+    "midContent": true,
+    "bottomBanner": true,
+    "sidebarDesktop": true,
+    "anchorAutoAds": true
+  },
+  "nav": [
+    {
+      "label": "SFCソフト一覧",
+      "href": "/games/",
+      "icon": "gamepad"
+    },
+    {
+      "label": "メーカー別",
+      "href": "/sfc/makers/",
+      "icon": "building"
+    },
+    {
+      "label": "ジャンル別",
+      "href": "/sfc/genres/",
+      "icon": "tag"
+    },
+    {
+      "label": "発売年別",
+      "href": "/sfc/years/",
+      "icon": "calendar"
+    },
+    {
+      "label": "記事",
+      "href": "/articles/",
+      "icon": "book"
+    },
+    {
+      "label": "相性診断",
+      "href": "/game-finder/",
+      "icon": "target"
+    },
+    {
+      "label": "歴史・豆知識",
+      "href": "/sfc-history/",
+      "icon": "book"
+    }
+  ]
+}

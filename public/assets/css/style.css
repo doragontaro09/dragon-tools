@@ -1,0 +1,5 @@
+/* Dragon Tools
+ * 互換用スタイルシート。
+ * 一部ページが /assets/css/style.css を参照していたが実体が無く404が発生していたため作成。
+ * 実際のスタイルは variables/reset/base/layout/components/pages/sfc-pages/game-detail 各CSSが担う。
+ * 表示を変えないよう、ここには上書きルールを置かない。 */

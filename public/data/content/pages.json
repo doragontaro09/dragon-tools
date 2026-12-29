@@ -1,0 +1,1802 @@
+[
+  {
+    "url": "/",
+    "path": "index.html",
+    "lastmod": "2026-06-29",
+    "priority": 1.0
+  },
+  {
+    "url": "/tools/sfc-checker/",
+    "path": "tools/sfc-checker/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.9
+  },
+  {
+    "url": "/articles/adsense-review-checklist/",
+    "path": "articles/adsense-review-checklist/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/all-sfc-games.html",
+    "path": "articles/all-sfc-games.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/premium-sfc-games.html",
+    "path": "articles/premium-sfc-games.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/recommended-sfc-games.html",
+    "path": "articles/recommended-sfc-games.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/sfc-high-price.html",
+    "path": "articles/sfc-high-price.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/sfc-makers-list.html",
+    "path": "articles/sfc-makers-list.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/sfc-nintendo-list.html",
+    "path": "articles/sfc-nintendo-list.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/sfc-rpg-list.html",
+    "path": "articles/sfc-rpg-list.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/sfc-square-list.html",
+    "path": "articles/sfc-square-list.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/articles/template.html",
+    "path": "articles/template.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/",
+    "path": "sfc/genres/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/rpg/",
+    "path": "sfc/genres/rpg/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/その他/",
+    "path": "sfc/genres/その他/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/アクション/",
+    "path": "sfc/genres/アクション/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/アクションrpg/",
+    "path": "sfc/genres/アクションrpg/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/アドベンチャー/",
+    "path": "sfc/genres/アドベンチャー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/シミュレーション/",
+    "path": "sfc/genres/シミュレーション/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/シューティング/",
+    "path": "sfc/genres/シューティング/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/スポーツ/",
+    "path": "sfc/genres/スポーツ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/テーブル/",
+    "path": "sfc/genres/テーブル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/パズル/",
+    "path": "sfc/genres/パズル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/レース/",
+    "path": "sfc/genres/レース/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/genres/対戦格闘/",
+    "path": "sfc/genres/対戦格闘/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/",
+    "path": "sfc/makers/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/bossコミュニケーションズ/",
+    "path": "sfc/makers/bossコミュニケーションズ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/bps/",
+    "path": "sfc/makers/bps/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/den-z/",
+    "path": "sfc/makers/den-z/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/hal研究所/",
+    "path": "sfc/makers/hal研究所/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/j-ウイング/",
+    "path": "sfc/makers/j-ウイング/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/kaneko/",
+    "path": "sfc/makers/kaneko/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/kss/",
+    "path": "sfc/makers/kss/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ngp/",
+    "path": "sfc/makers/ngp/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/pow/",
+    "path": "sfc/makers/pow/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/riot/",
+    "path": "sfc/makers/riot/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/t-eソフト/",
+    "path": "sfc/makers/t-eソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/tnn/",
+    "path": "sfc/makers/tnn/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ubiソフト/",
+    "path": "sfc/makers/ubiソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/やのまん/",
+    "path": "sfc/makers/やのまん/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アイ-ジー-エス/",
+    "path": "sfc/makers/アイ-ジー-エス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アイマックス/",
+    "path": "sfc/makers/アイマックス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アイレム/",
+    "path": "sfc/makers/アイレム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アウトリガー工房/",
+    "path": "sfc/makers/アウトリガー工房/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アクセラ/",
+    "path": "sfc/makers/アクセラ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アクティビジョンジャパン/",
+    "path": "sfc/makers/アクティビジョンジャパン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アクレイム-ジャパン/",
+    "path": "sfc/makers/アクレイム-ジャパン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アスキー/",
+    "path": "sfc/makers/アスキー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アスク講談社/",
+    "path": "sfc/makers/アスク講談社/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アスミック/",
+    "path": "sfc/makers/アスミック/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アテナ/",
+    "path": "sfc/makers/アテナ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アトラス/",
+    "path": "sfc/makers/アトラス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/アルトロン/",
+    "path": "sfc/makers/アルトロン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/イマジニア/",
+    "path": "sfc/makers/イマジニア/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/イマジニアズーム/",
+    "path": "sfc/makers/イマジニアズーム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/インテック/",
+    "path": "sfc/makers/インテック/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/インフォコム/",
+    "path": "sfc/makers/インフォコム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ウルフ-チーム/",
+    "path": "sfc/makers/ウルフ-チーム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エニックス/",
+    "path": "sfc/makers/エニックス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エピック-ソニーレコード/",
+    "path": "sfc/makers/エピック-ソニーレコード/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エポック社/",
+    "path": "sfc/makers/エポック社/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エレクトロ-ブレイン-ジャパン/",
+    "path": "sfc/makers/エレクトロ-ブレイン-ジャパン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エレクトロニック-アーツ-ビクター/",
+    "path": "sfc/makers/エレクトロニック-アーツ-ビクター/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/エンジェル/",
+    "path": "sfc/makers/エンジェル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/カプコン/",
+    "path": "sfc/makers/カプコン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/カルチャーブレーン/",
+    "path": "sfc/makers/カルチャーブレーン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/カロッツェリアジャパン/",
+    "path": "sfc/makers/カロッツェリアジャパン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/キャラクターソフト/",
+    "path": "sfc/makers/キャラクターソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/キングレコード/",
+    "path": "sfc/makers/キングレコード/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ギャップス/",
+    "path": "sfc/makers/ギャップス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/クエスト/",
+    "path": "sfc/makers/クエスト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ケイ-アミューズメントリース/",
+    "path": "sfc/makers/ケイ-アミューズメントリース/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ケムコ/",
+    "path": "sfc/makers/ケムコ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ゲームプラン21/",
+    "path": "sfc/makers/ゲームプラン21/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ココナッツジャパンエンターテイメント/",
+    "path": "sfc/makers/ココナッツジャパンエンターテイメント/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/コナミ/",
+    "path": "sfc/makers/コナミ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/コブラチーム/",
+    "path": "sfc/makers/コブラチーム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/コンパイル/",
+    "path": "sfc/makers/コンパイル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/サミー/",
+    "path": "sfc/makers/サミー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/サンソフト/",
+    "path": "sfc/makers/サンソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ザウルス/",
+    "path": "sfc/makers/ザウルス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/シグマ商事/",
+    "path": "sfc/makers/シグマ商事/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/システムサコム/",
+    "path": "sfc/makers/システムサコム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/シャノアール/",
+    "path": "sfc/makers/シャノアール/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ショウエイシステム/",
+    "path": "sfc/makers/ショウエイシステム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ジャレコ/",
+    "path": "sfc/makers/ジャレコ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/スクウェア/",
+    "path": "sfc/makers/スクウェア/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/スターフィッシュデータ/",
+    "path": "sfc/makers/スターフィッシュデータ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/セタ/",
+    "path": "sfc/makers/セタ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ソフエル/",
+    "path": "sfc/makers/ソフエル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/タイトー/",
+    "path": "sfc/makers/タイトー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/タカラ/",
+    "path": "sfc/makers/タカラ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ダイナミック企画/",
+    "path": "sfc/makers/ダイナミック企画/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/チュンソフト/",
+    "path": "sfc/makers/チュンソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ツクダオリジナル/",
+    "path": "sfc/makers/ツクダオリジナル/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/テイジイエル-tgl/",
+    "path": "sfc/makers/テイジイエル-tgl/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/テイチク/",
+    "path": "sfc/makers/テイチク/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/テクノスジャパン/",
+    "path": "sfc/makers/テクノスジャパン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/テクモ/",
+    "path": "sfc/makers/テクモ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/データイースト/",
+    "path": "sfc/makers/データイースト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/データム-ポリスター/",
+    "path": "sfc/makers/データム-ポリスター/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/トミー/",
+    "path": "sfc/makers/トミー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/トンキンハウス/",
+    "path": "sfc/makers/トンキンハウス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ナグザット/",
+    "path": "sfc/makers/ナグザット/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ナツメ/",
+    "path": "sfc/makers/ナツメ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ナムコ/",
+    "path": "sfc/makers/ナムコ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ハドソン/",
+    "path": "sfc/makers/ハドソン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バップ/",
+    "path": "sfc/makers/バップ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バナレックス/",
+    "path": "sfc/makers/バナレックス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バリエ/",
+    "path": "sfc/makers/バリエ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バンダイ/",
+    "path": "sfc/makers/バンダイ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バンプレスト-ザムス/",
+    "path": "sfc/makers/バンプレスト-ザムス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/バンプレスト/",
+    "path": "sfc/makers/バンプレスト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/パイオニアldc/",
+    "path": "sfc/makers/パイオニアldc/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/パック-イン-ビデオ/",
+    "path": "sfc/makers/パック-イン-ビデオ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/パルソフト/",
+    "path": "sfc/makers/パルソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヒューマン/",
+    "path": "sfc/makers/ヒューマン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヒロ/",
+    "path": "sfc/makers/ヒロ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビクターインタラクティブソフトウェア-パック-イン-ソフト/",
+    "path": "sfc/makers/ビクターインタラクティブソフトウェア-パック-イン-ソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビクターエンタテインメント/",
+    "path": "sfc/makers/ビクターエンタテインメント/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビスコ/",
+    "path": "sfc/makers/ビスコ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビック東海/",
+    "path": "sfc/makers/ビック東海/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビデオシステム/",
+    "path": "sfc/makers/ビデオシステム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ビーアイ/",
+    "path": "sfc/makers/ビーアイ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/フォーラム/",
+    "path": "sfc/makers/フォーラム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヘクト/",
+    "path": "sfc/makers/ヘクト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ベック/",
+    "path": "sfc/makers/ベック/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ホット-ビィ/",
+    "path": "sfc/makers/ホット-ビィ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ホリ電機/",
+    "path": "sfc/makers/ホリ電機/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ボトムアップ/",
+    "path": "sfc/makers/ボトムアップ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ポッポ/",
+    "path": "sfc/makers/ポッポ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ポニーキャニオン/",
+    "path": "sfc/makers/ポニーキャニオン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/マイクロアカデミー/",
+    "path": "sfc/makers/マイクロアカデミー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/マイクロネット/",
+    "path": "sfc/makers/マイクロネット/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/マイクロワールド/",
+    "path": "sfc/makers/マイクロワールド/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/マジファクト/",
+    "path": "sfc/makers/マジファクト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ミサワエンターテインメント/",
+    "path": "sfc/makers/ミサワエンターテインメント/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/メディアファクトリー/",
+    "path": "sfc/makers/メディアファクトリー/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/メディアリング/",
+    "path": "sfc/makers/メディアリング/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/メディアワークス/",
+    "path": "sfc/makers/メディアワークス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/メルダック/",
+    "path": "sfc/makers/メルダック/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ユタカ/",
+    "path": "sfc/makers/ユタカ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ユーメディア/",
+    "path": "sfc/makers/ユーメディア/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヨネザワ/",
+    "path": "sfc/makers/ヨネザワ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ライトスタッフ/",
+    "path": "sfc/makers/ライトスタッフ/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/レーザーソフト/",
+    "path": "sfc/makers/レーザーソフト/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ロジーク/",
+    "path": "sfc/makers/ロジーク/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヴァージンインタラクティブエンターテインメント/",
+    "path": "sfc/makers/ヴァージンインタラクティブエンターテインメント/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヴァージンゲーム/",
+    "path": "sfc/makers/ヴァージンゲーム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/ヴィジット/",
+    "path": "sfc/makers/ヴィジット/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/三井不動産-電通/",
+    "path": "sfc/makers/三井不動産-電通/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/世界文化社/",
+    "path": "sfc/makers/世界文化社/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/任天堂/",
+    "path": "sfc/makers/任天堂/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/光栄/",
+    "path": "sfc/makers/光栄/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/四次元/",
+    "path": "sfc/makers/四次元/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/徳間書店/",
+    "path": "sfc/makers/徳間書店/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/徳間書店インターメディア/",
+    "path": "sfc/makers/徳間書店インターメディア/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本クラリービジネス/",
+    "path": "sfc/makers/日本クラリービジネス/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本コンピュータシステム/",
+    "path": "sfc/makers/日本コンピュータシステム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本シスコン/",
+    "path": "sfc/makers/日本シスコン/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本テレネット-ウルフ-チーム/",
+    "path": "sfc/makers/日本テレネット-ウルフ-チーム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本テレネット/",
+    "path": "sfc/makers/日本テレネット/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本ファルコム/",
+    "path": "sfc/makers/日本ファルコム/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/日本物産/",
+    "path": "sfc/makers/日本物産/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/東宝-小学館プロダクション/",
+    "path": "sfc/makers/東宝-小学館プロダクション/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/東宝/",
+    "path": "sfc/makers/東宝/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/東映動画/",
+    "path": "sfc/makers/東映動画/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/東芝emi/",
+    "path": "sfc/makers/東芝emi/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/角川書店/",
+    "path": "sfc/makers/角川書店/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/sfc/makers/魔法/",
+    "path": "sfc/makers/魔法/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.8
+  },
+  {
+    "url": "/about/",
+    "path": "about/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/ai/",
+    "path": "ai/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/contact/",
+    "path": "contact/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/excel-tools/",
+    "path": "excel-tools/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/games/",
+    "path": "games/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/google8fec008c5065f563.html",
+    "path": "google8fec008c5065f563.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/life/",
+    "path": "life/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/privacy/",
+    "path": "privacy/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/rankings/sfc-rpg-ranking/",
+    "path": "rankings/sfc-rpg-ranking/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/",
+    "path": "sfc/games/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0002/",
+    "path": "sfc/games/sfc-0002/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0003/",
+    "path": "sfc/games/sfc-0003/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0011/",
+    "path": "sfc/games/sfc-0011/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0016/",
+    "path": "sfc/games/sfc-0016/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0019/",
+    "path": "sfc/games/sfc-0019/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0020/",
+    "path": "sfc/games/sfc-0020/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0021/",
+    "path": "sfc/games/sfc-0021/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0022/",
+    "path": "sfc/games/sfc-0022/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0029/",
+    "path": "sfc/games/sfc-0029/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0035/",
+    "path": "sfc/games/sfc-0035/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0039/",
+    "path": "sfc/games/sfc-0039/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0059/",
+    "path": "sfc/games/sfc-0059/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0062/",
+    "path": "sfc/games/sfc-0062/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0127/",
+    "path": "sfc/games/sfc-0127/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0133/",
+    "path": "sfc/games/sfc-0133/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0136/",
+    "path": "sfc/games/sfc-0136/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0143/",
+    "path": "sfc/games/sfc-0143/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0153/",
+    "path": "sfc/games/sfc-0153/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0155/",
+    "path": "sfc/games/sfc-0155/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0156/",
+    "path": "sfc/games/sfc-0156/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0175/",
+    "path": "sfc/games/sfc-0175/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0176/",
+    "path": "sfc/games/sfc-0176/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0177/",
+    "path": "sfc/games/sfc-0177/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0204/",
+    "path": "sfc/games/sfc-0204/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0205/",
+    "path": "sfc/games/sfc-0205/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0206/",
+    "path": "sfc/games/sfc-0206/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0207/",
+    "path": "sfc/games/sfc-0207/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0208/",
+    "path": "sfc/games/sfc-0208/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0219/",
+    "path": "sfc/games/sfc-0219/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0220/",
+    "path": "sfc/games/sfc-0220/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0221/",
+    "path": "sfc/games/sfc-0221/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0233/",
+    "path": "sfc/games/sfc-0233/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0241/",
+    "path": "sfc/games/sfc-0241/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0263/",
+    "path": "sfc/games/sfc-0263/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0272/",
+    "path": "sfc/games/sfc-0272/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0274/",
+    "path": "sfc/games/sfc-0274/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0281/",
+    "path": "sfc/games/sfc-0281/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0316/",
+    "path": "sfc/games/sfc-0316/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0318/",
+    "path": "sfc/games/sfc-0318/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0319/",
+    "path": "sfc/games/sfc-0319/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0324/",
+    "path": "sfc/games/sfc-0324/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0331/",
+    "path": "sfc/games/sfc-0331/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0340/",
+    "path": "sfc/games/sfc-0340/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0358/",
+    "path": "sfc/games/sfc-0358/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0361/",
+    "path": "sfc/games/sfc-0361/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0379/",
+    "path": "sfc/games/sfc-0379/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0393/",
+    "path": "sfc/games/sfc-0393/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0397/",
+    "path": "sfc/games/sfc-0397/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0398/",
+    "path": "sfc/games/sfc-0398/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0399/",
+    "path": "sfc/games/sfc-0399/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0400/",
+    "path": "sfc/games/sfc-0400/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0401/",
+    "path": "sfc/games/sfc-0401/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0410/",
+    "path": "sfc/games/sfc-0410/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0411/",
+    "path": "sfc/games/sfc-0411/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0412/",
+    "path": "sfc/games/sfc-0412/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0413/",
+    "path": "sfc/games/sfc-0413/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0414/",
+    "path": "sfc/games/sfc-0414/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0415/",
+    "path": "sfc/games/sfc-0415/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0416/",
+    "path": "sfc/games/sfc-0416/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0417/",
+    "path": "sfc/games/sfc-0417/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0418/",
+    "path": "sfc/games/sfc-0418/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0419/",
+    "path": "sfc/games/sfc-0419/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0420/",
+    "path": "sfc/games/sfc-0420/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0436/",
+    "path": "sfc/games/sfc-0436/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0454/",
+    "path": "sfc/games/sfc-0454/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0463/",
+    "path": "sfc/games/sfc-0463/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0488/",
+    "path": "sfc/games/sfc-0488/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0492/",
+    "path": "sfc/games/sfc-0492/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0493/",
+    "path": "sfc/games/sfc-0493/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0515/",
+    "path": "sfc/games/sfc-0515/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0534/",
+    "path": "sfc/games/sfc-0534/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0535/",
+    "path": "sfc/games/sfc-0535/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0552/",
+    "path": "sfc/games/sfc-0552/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0554/",
+    "path": "sfc/games/sfc-0554/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0555/",
+    "path": "sfc/games/sfc-0555/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0560/",
+    "path": "sfc/games/sfc-0560/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0589/",
+    "path": "sfc/games/sfc-0589/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0590/",
+    "path": "sfc/games/sfc-0590/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0591/",
+    "path": "sfc/games/sfc-0591/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0614/",
+    "path": "sfc/games/sfc-0614/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0615/",
+    "path": "sfc/games/sfc-0615/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0616/",
+    "path": "sfc/games/sfc-0616/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0617/",
+    "path": "sfc/games/sfc-0617/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0618/",
+    "path": "sfc/games/sfc-0618/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0619/",
+    "path": "sfc/games/sfc-0619/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0633/",
+    "path": "sfc/games/sfc-0633/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0634/",
+    "path": "sfc/games/sfc-0634/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0635/",
+    "path": "sfc/games/sfc-0635/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0636/",
+    "path": "sfc/games/sfc-0636/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0637/",
+    "path": "sfc/games/sfc-0637/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0638/",
+    "path": "sfc/games/sfc-0638/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0639/",
+    "path": "sfc/games/sfc-0639/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0640/",
+    "path": "sfc/games/sfc-0640/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0641/",
+    "path": "sfc/games/sfc-0641/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0659/",
+    "path": "sfc/games/sfc-0659/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0660/",
+    "path": "sfc/games/sfc-0660/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0661/",
+    "path": "sfc/games/sfc-0661/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0662/",
+    "path": "sfc/games/sfc-0662/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0663/",
+    "path": "sfc/games/sfc-0663/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/games/sfc-0664/",
+    "path": "sfc/games/sfc-0664/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/",
+    "path": "sfc/years/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1990/",
+    "path": "sfc/years/1990/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1991/",
+    "path": "sfc/years/1991/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1992/",
+    "path": "sfc/years/1992/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1993/",
+    "path": "sfc/years/1993/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1994/",
+    "path": "sfc/years/1994/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1995/",
+    "path": "sfc/years/1995/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1996/",
+    "path": "sfc/years/1996/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1997/",
+    "path": "sfc/years/1997/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1998/",
+    "path": "sfc/years/1998/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/1999/",
+    "path": "sfc/years/1999/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/sfc/years/2000/",
+    "path": "sfc/years/2000/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/supermarket/",
+    "path": "supermarket/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/terms.html",
+    "path": "terms.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/age-calculator/",
+    "path": "tools/age-calculator/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/age.html",
+    "path": "tools/age.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/bmi.html",
+    "path": "tools/bmi.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/gross-profit-calculator/",
+    "path": "tools/gross-profit-calculator/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/pop-generator/",
+    "path": "tools/pop-generator/index.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  },
+  {
+    "url": "/tools/wareki.html",
+    "path": "tools/wareki.html",
+    "lastmod": "2026-06-29",
+    "priority": 0.7
+  }
+]

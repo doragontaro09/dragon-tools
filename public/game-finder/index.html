@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SFCソフト相性診断｜あなたに合う1本を見つける | Dragon Tools</title>
+  <meta name="description" content="かんたんな質問に答えるだけで、あなたにぴったりのスーパーファミコンの名作を診断。RPG・アクション・対戦など、好みや遊び方に合う1本をおすすめします。無料。">
+  <link rel="canonical" href="https://dragon-tools.net/game-finder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SFCソフト相性診断｜あなたに合う1本を見つける">
+  <meta property="og:description" content="質問に答えるだけで、あなたに合うSFC名作を診断。好みや遊び方にぴったりの1本をおすすめします。">
+  <meta property="og:url" content="https://dragon-tools.net/game-finder/">
+  <meta property="og:image" content="https://dragon-tools.net/assets/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="robots" content="index,follow">
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WBECEJGKGD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WBECEJGKGD');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164" crossorigin="anonymous"></script>
+  <style>
+    .gf-quiz { margin-top: var(--space-6); }
+    .gf-progress { height: 6px; background: var(--color-border, #e5e5e5); border-radius: 999px; overflow: hidden; margin-bottom: var(--space-4); }
+    .gf-progress__bar { height: 100%; background: linear-gradient(90deg,#7c3aed,#c084fc); width: 0; transition: width .3s ease; }
+    .gf-step__count { font-size: var(--text-sm); color: var(--color-text-muted, #888); margin-bottom: var(--space-2); }
+    .gf-step__q { font-size: var(--text-xl, 1.25rem); font-weight: 700; margin-bottom: var(--space-4); }
+    .gf-options { display: grid; gap: 12px; }
+    .gf-option { display: block; width: 100%; text-align: left; padding: 16px 18px; border: 2px solid var(--color-border, #e5e5e5);
+      border-radius: 12px; background: var(--color-surface, #fff); color: inherit; cursor: pointer; font-size: 1rem; transition: all .15s ease; }
+    .gf-option:hover { border-color: #a855f7; transform: translateY(-1px); }
+    .gf-actions { margin-top: var(--space-4); display: flex; gap: 10px; flex-wrap: wrap; }
+    .gf-result__card { border: 2px solid #a855f7; border-radius: 14px; padding: 20px; margin-bottom: var(--space-4);
+      background: linear-gradient(180deg, rgba(124,58,237,.06), transparent); }
+    .gf-result__label { display: inline-block; font-size: var(--text-sm); font-weight: 700; color: #7c3aed; margin-bottom: 6px; }
+    .gf-result__title { font-size: 1.4rem; font-weight: 800; margin: 4px 0 8px; }
+    .gf-result__meta { font-size: var(--text-sm); color: var(--color-text-muted, #888); margin-bottom: 8px; }
+    .gf-result__why { margin-bottom: 14px; }
+    .gf-result__links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .gf-alt { border: 1px solid var(--color-border, #e5e5e5); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+    .gf-alt__title { font-weight: 700; }
+    .gf-alt__title a { color: inherit; }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header" role="banner"></header>
+
+  <main class="site-main" id="main-content">
+    <div class="container">
+      <nav aria-label="パンくず">
+        <ol class="breadcrumb" id="breadcrumb">
+          <li><a href="/">ホーム</a></li>
+          <li aria-current="page">SFCソフト相性診断</li>
+        </ol>
+      </nav>
+
+      <div class="page-layout">
+        <div>
+          <div class="page-hero">
+            <div class="page-hero__category">🎮 診断</div>
+            <h1 class="page-hero__title">SFCソフト相性診断</h1>
+            <p class="page-hero__desc">かんたんな質問に答えるだけで、あなたにぴったりのスーパーファミコンの名作を診断します。1447本の中から、好みと遊び方に合う1本をおすすめ。所要1分・無料です。</p>
+          </div>
+
+          <div class="ad-slot ad-slot--banner" id="ad-top-banner" aria-label="広告">
+            <span class="ad-slot__placeholder" aria-hidden="true">広告</span>
+          </div>
+
+          <div class="tool-form-card gf-quiz" style="margin-top:var(--space-6);">
+            <div class="gf-progress"><div class="gf-progress__bar" id="gfBar"></div></div>
+            <div id="gfStep"></div>
+            <div id="gfResult" style="display:none;"></div>
+            <div class="gf-actions" id="gfNav"></div>
+          </div>
+
+          <div style="margin-top:var(--space-6);">
+            <p>もっとじっくり選びたいときは、こちらも参考になります。</p>
+            <ul>
+              <li><a href="/articles/sfc-rpg-ranking-2026/">2026年版 SFC RPGランキング</a></li>
+              <li><a href="/articles/sfc-rpg-beginner/">SFC RPG初心者が最初に遊ぶべき名作</a></li>
+              <li><a href="/games/">SFCチェッカーで所持ソフトを管理する</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer" role="contentinfo"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/app.3cf98a370d9d.js"></script>
+  <script src="/assets/js/analytics.js"></script>
+  <script src="/assets/js/search.js"></script>
+  <script>
+  (function () {
+    // レビュー済み名作（表示用：出たときはレビューへ誘導＋一言）
+    var CURATED = {
+      'sfc-0281':{r:'chrono-trigger-masterpiece',why:'時間移動の物語をテンポよく楽しめる、まず一本に最適な名作。'},
+      'sfc-1156':{r:'ff6-masterpiece',why:'大勢のキャラが主役の群像劇。物語に引き込まれたい人に。'},
+      'sfc-0920':{r:'dq5-sfc-recommend',why:'親子三代の物語で泣ける王道RPG。'},
+      'sfc-1155':{r:'final-fantasy-5',why:'ジョブ育成の自由度が主役。試して強くするのが好きな人に。'},
+      'sfc-1153':{r:'final-fantasy-4',why:'物語の推進力が強い、物語重視RPG。'},
+      'sfc-0743':{r:'seiken-densetsu-2',why:'リアルタイム戦闘＋協力プレイ。誰かと遊びたい人に。'},
+      'sfc-0744':{r:'seiken-densetsu-3',why:'主人公選択と協力プレイ。周回して長く遊びたい人に。'},
+      'sfc-1431':{r:'romancing-saga3-guide',why:'自由度が高く、自分で世界を切り開く手応え。'},
+      'sfc-1430':{r:'romancing-saga-2',why:'世代を継承する独特の構成。歯ごたえを求める人に。'},
+      'sfc-1368':{r:'live-a-live',why:'7つの時代のオムニバス。短く濃く、他にない体験。'},
+      'sfc-1271':{r:'mother2-popular',why:'現代を舞台にした唯一無二の世界観と言葉のセンス。'},
+      'sfc-0817':{r:'tactics-ogre',why:'考える戦術と重厚な物語。じっくり歯ごたえ派に。'},
+      'sfc-0672':{r:'super-mario-rpg',why:'軽快さとRPGの手応えが両立。RPG入門に最適。'},
+      'sfc-0921':{r:'dragon-quest-6',why:'転職の育成自由度と二つの世界の物語。'},
+      'sfc-0919':{r:'dragon-quest-3-sfc',why:'仲間を自分で作る王道の原点。'}
+    };
+
+    // ジャンルから診断用タグを自動付与（全1447本を同じ土俵で評価）
+    function deriveTags(g) {
+      var gn = g.genre || '', t = [];
+      if (gn === 'RPG') t.push('story','build','solo','fantasy');
+      else if (gn === 'アクションRPG') t.push('action','story','solo','fantasy');
+      else if (gn === 'アクション') t.push('action','solo');
+      else if (gn === 'シューティング') t.push('action','solo','tempo','scifi');
+      else if (gn === '対戦格闘') t.push('multi','coop','action','short','tempo');
+      else if (gn === 'パズル') t.push('multi','coop','short','tempo');
+      else if (gn === 'レース') t.push('action','short','tempo','scifi');
+      else if (gn === 'スポーツ') t.push('multi','coop','short','tempo');
+      else if (gn === 'シミュレーション') t.push('build','solo');
+      else if (gn === 'テーブル') t.push('multi','coop','short');
+      else if (gn === 'アドベンチャー') t.push('story','unique','solo','modern');
+      else t.push('unique','solo');
+      // 難易度の傾向（ゆるめのヒューリスティック）
+      if (/アクション|シューティング|対戦格闘|レース/.test(gn)) t.push('mid','hard');
+      else if (/パズル|スポーツ|テーブル/.test(gn)) t.push('easy','mid');
+      else t.push('mid');
+      return t;
+    }
+    function autoWhy(g) {
+      var y = (g.releaseDate||'').slice(0,4);
+      return (g.maker ? g.maker + 'が' : '') + (y ? y + '年に発売した' : '') + (g.genre||'ソフト') + '。あなたの好みに合いそうな一本です。';
+    }
+
+    var QUESTIONS = [
+      {q:'いま、どんな気分で遊びたい？', w:3, opts:[
+        {label:'じっくり物語に浸りたい', tags:['story']},
+        {label:'育成・戦略で頭を使いたい', tags:['build']},
+        {label:'爽快にアクションしたい', tags:['action']},
+        {label:'みんなで対戦・協力したい', tags:['multi']},
+        {label:'変わった・唯一無二の体験がしたい', tags:['unique']}
+      ]},
+      {q:'どんなふうに遊ぶことが多い？', w:2, opts:[
+        {label:'一人でじっくり', tags:['solo']},
+        {label:'誰かと一緒に', tags:['coop','multi']},
+        {label:'スキマ時間に手軽に', tags:['short']}
+      ]},
+      {q:'好きな世界観は？', w:1, opts:[
+        {label:'王道ファンタジー（剣と魔法）', tags:['fantasy']},
+        {label:'現代・日常が舞台', tags:['modern']},
+        {label:'SF・メカ・近未来', tags:['scifi']},
+        {label:'ダーク・ホラー・怖いもの', tags:['horror']},
+        {label:'こだわらない', tags:[]}
+      ]},
+      {q:'難易度の好みは？', w:1, opts:[
+        {label:'やさしめ・入門向けがいい', tags:['easy']},
+        {label:'ほどほどの手応え', tags:['mid']},
+        {label:'歯ごたえのある高難度', tags:['hard']}
+      ]},
+      {q:'いちばん重視するのは？', w:3, opts:[
+        {label:'物語・感動', tags:['story']},
+        {label:'育成・やり込み', tags:['build']},
+        {label:'テンポ・爽快感', tags:['tempo','action']},
+        {label:'独創性・雰囲気', tags:['unique']}
+      ]},
+      {q:'新しい発見はお好き？', w:1, opts:[
+        {label:'定番の名作を知りたい', tags:['solo']},
+        {label:'マイナーでも面白ければOK', tags:[]},
+        {label:'とにかく意外な1本に出会いたい', tags:[]}
+      ]}
+    ];
+
+    var idx = 0, picked = [], surprise = 0;
+    var stepEl = document.getElementById('gfStep');
+    var resEl = document.getElementById('gfResult');
+    var navEl = document.getElementById('gfNav');
+    var barEl = document.getElementById('gfBar');
+    var ALL = [];
+    var dataReady = fetch('/data/games/sfc.json').then(function(r){return r.json();}).then(function(d){ ALL = d || []; }).catch(function(){ ALL = []; });
+
+    function render() {
+      resEl.style.display = 'none'; stepEl.style.display = 'block';
+      var Q = QUESTIONS[idx];
+      barEl.style.width = (idx / QUESTIONS.length * 100) + '%';
+      var html = '<div class="gf-step__count">質問 ' + (idx+1) + ' / ' + QUESTIONS.length + '</div>';
+      html += '<div class="gf-step__q">' + Q.q + '</div><div class="gf-options">';
+      Q.opts.forEach(function (o, i) { html += '<button class="gf-option" data-i="' + i + '">' + o.label + '</button>'; });
+      html += '</div>';
+      stepEl.innerHTML = html;
+      navEl.innerHTML = idx > 0 ? '<button class="btn btn--outline" id="gfBack">← 戻る</button>' : '';
+      Array.prototype.forEach.call(stepEl.querySelectorAll('.gf-option'), function (b) {
+        b.addEventListener('click', function () { choose(parseInt(b.getAttribute('data-i'),10)); });
+      });
+      var back = document.getElementById('gfBack');
+      if (back) back.addEventListener('click', function () { idx = Math.max(0,idx-1); picked.pop(); render(); });
+    }
+
+    function choose(i) {
+      var opt = QUESTIONS[idx].opts[i];
+      picked[idx] = { tags: opt.tags, w: QUESTIONS[idx].w };
+      if (idx === 5) surprise = i; // 発見の強さ（0:定番 1:マイナーOK 2:意外重視）
+      try { gtag('event','game_finder_answer',{step:idx+1,choice:i}); } catch(e){}
+      idx++;
+      if (idx < QUESTIONS.length) render(); else showResult();
+    }
+
+    function shuffle(arr){ for (var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; } return arr; }
+
+    function showResult() {
+      barEl.style.width = '100%';
+      stepEl.style.display = 'none'; resEl.style.display = 'block';
+      resEl.innerHTML = '<p>診断中…</p>';
+      dataReady.then(function () {
+        var want = {};
+        picked.forEach(function (p) { (p.tags||[]).forEach(function (t){ want[t] = (want[t]||0) + p.w; }); });
+        var scored = ALL.map(function (g) {
+          var tags = deriveTags(g), s = 0;
+          tags.forEach(function (t){ if (want[t]) s += want[t]; });
+          return { g: g, s: s };
+        });
+        var max = 0; scored.forEach(function(x){ if (x.s>max) max=x.s; });
+        // 一致度が高い候補プールを作り、そこからランダムに選ぶ＝名作もマイナーも同じ土俵
+        // 「発見」の強さで、プールの広さを変える（意外重視ほど広く）
+        var band = surprise === 2 ? Math.max(3, max*0.55) : surprise === 1 ? Math.max(2, max*0.7) : Math.max(2, max*0.82);
+        var pool = scored.filter(function(x){ return x.s >= band; }).map(function(x){ return x.g; });
+        if (pool.length < 4) pool = scored.sort(function(a,b){return b.s-a.s;}).slice(0,30).map(function(x){return x.g;});
+        shuffle(pool);
+        var pick = pool.slice(0, 4);
+        var top = pick[0], alts = pick.slice(1, 4);
+        try { gtag('event','game_finder_result',{top: top.id, pool: pool.length}); } catch(e){}
+
+        function whyOf(g){ return CURATED[g.id] ? CURATED[g.id].why : autoWhy(g); }
+        function links(g){
+          var h = '<a class="btn btn--outline" href="/sfc/games/'+g.id+'/">ゲームページを見る</a>';
+          if (CURATED[g.id]) h += ' <a class="btn btn--primary" href="/articles/'+CURATED[g.id].r+'">詳しいレビュー</a>';
+          return h;
+        }
+        function meta(g){ return (g.releaseDate||'').slice(0,4) + '・' + (g.genre||''); }
+
+        var html = '<div class="gf-result__card"><span class="gf-result__label">あなたにおすすめの1本</span>';
+        html += '<div class="gf-result__title">' + top.title + '</div>';
+        html += '<div class="gf-result__meta">' + meta(top) + '（' + (top.maker||'') + '）</div>';
+        html += '<p class="gf-result__why">' + whyOf(top) + '</p>';
+        html += '<div class="gf-result__links">' + links(top) + '</div></div>';
+        html += '<p style="font-weight:700;margin:12px 0 8px;">ほかにもこんな1本</p>';
+        alts.forEach(function (g) {
+          html += '<div class="gf-alt"><div class="gf-alt__title"><a href="/sfc/games/'+g.id+'/">'+g.title+'</a> <span style="font-weight:400;color:var(--color-text-muted,#888);font-size:.85em;">'+meta(g)+'</span></div>';
+          html += '<div style="font-size:.9rem;margin-top:4px;">'+whyOf(g)+(CURATED[g.id]?' <a href="/articles/'+CURATED[g.id].r+'">レビュー</a>':'')+'</div></div>';
+        });
+        html += '<p style="font-size:.8rem;color:var(--color-text-muted,#888);margin-top:12px;">※ 全1447タイトルから、あなたの好みに合う候補をランダムに選んでいます。もう一度診断すると別の1本に出会えます。</p>';
+        resEl.innerHTML = html;
+        navEl.innerHTML = '<button class="btn btn--outline" id="gfRetry">もう一度診断する</button> <a class="btn btn--outline" href="/games/">SFCチェッカーで管理する</a>';
+        document.getElementById('gfRetry').addEventListener('click', function(){ idx=0; picked=[]; render(); });
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>
