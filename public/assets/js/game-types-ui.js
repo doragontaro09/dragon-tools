@@ -87,19 +87,60 @@
     return card;
   }
   function restart(){idx=0;answers=[];assessment=null;collectionMode='all';showQuestion(true);}
+  // Sixteen original Dragon Tools character images, ordered by the four binary preference axes.
+  const characterDescriptions={
+    '0000':'本とランタンを持つ緑のドラゴン','0001':'地図とゴーグルを持つ青緑の探検ドラゴン',
+    '0010':'星へ向かって飛び跳ねる青いドラゴン','0011':'羽根ペンと物語の巻物を持つ紫とピンクのドラゴン',
+    '0100':'眼鏡をかけてチェスを研究する金茶色のドラゴン','0101':'虫眼鏡とゲームを持つ緑の研究ドラゴン',
+    '0110':'ストップウォッチを持つオレンジ色のドラゴン','0111':'コンパスを手に走る赤と青緑のドラゴン',
+    '1000':'小さな仲間と本を読む花冠の緑のドラゴン','1001':'地図を手に仲間と冒険する青緑のドラゴン',
+    '1010':'二つのコントローラーを持つ黄色のドラゴン','1011':'贈り物を持つピンクの祭りドラゴン',
+    '1100':'作戦地図を示して仲間を導く藍色のドラゴン','1101':'巻物と本を持つ紫の参謀ドラゴン',
+    '1110':'ゲームコントローラーとトロフィーを持つ赤いドラゴン','1111':'小さな仲間と旅を楽しむ水色と緑のドラゴン'
+  };
+  function characterPath(key){return Object.prototype.hasOwnProperty.call(characterDescriptions,key)?'/assets/img/game-types/type-'+key+'.webp':null;}
+  function characterImage(key,lazy=false){
+    const img=el('img','gt-character-image');const src=characterPath(key);
+    img.width=314;img.height=314;img.decoding='async';img.loading=lazy?'lazy':'eager';
+    img.alt=characterDescriptions[key]||'ドラゴンのキャラクター';if(src)img.src=src;
+    return img;
+  }
+  function characterGallery(activeKey){
+    const details=el('details','gt-card gt-gallery');
+    details.append(el('summary','gt-heading','🔍 他の16タイプのキャラを見る'));
+    // Render on opening, so collapsed gallery does not request all images.
+    details.addEventListener('toggle',()=>{
+      if(!details.open||details.querySelector('.gt-gallery-grid'))return;
+      const grid=el('div','gt-gallery-grid');
+      Object.keys(api.types).sort().forEach(key=>{
+        const tile=el('figure','gt-gallery-tile'+(key===activeKey?' gt-gallery-active':''));
+        tile.append(characterImage(key,true),el('figcaption','',api.types[key][0]+(key===activeKey?'（あなた）':'')));
+        grid.append(tile);
+      });
+      details.append(grid);
+    });
+    return details;
+  }
+
   async function showResults(focus=true,focusTarget=''){
     const r=assessment;if(!r)return;
     progress(12);quiz.hidden=true;resultEl.hidden=false;resultEl.replaceChildren();
     const typing=el('section','gt-card gt-type');
-    typing.append(el('p','gt-eyebrow','あなたの遊び方タイプ'));
-    const icon=el('div','gt-type-icon', ['🎮','🧭','⚡','🗝️'][Number(r.bits[0])*2+Number(r.bits[2])]);icon.setAttribute('aria-hidden','true');typing.append(icon);
-    const heading=el('h2','gt-type-name',r.name);heading.tabIndex=-1;typing.append(heading,el('p','',r.description));
+    const hero=el('div','gt-type-hero');
+    const portrait=el('figure','gt-character');
+    portrait.append(characterImage(r.key),el('figcaption','gt-note','Dragon Tools オリジナルキャラクター'));
+    const titleBlock=el('div','gt-type-copy');
+    titleBlock.append(el('p','gt-eyebrow','あなたの遊び方タイプ'));
+    const heading=el('h2','gt-type-name',r.name);heading.tabIndex=-1;titleBlock.append(heading,el('p','',r.description));
+    hero.append(portrait,titleBlock);typing.append(hero);
     api.axes.forEach((a,i)=>typing.append(axisBlock(a,i,r)));
     const acts=el('div','gt-actions'),status=el('p','gt-status','');status.setAttribute('role','status');
     acts.append(btn('結果をコピー',async()=>{
       const message='Dragon Tools スーファミ遊び方16タイプ診断：'+r.name+'\n'+api.axes.map((a,i)=>r.bits[i]?a.right:a.left).join('／');
       try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(message);status.textContent='コピーしました。';}catch(e){status.textContent=message;}
     }),btn('もう一度診断する',restart));
+    const artPath=characterPath(r.key);
+    if(artPath){const saveArt=link('キャラ画像を保存',artPath);saveArt.download='DragonTools-'+r.name+'.webp';acts.append(saveArt);}
     typing.append(acts,status);resultEl.append(typing);if(focus)heading.focus();
     const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
@@ -126,7 +167,7 @@
     if(!selected.main.length){recommendEl.append(el('p','gt-status','作品候補を選べませんでした。'));return;}
     const list=el('div','gt-card-list');selected.main.forEach(g=>list.append(gameCard(g,false,owned)));recommendEl.append(list);
     if(selected.extra){const block=el('section','gt-card');block.append(el('h2','gt-heading','意外な一本も探してみよう'),gameCard(selected.extra,true,owned));resultEl.append(block);}
-    const more=el('div','gt-actions');more.append(btn('同じタイプで別の候補を見る',async()=>{await showResults(false,'recommendations');},true),link('所持・欲しいリストを見る','/tools/sfc-checker/'),link('6問のかんたん診断','/game-finder/'));resultEl.append(more);
+    const more=el('div','gt-actions');more.append(btn('同じタイプで別の候補を見る',async()=>{await showResults(false,'recommendations');},true),link('所持・欲しいリストを見る','/tools/sfc-checker/'),link('6問のかんたん診断','/game-finder/'));resultEl.append(more,characterGallery(r.key));
   }
   showQuestion(false);
 })();
