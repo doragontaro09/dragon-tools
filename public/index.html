@@ -60,12 +60,12 @@
     .home-visual-heading h2{font-size:clamp(1.25rem,2.9vw,1.65rem);line-height:1.35;margin:0;color:#f4effa}
     .home-visual-heading p{font-size:.9rem;color:#c3bad4;margin:0}
     .home-visual-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .home-visual-choice{display:grid;grid-template-columns:minmax(0,1fr);gap:.72rem;border:1px solid #51406e;border-radius:16px;background:#171124;text-decoration:none;color:#f6f2fd;padding:12px;min-width:0;transition:border-color .15s,background .15s}
+    .home-visual-choice{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;gap:.72rem;border:1px solid #51406e;border-radius:16px;background:#171124;text-decoration:none;color:#f6f2fd;padding:12px;min-width:0;transition:border-color .15s,background .15s}
     .home-visual-choice:hover{border-color:var(--hv-accent,#cfafff);background:#251938}
     .home-visual-choice:focus-visible,.home-visual-mini:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
     .home-visual-choice-art{width:100%;height:clamp(95px,11vw,142px);background:var(--hv-bg,#2a2044);border-radius:11px;display:block}
     .home-visual-choice-info{display:grid;gap:.2rem;align-content:start;padding:.15rem .15rem .4rem;min-width:0}
-    .home-visual-step{color:var(--hv-accent,#decaff);font-weight:700;font-size:.72rem;letter-spacing:.07em}
+    .home-visual-step{color:var(--hv-accent,#decaff);font-weight:700;font-size:12px;letter-spacing:.07em}
     .home-visual-choice-title{font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:800;line-height:1.35}
     .home-visual-choice-desc{font-size:.85rem;line-height:1.55;color:#d0c9de;margin:0}
     .home-visual-choice-action{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--hv-accent,#decaff);font-size:.88rem;font-weight:800;margin-top:.35rem}
@@ -88,13 +88,13 @@
     .home-visual-section .ranking-card__maker{color:#c5bbd5}
     @media(max-width:639px){
       .home-visual-intro{grid-template-columns:minmax(0,1fr) minmax(0,.56fr);gap:.65rem}
-      .home-visual-hero .hero__eyebrow{letter-spacing:0;font-size:.65rem;padding:.23rem .45rem;margin-bottom:.65rem}
+      .home-visual-hero .hero__eyebrow{letter-spacing:0;font-size:12px;padding:.23rem .45rem;margin-bottom:.65rem}
       .home-visual-hero .hero__title{font-size:clamp(1.36rem,5.4vw,2rem);margin-bottom:.6rem}
       .home-visual-hero .hero__subtitle{font-size:.85rem;line-height:1.55}
       .home-visual-statline{grid-column:1/-1;margin-top:.7rem}
-      .home-visual-statline span{font-size:.73rem}
+      .home-visual-statline span{font-size:12px}
       .home-visual-choices{grid-template-columns:minmax(0,1fr);gap:9px}
-      .home-visual-choice{grid-template-columns:minmax(92px,31%) minmax(0,1fr);align-items:stretch;gap:.65rem;padding:9px}
+      .home-visual-choice{grid-template-columns:minmax(92px,31%) minmax(0,1fr);grid-template-rows:auto;align-items:stretch;gap:.65rem;padding:9px}
       .home-visual-choice-art{height:100%;min-height:100px;align-self:stretch}
       .home-visual-choice-info{gap:.18rem;padding:.2rem 0 .25rem}
       .home-visual-choice-title{font-size:1.05rem}
@@ -107,6 +107,15 @@
       .home-visual-hero-art{max-width:150px;grid-row:1;}
       .home-visual-choice{grid-template-columns:minmax(80px,28%) minmax(0,1fr)}
     }
+    .home-visual-nowrap{display:inline-block;white-space:nowrap}
+    .ad-slot__placeholder{color:#bdb4d1}
+    .site-footer__brand-desc,.site-footer__link,.site-footer__bottom{color:#c6bed7}
+    .ranking-card__rank--3{background:#422a1e;color:#ffe0b4}
+    .ranking-card__rank--4,.ranking-card__rank--5{background:#312843;color:#e9dfff}
+    #searchOverlay .search-box__input-row>svg{flex:0 0 20px;width:20px}
+    #searchOverlay .search-box__input{min-width:0;width:100%}
+    #searchOverlay .search-box__input::placeholder{color:#bdb4d1}
+    @media(max-width:360px){#searchOverlay .search-box__input{font-size:16px}}
     @media(prefers-reduced-motion:reduce){.home-visual-choice{transition:none}}
   </style>
 </head>
@@ -133,7 +142,7 @@
       <div class="container home-visual-intro">
         <div>
           <div class="hero__eyebrow">Dragon Tools · SFC専門</div>
-          <h1 class="hero__title">スーパーファミコン<br><span class="text-gradient">全1,447タイトル完全ガイド</span></h1>
+          <h1 class="hero__title">スーパーファミコン<br><span class="text-gradient"><span class="home-visual-nowrap">全1,447タイトル</span><wbr><span class="home-visual-nowrap">完全ガイド</span></span></h1>
           <p class="hero__subtitle">集める、探す、読む。発売日・メーカー・ジャンル・プレミア価格情報も。</p>
           <div class="home-visual-statline" aria-label="収録・利用情報">
             <span><strong>144</strong> メーカー</span>
