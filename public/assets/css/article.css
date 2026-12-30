@@ -10,8 +10,8 @@
 .article-tag {
   display: inline-block;
   padding: .2rem .625rem;
-  background: var(--color-primary-light, #ede9fe);
-  color: var(--color-primary, #7c3aed);
+  background: #30244b;
+  color: #e4d7ff;
   font-size: .7rem;
   border-radius: 2rem;
   font-weight: 500;
@@ -40,7 +40,7 @@
 
 .article-toc ol { margin: 0; padding-left: 1.25rem; }
 .article-toc li { margin-bottom: .375rem; font-size: .85rem; }
-.article-toc a { color: var(--color-primary, #7c3aed); text-decoration: none; }
+.article-toc a { color: var(--color-link, #c6b0ff); text-decoration: none; }
 .article-toc a:hover { text-decoration: underline; }
 
 /* ── 記事本文 ──────────────────────────── */
@@ -73,7 +73,7 @@
 .article-body em { font-style: italic; }
 
 .article-body a {
-  color: var(--color-primary, #7c3aed);
+  color: var(--color-link, #c6b0ff);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -165,5 +165,5 @@
 .sidebar-popular__list { list-style: none; padding: 0; }
 .sidebar-popular__list li { padding: .5rem 0; border-bottom: 1px solid var(--color-border, #e5e7eb); font-size: .8rem; }
 .sidebar-popular__list li:last-child { border-bottom: none; }
-.sidebar-popular__list a { color: var(--color-primary, #7c3aed); text-decoration: none; }
+.sidebar-popular__list a { color: var(--color-link, #c6b0ff); text-decoration: none; }
 .sidebar-popular__list a:hover { text-decoration: underline; }
