@@ -98,7 +98,7 @@
   color: #fff;
   border-color: var(--color-primary);
 }
-.btn--primary:hover { background: var(--color-primary-light); border-color: var(--color-primary-light); }
+.btn--primary:hover { background: #6d28d9; border-color: #c6b0ff; }
 .btn--outline {
   background: transparent;
   border-color: var(--color-border-accent);
