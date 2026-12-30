@@ -159,7 +159,8 @@
 }
 .ranking-card__rank--1 { background: rgba(251,191,36,0.2); color: #fbbf24; }
 .ranking-card__rank--2 { background: rgba(156,163,175,0.2); color: #9ca3af; }
-.ranking-card__rank--3 { background: rgba(180,83,9,0.2); color: #b45309; }
+.ranking-card__rank--3 { background: #422a1e; color: #ffe0b4; }
+.ranking-card__rank--4, .ranking-card__rank--5 { background: #312843; color: #e9dfff; }
 .ranking-card__title  { font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--color-text); margin-bottom: var(--space-1); }
 .ranking-card__maker  { font-size: var(--text-xs); color: var(--color-text-3); margin-bottom: var(--space-2); }
 .ranking-card__reason { font-size: var(--text-sm); color: var(--color-text-3); line-height: var(--leading-loose); }
