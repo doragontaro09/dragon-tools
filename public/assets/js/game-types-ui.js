@@ -5,6 +5,25 @@
   const byId=id=>document.getElementById(id);
   const quiz=byId('gtQuiz'),resultEl=byId('gtResult'),questionEl=byId('gtQuestion'),options=byId('gtOptions'),navigation=byId('gtNavigation');
   let answers=[],idx=0,assessment=null,collectionMode='all';
+  // Only this history entry retains the completed quiz (no network or durable profile).
+  let restoredSelection=null;
+  function saveResultState(selection=null){
+    try{
+      const previous=window.history.state;
+      const state=previous&&typeof previous==='object'?previous:{};
+      window.history.replaceState(Object.assign({},state,{dtGameType:assessment?{
+        answers:answers.slice(0,12),mode:collectionMode,selection
+      }:null}),'');
+    }catch(e){ /* history state can be unavailable */ }
+  }
+  function readResultState(){
+    try{
+      const saved=window.history.state?.dtGameType;
+      if(!saved||!['all','owned','unowned'].includes(saved.mode))return false;
+      assessment=api.evaluate(saved.answers);answers=saved.answers.slice();idx=11;collectionMode=saved.mode;
+      restoredSelection=saved.selection;return true;
+    }catch(e){return false;}
+  }
   const STORE_OWNED='dt_sfc_owned',STORE_WISH='dt_sfc_wish';
   function readMap(key) {
     try{
@@ -14,11 +33,11 @@
     }catch(e){return null;}
   }
   function ownedSoftware(g,owned){return !!(owned&&owned[g.id]&&owned[g.id].s===true);}
-  function changeWish(id){
+  function changeWish(id,wanted){
     const latest=readMap(STORE_WISH);
     if(!latest||!/^sfc-\d{4}$/.test(id)||Object.keys(latest).some(k=>!/^sfc-\d{4}$/.test(k)||typeof latest[k]!=='boolean'))return null;
     const next=Object.assign({},latest);
-    const wanted=!Boolean(next[id]);
+    if(typeof wanted!=='boolean')return null;
     if(wanted)next[id]=true;else delete next[id];
     try{localStorage.setItem(STORE_WISH,JSON.stringify(next));return wanted;}catch(e){return null;}
   }
@@ -51,7 +70,7 @@
   function choose(i){
     answers[idx]=i;
     if(idx<11){idx++;showQuestion(true);}
-    else {assessment=api.evaluate(answers.slice(0,12));showResults();}
+    else {assessment=api.evaluate(answers.slice(0,12));saveResultState();showResults();}
   }
   function axisBlock(a,i,r){
     const box=el('div','gt-axis');
@@ -61,32 +80,33 @@
     for(let j=0;j<3;j++)track.append(el('span',j>=3-r.votes[i]?'other':''));
     box.append(track);return box;
   }
-  function gameCard(g,extra=false,owned=null){
+  function gameCard(g,extra=false,owned=null,featuredFallback=false){
     const card=el('article','gt-game'+(extra?' gt-discovery':''));if(extra)card.append(el('p','gt-eyebrow','🎲 選んだ範囲から発見'));
     card.append(el('h3','',g.title));
     card.append(el('p','gt-note',[g.genre,g.maker,(g.releaseDate||'')?(g.releaseDate||'').slice(0,4)+'年':''].filter(Boolean).join(' ・ ')));
+    if(/専用/.test(g.title))card.append(el('p','gt-status','⚠ 専用機器・対応ソフト等が必要な可能性があります。単体で遊べるか購入前に確認してください。'));
     if(owned)card.append(el('p','gt-note',ownedSoftware(g,owned)?'✓ ソフト所持登録あり':'ソフト所持登録なし'));
-    card.append(el('p','gt-reason',extra?'ジャンルを限定せず、選んだ所持範囲から気分を変える候補として抽出しました。':g.genre+'は、あなたが選んだ遊び方の傾向に近いジャンル候補です。作品ごとの仕様は詳細をご確認ください。'));
+    card.append(el('p','gt-reason',extra?'ジャンルを限定せず、選んだ所持範囲から気分を変える候補として抽出しました。':featuredFallback?'特集から選ぶ好みに合わせ、上位ジャンル以外の特集作品も候補に含めました。':g.genre+'は、あなたが選んだ遊び方の傾向に近いジャンル候補です。作品ごとの仕様は詳細をご確認ください。'));
     const actions=el('div','gt-actions');actions.append(link('作品情報を見る','/sfc/games/'+g.id+'/'));
     if(api.featured[g.id])actions.append(link('特集記事を読む','/articles/'+api.featured[g.id]+'/'));
     const currentWish=readMap(STORE_WISH);
     const wishButton=btn(currentWish&&currentWish[g.id]?'★ 欲しいリストから外す':'☆ 欲しいリストへ追加',()=>{
-      const updated=changeWish(g.id);
-      if(updated===null){wishStatus.textContent='保存データを確認できません。変更は行いませんでした。';return;}
+      const updated=changeWish(g.id,wishButton.getAttribute('aria-pressed')!=='true');
+      if(updated===null){wishStatus.textContent='保存データの確認または保存に失敗しました。変更は行いませんでした。';return;}
       wishButton.textContent=updated?'★ 欲しいリストから外す':'☆ 欲しいリストへ追加';
       wishButton.setAttribute('aria-pressed',String(updated));
       wishStatus.textContent=updated?'同じブラウザのSFCチェッカーに追加しました。':'欲しいリストから外しました。';
     });
     wishButton.setAttribute('aria-pressed',String(!!(currentWish&&currentWish[g.id])));
     wishButton.disabled=!currentWish;
-    const wishStatus=el('p','gt-note',currentWish?'':'保存を利用できないブラウザです。');wishStatus.setAttribute('role','status');
+    const wishStatus=el('p','gt-note',currentWish?'':'保存データを読み込めません。変更は行いません。');wishStatus.setAttribute('role','status');
     actions.append(wishButton);card.append(actions,wishStatus);
     const d=el('details'),s=el('summary','','現在の販売価格・在庫を確認');d.append(s);
     const shops=api.shopUrls(g.title);if(shops){const shopActions=el('div','gt-actions');shopActions.append(link('駿河屋で確認 ↗',shops.surugaya,true),link('楽天市場で確認 ↗',shops.rakuten,true));d.append(shopActions);}
     d.append(el('p','gt-note','外部の販売サイトで価格・送料・在庫をご確認ください。ソフト本体、SFC日本版、付属品の有無に注意してください。'));card.append(d);
     return card;
   }
-  function restart(){idx=0;answers=[];assessment=null;collectionMode='all';showQuestion(true);}
+  function restart(){idx=0;answers=[];assessment=null;collectionMode='all';restoredSelection=null;saveResultState();showQuestion(true);}
   // Sixteen original Dragon Tools character images, ordered by the four binary preference axes.
   const characterDescriptions={
     '0000':'本とランタンを持つ緑のドラゴン','0001':'地図とゴーグルを持つ青緑の探検ドラゴン',
@@ -152,7 +172,7 @@
     if(owned===null)collectionMode='all';
     const modeBox=el('div','gt-actions');modeBox.setAttribute('aria-label','所持状況で絞る');
     modes.forEach(([mode,label])=>{
-      const b=btn(label,()=>{collectionMode=mode;showResults(false,'mode');});
+      const b=btn(label,()=>{collectionMode=mode;saveResultState();showResults(false,'mode');});
       b.setAttribute('aria-pressed',String(collectionMode===mode));
       b.disabled=owned===null&&mode!=='all';modeBox.append(b);
     });recommendEl.append(el('h3','gt-eyebrow','コレクションから探す'),modeBox);
@@ -162,12 +182,26 @@
     const filtered=collectionMode==='owned'?games.filter(g=>ownedSoftware(g,owned)):collectionMode==='unowned'?games.filter(g=>!ownedSoftware(g,owned)):games;
     recommendEl.append(el('p','gt-small','選択範囲 '+filtered.length.toLocaleString()+' 本'));
     if(!filtered.length){recommendEl.append(el('p','gt-status','この範囲に登録されている作品がありません。範囲を切り替えるか、SFCチェッカーで所持登録してください。'),link('SFCチェッカーへ','/tools/sfc-checker/'));return;}
-    const selected=api.recommend(filtered,r);
+    let selected=api.recommend(filtered,r);
+    // On returning from a detail page, restore the same candidates if the filter still matches.
+    if(restoredSelection){
+      const saved=restoredSelection;restoredSelection=null;
+      const map=new Map(filtered.map(g=>[g.id,g]));
+      if(saved.mode===collectionMode&&Array.isArray(saved.main)&&saved.main.length===selected.main.length&&
+         saved.main.every(id=>map.has(id))&&new Set(saved.main).size===saved.main.length&&
+         (saved.extra===null||map.has(saved.extra)&&!saved.main.includes(saved.extra))){
+        selected={...selected,main:saved.main.map(id=>map.get(id)),extra:saved.extra===null?null:map.get(saved.extra)};
+      }
+    }
+    saveResultState({mode:collectionMode,main:selected.main.map(g=>g.id),extra:selected.extra?.id||null});
+    if(r.bits[3]===0&&!filtered.some(g=>api.featured[g.id])){
+      recommendEl.append(el('p','gt-note','選んだ所持範囲には特集記事がある作品がありません。ジャンル傾向から候補を表示します。'));
+    }
     recommendEl.append(el('p','gt-small','おすすめジャンル：'+selected.genres.join('・')));
     if(!selected.main.length){recommendEl.append(el('p','gt-status','作品候補を選べませんでした。'));return;}
-    const list=el('div','gt-card-list');selected.main.forEach(g=>list.append(gameCard(g,false,owned)));recommendEl.append(list);
+    const list=el('div','gt-card-list');selected.main.forEach(g=>list.append(gameCard(g,false,owned,!!api.featured[g.id]&&!selected.genres.includes(g.genre))));recommendEl.append(list);
     if(selected.extra){const block=el('section','gt-card');block.append(el('h2','gt-heading','意外な一本も探してみよう'),gameCard(selected.extra,true,owned));resultEl.append(block);}
     const more=el('div','gt-actions');more.append(btn('同じタイプで別の候補を見る',async()=>{await showResults(false,'recommendations');},true),link('所持・欲しいリストを見る','/tools/sfc-checker/'),link('6問のかんたん診断','/game-finder/'));resultEl.append(more,characterGallery(r.key));
   }
-  showQuestion(false);
+  if(readResultState())showResults(false);else showQuestion(false);
 })();

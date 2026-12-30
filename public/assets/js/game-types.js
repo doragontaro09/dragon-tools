@@ -79,7 +79,11 @@
       const selected=pick(result.bits[3]===0&&reviewed.length?reviewed:group);
       if(selected)main.push(selected);
     });
-    const extraFit=pick(valid.filter(g=>best.includes(g.genre)));
+    // For the feature-oriented preference, make at least one featured candidate available
+    // whenever there is a matching feature in the selected ownership range.
+    const featurePool=valid.filter(g=>featured[g.id]);
+    const needsFeature=result.bits[3]===0&&!main.some(g=>featured[g.id]);
+    const extraFit=pick(needsFeature&&featurePool.length?featurePool:valid.filter(g=>best.includes(g.genre)));
     if(extraFit)main.push(extraFit);
     // Separate discovery slot is available to every one of 1,447 records; no popularity/rarity claim.
     const extra=pick(valid);
