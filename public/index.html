@@ -43,6 +43,72 @@
   </script>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1751023640019164" crossorigin="anonymous"></script>
+  <style>
+    /* Home-only, illustration-led edition. Graphics are original SVG, not screenshots. */
+    .home-visual-hero{padding:clamp(1.75rem,4vw,4rem) 0 1.75rem;text-align:left}
+    .home-visual-hero .hero__eyebrow{margin-bottom:1rem}
+    .home-visual-hero .hero__title{font-size:clamp(1.7rem,4.1vw,3.25rem);line-height:1.24;letter-spacing:-.025em;margin-bottom:.85rem;overflow-wrap:anywhere}
+    .home-visual-hero .hero__subtitle{font-size:1rem;max-width:36rem;margin:0;line-height:1.75;color:#cac3dd}
+    .home-visual-intro{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center;gap:clamp(1rem,4vw,3rem)}
+    .home-visual-intro>*{min-width:0}
+    .home-visual-hero-art{width:100%;max-width:410px;justify-self:center;display:block;height:auto}
+    .home-visual-statline{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:1rem}
+    .home-visual-statline span{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #4d4163;border-radius:999px;padding:.32rem .65rem;font-size:.8rem;color:#f2edf9;background:#1b1229}
+    .home-visual-statline strong{color:#b9a4ff}
+    .home-visual-nav{padding:1rem 0 1.75rem}
+    .home-visual-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem}
+    .home-visual-heading h2{font-size:clamp(1.25rem,2.9vw,1.65rem);line-height:1.35;margin:0;color:#f4effa}
+    .home-visual-heading p{font-size:.9rem;color:#c3bad4;margin:0}
+    .home-visual-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .home-visual-choice{display:grid;grid-template-columns:minmax(0,1fr);gap:.72rem;border:1px solid #51406e;border-radius:16px;background:#171124;text-decoration:none;color:#f6f2fd;padding:12px;min-width:0;transition:border-color .15s,background .15s}
+    .home-visual-choice:hover{border-color:var(--hv-accent,#cfafff);background:#251938}
+    .home-visual-choice:focus-visible,.home-visual-mini:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
+    .home-visual-choice-art{width:100%;height:clamp(95px,11vw,142px);background:var(--hv-bg,#2a2044);border-radius:11px;display:block}
+    .home-visual-choice-info{display:grid;gap:.2rem;align-content:start;padding:.15rem .15rem .4rem;min-width:0}
+    .home-visual-step{color:var(--hv-accent,#decaff);font-weight:700;font-size:.72rem;letter-spacing:.07em}
+    .home-visual-choice-title{font-size:clamp(1.05rem,2.1vw,1.4rem);font-weight:800;line-height:1.35}
+    .home-visual-choice-desc{font-size:.85rem;line-height:1.55;color:#d0c9de;margin:0}
+    .home-visual-choice-action{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--hv-accent,#decaff);font-size:.88rem;font-weight:800;margin-top:.35rem}
+    .home-visual-collect{--hv-accent:#c5b2ff;--hv-bg:#30224c}
+    .home-visual-find{--hv-accent:#9ce8ef;--hv-bg:#12383e}
+    .home-visual-read{--hv-accent:#ffc3dd;--hv-bg:#43223a}
+    .home-visual-section{padding:1.7rem 0}
+    .home-visual-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .home-visual-mini{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.7rem;align-items:center;border:1px solid #493a61;border-radius:12px;padding:12px;background:#171124;text-decoration:none;color:#efeaf8;min-width:0}
+    .home-visual-mini:hover{border-color:#b7a1ef;background:#251938}
+    .home-visual-mini-art{width:3rem;height:3rem;background:#30244b;border-radius:10px;display:block}
+    .home-visual-mini span{display:block;font-size:.81rem;color:#c7bdd7;line-height:1.4}
+    .home-visual-mini strong{display:block;font-size:.95rem;color:#f0eaf7;line-height:1.4;margin-bottom:.18rem}
+    .home-visual-mini .home-visual-arrow{color:#cbb9ff;font-weight:800;margin-top:.22rem}
+    .home-visual-hero+.container{margin-top:0}
+    .home-visual-section .section-head{margin-bottom:1rem}
+    .home-visual-section .article-card__summary{color:#c5bbd5}
+    .home-visual-section .article-card__date{color:#c6b7e4}
+    .home-visual-section .ranking-card__reason{color:#c5bbd5}
+    .home-visual-section .ranking-card__maker{color:#c5bbd5}
+    @media(max-width:639px){
+      .home-visual-intro{grid-template-columns:minmax(0,1fr) minmax(0,.56fr);gap:.65rem}
+      .home-visual-hero .hero__eyebrow{letter-spacing:0;font-size:.65rem;padding:.23rem .45rem;margin-bottom:.65rem}
+      .home-visual-hero .hero__title{font-size:clamp(1.36rem,5.4vw,2rem);margin-bottom:.6rem}
+      .home-visual-hero .hero__subtitle{font-size:.85rem;line-height:1.55}
+      .home-visual-statline{grid-column:1/-1;margin-top:.7rem}
+      .home-visual-statline span{font-size:.73rem}
+      .home-visual-choices{grid-template-columns:minmax(0,1fr);gap:9px}
+      .home-visual-choice{grid-template-columns:minmax(92px,31%) minmax(0,1fr);align-items:stretch;gap:.65rem;padding:9px}
+      .home-visual-choice-art{height:100%;min-height:100px;align-self:stretch}
+      .home-visual-choice-info{gap:.18rem;padding:.2rem 0 .25rem}
+      .home-visual-choice-title{font-size:1.05rem}
+      .home-visual-choice-desc,.home-visual-choice-action{font-size:.78rem}
+      .home-visual-mini{grid-template-columns:minmax(0,1fr);gap:.45rem;padding:10px;align-content:start}
+      .home-visual-mini-art{width:2.5rem;height:2.5rem}
+    }
+    @media(max-width:360px){
+      .home-visual-intro{grid-template-columns:minmax(0,1fr)}
+      .home-visual-hero-art{max-width:150px;grid-row:1;}
+      .home-visual-choice{grid-template-columns:minmax(80px,28%) minmax(0,1fr)}
+    }
+    @media(prefers-reduced-motion:reduce){.home-visual-choice{transition:none}}
+  </style>
 </head>
 <body>
   <!-- ═══ HEADER ═══ -->
@@ -62,25 +128,103 @@
 
   <main class="site-main" id="main-content">
 
-    <!-- ═══ HERO ═══ -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero__eyebrow">🐉 Dragon Tools — スーパーファミコン専門</div>
-        <h1 class="hero__title">
-          スーパーファミコンの<br>
-          <span class="text-gradient">すべてがここに。</span>
-        </h1>
-        <p class="hero__subtitle">
-          全1447タイトルの所持管理・発売日・ジャンル別・メーカー別・プレミア価格まで。<br>
-          SFCコレクターのための完全ガイド。登録不要・完全無料。
-        </p>
-        <div class="hero__actions">
-          <a href="/tools/sfc-checker/" class="btn btn--primary btn--lg">🎮 SFCチェッカーを使う</a>
-          <a href="/game-finder/" class="btn btn--primary btn--lg">🎯 相性診断をする</a>
-          <a href="/articles/" class="btn btn--outline btn--lg">📖 記事を読む</a>
+    <!-- ═══ HERO — original illustration ═══ -->
+    <section class="hero home-visual-hero">
+      <div class="container home-visual-intro">
+        <div>
+          <div class="hero__eyebrow">Dragon Tools · SFC専門</div>
+          <h1 class="hero__title">スーパーファミコン<br><span class="text-gradient">全1,447タイトル完全ガイド</span></h1>
+          <p class="hero__subtitle">集める、探す、読む。発売日・メーカー・ジャンル・プレミア価格情報も。</p>
+          <div class="home-visual-statline" aria-label="収録・利用情報">
+            <span><strong>144</strong> メーカー</span>
+            <span><strong>100+</strong> 詳細記事</span>
+            <span><strong>0円</strong> 登録・利用料</span>
+          </div>
         </div>
+        <svg class="home-visual-hero-art" viewBox="0 0 300 215" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <rect x="10" y="10" width="280" height="195" rx="30" fill="#211934" stroke="#6b5595" stroke-width="2"/>
+          <circle cx="50" cy="35" r="4" fill="#9ce8ef"/><circle cx="64" cy="35" r="4" fill="#c7afff"/><circle cx="78" cy="35" r="4" fill="#ffc3dd"/>
+          <path d="M24 50h252" stroke="#43365b" stroke-width="2"/>
+          <g transform="translate(52 61) rotate(-12 45 58)">
+            <rect x="3" y="7" width="90" height="111" rx="10" fill="#77679c" opacity=".5"/>
+            <rect width="90" height="111" rx="10" fill="#bfb3e4" stroke="#f0e7ff" stroke-width="3"/>
+            <rect x="9" y="12" width="72" height="56" rx="5" fill="#5c4597"/>
+            <path d="M17 56 34 35l14 13 18-21 8 10v21H17z" fill="#c8b8ff"/>
+            <path d="M15 85h60v8H15zM23 100h44" stroke="#69598f" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(123 50) rotate(7 54 65)">
+            <rect x="5" y="8" width="109" height="132" rx="13" fill="#000" opacity=".25"/>
+            <rect width="109" height="132" rx="13" fill="#e1d9f5" stroke="#fff" stroke-width="3"/>
+            <rect x="11" y="14" width="87" height="67" rx="7" fill="#31545d"/>
+            <path d="M18 66 40 38l17 17 22-28 11 17v23z" fill="#9ce8ef"/>
+            <path d="M18 99h73M30 116h49" stroke="#8c80aa" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(188 134)">
+            <circle cx="31" cy="31" r="29" fill="#dcd0ff" stroke="#7462a0" stroke-width="3"/>
+            <path d="m15 31 11 11 21-23" fill="none" stroke="#392760" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <path d="M250 74v18M241 83h18M34 132v14M27 139h14" stroke="#ffc3dd" stroke-width="3" stroke-linecap="round"/>
+        </svg>
       </div>
     </section>
+
+    <!-- ═══ 目的別ナビ：見て選ぶ3つの入口 ═══ -->
+    <nav class="home-visual-nav" aria-labelledby="home-purpose-heading">
+      <div class="container">
+        <div class="home-visual-heading">
+          <h2 id="home-purpose-heading">今日は何をする？</h2>
+          <p>イラストから目的を選ぶ</p>
+        </div>
+        <div class="home-visual-choices">
+          <a href="/tools/sfc-checker/" class="home-visual-choice home-visual-collect">
+            <svg class="home-visual-choice-art" viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <g stroke-linejoin="round"><rect x="28" y="24" width="45" height="64" rx="7" fill="#8172bb" stroke="#c9b6ff" stroke-width="2"/>
+              <rect x="35" y="32" width="31" height="26" rx="4" fill="#ad9bef"/><path d="M39 69h23" stroke="#d8caff" stroke-width="3" stroke-linecap="round"/>
+              <rect x="86" y="13" width="66" height="84" rx="8" fill="#f2eaff" stroke="#a99cd6" stroke-width="2"/>
+              <rect x="106" y="8" width="25" height="12" rx="4" fill="#b6a3f9"/>
+              <path d="M99 34h10v10H99zM99 54h10v10H99zM99 74h10v10H99z" stroke="#665184" fill="none" stroke-width="2"/>
+              <path d="m100 37 4 4 8-9m-12 25 4 4 8-9" stroke="#4b348b" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M117 39h23M117 59h23M117 79h23" stroke="#897ca8" stroke-width="3" stroke-linecap="round"/></g>
+            </svg>
+            <div class="home-visual-choice-info">
+              <span class="home-visual-step">集める</span><span class="home-visual-choice-title">SFCチェッカー</span>
+              <p class="home-visual-choice-desc">所持ソフト・箱・説明書をチェック。集めた数がひと目で分かる。</p>
+              <span class="home-visual-choice-action">所持リストをつける <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="/game-finder/" class="home-visual-choice home-visual-find">
+            <svg class="home-visual-choice-art" viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <rect x="28" y="18" width="78" height="76" rx="10" fill="#23575f" stroke="#8de0e9" stroke-width="2"/>
+              <path d="M41 32h50M41 44h37M41 56h45M41 68h21M41 80h31" stroke="#8ed5dc" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="113" cy="54" r="27" fill="#16343e" stroke="#c2f5f5" stroke-width="6"/>
+              <path d="m133 75 19 19" stroke="#c2f5f5" stroke-width="12" stroke-linecap="round"/>
+              <path d="M110 40h6v28h-6zM99 51h28v6H99z" fill="#8be9d8"/>
+              <path d="M151 19v14m-7-7h14" stroke="#a9ecee" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="home-visual-choice-info">
+              <span class="home-visual-step">探す</span><span class="home-visual-choice-title">ソフト相性診断</span>
+              <p class="home-visual-choice-desc">6つの質問で、好みにぴったりのソフトを発見。</p>
+              <span class="home-visual-choice-action">診断してみる <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+          <a href="/articles/" class="home-visual-choice home-visual-read">
+            <svg class="home-visual-choice-art" viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+              <path d="M90 29Q58 12 25 24v69q33-12 65 2 32-14 65-2V24q-33-12-65 5z" fill="#f8dced" stroke="#b77da5" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M90 29v65" stroke="#b77da5" stroke-width="3"/>
+              <rect x="36" y="36" width="42" height="26" rx="5" fill="#bf6caa"/>
+              <path d="m41 57 11-12 9 8 8-11 5 7v8z" fill="#f4c9e8"/>
+              <path d="M37 73h39M37 82h26M102 38h40M102 49h31M102 61h40M102 73h26M102 82h36" stroke="#a45d93" stroke-width="3" stroke-linecap="round"/>
+              <path d="M139 14v24l-7-4-7 4V13" fill="#9d4c83" stroke="#f5bedd" stroke-width="2"/>
+            </svg>
+            <div class="home-visual-choice-info">
+              <span class="home-visual-step">読む</span><span class="home-visual-choice-title">名作レビュー・記事</span>
+              <p class="home-visual-choice-desc">おすすめ、歴史、豆知識。気になる1本を深掘り。</p>
+              <span class="home-visual-choice-action">記事を読む <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </nav>
 
     <!-- ═══ AD SLOT: TOP BANNER ═══ -->
     <div class="container">
@@ -90,81 +234,37 @@
       </div>
     </div>
 
-    <!-- ═══ STATS ═══ -->
-    <section class="section--sm">
+    <!-- ═══ 絞り込み：追加の入口 ═══ -->
+    <section class="home-visual-section">
       <div class="container">
-        <div class="home-stats">
-          <div class="home-stat">
-            <span class="home-stat__value">1447</span>
-            <span class="home-stat__label">SFCタイトル収録</span>
-          </div>
-          <div class="home-stat">
-            <span class="home-stat__value">144</span>
-            <span class="home-stat__label">メーカー網羅</span>
-          </div>
-          <div class="home-stat">
-            <span class="home-stat__value">100+</span>
-            <span class="home-stat__label">詳細記事</span>
-          </div>
-          <div class="home-stat">
-            <span class="home-stat__value">0円</span>
-            <span class="home-stat__label">登録・利用料</span>
-          </div>
+        <div class="home-visual-heading">
+          <h2>もっと詳しく探す</h2>
+          <p>気になるものから選べる</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ═══ 楽しむ（診断・歴史） ═══ -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__eyebrow">楽しむ</div>
-          <h2 class="section-head__title">遊んで・知って、SFCをもっと楽しむ</h2>
-        </div>
-        <div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
-          <a href="/game-finder/" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--color-border,#e5e5e5);border-radius:14px;padding:22px;transition:.15s;background:linear-gradient(180deg,rgba(124,58,237,.06),transparent);">
-            <div style="font-size:2rem;">🎯</div>
-            <div style="font-weight:800;font-size:1.15rem;margin:6px 0;">SFCソフト相性診断</div>
-            <p style="margin:0 0 12px;font-size:.92rem;color:var(--color-text-muted,#888);">6つの質問に答えるだけで、あなたにぴったりの1本をおすすめ。迷ったらまずこれ。</p>
-            <span class="btn btn--primary">診断してみる →</span>
+        <div class="home-visual-mini-grid">
+          <a href="/games/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="9" y="7" width="30" height="34" rx="4" fill="#9c8bdb"/><rect x="14" y="13" width="20" height="13" rx="2" fill="#493b88"/><path d="M15 33h18" stroke="#eee3ff" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><strong>機種別ゲームツール</strong><span>SFC・GB・N64の所持管理</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
-          <a href="/sfc-history/" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--color-border,#e5e5e5);border-radius:14px;padding:22px;transition:.15s;background:linear-gradient(180deg,rgba(124,58,237,.06),transparent);">
-            <div style="font-size:2rem;">📚</div>
-            <div style="font-weight:800;font-size:1.15rem;margin:6px 0;">SFCの歴史と豆知識</div>
-            <p style="margin:0 0 12px;font-size:.92rem;color:var(--color-text-muted,#888);">年表で歴史を振り返り、豆知識38連発をカテゴリ別に。知ると通になれる。</p>
-            <span class="btn btn--outline">豆知識を見る →</span>
+          <a href="/sfc/makers/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6 39V18l12-8v29zm13 0V10l14 9v20zm15 0V25l8-5v19z" fill="#c0b3f2"/><path d="M11 25h3m-3 7h3m11-10h3m-3 10h3" stroke="#403169" stroke-width="3"/></svg>
+            <div><strong>メーカー別</strong><span>全144社から探す</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ SFC NAVIGATION ═══ -->
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-head__eyebrow">SFCを探す</div>
-          <h2 class="section-head__title">お探しの方法で見つける</h2>
-        </div>
-        <div class="card-grid card-grid--4">
-          <a href="/games/" class="card card--link">
-            <div class="card__icon" style="font-size:2rem;">🎮</div>
-            <h3 class="card__title">SFCチェッカー</h3>
-            <p class="card__desc">全1447タイトルの所持・箱・説明書を管理。コレクションの充実度がひと目で分かります。</p>
+          <a href="/sfc/genres/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7 15h24l10 10-15 15L7 21z" fill="#a7e3dc"/><circle cx="15" cy="20" r="3" fill="#305651"/><path d="m24 12 13 9" stroke="#bef2eb" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><strong>ジャンル別</strong><span>RPG・アクションなど12分類</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
-          <a href="/sfc/makers/" class="card card--link">
-            <div class="card__icon" style="font-size:2rem;">🏢</div>
-            <h3 class="card__title">メーカー別に探す</h3>
-            <p class="card__desc">任天堂・スクウェア・エニックスなど全144メーカーからSFCソフトを探せます。</p>
+          <a href="/sfc/years/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect x="7" y="9" width="34" height="32" rx="5" fill="#d8c6fa"/><path d="M7 19h34" stroke="#62508e" stroke-width="3"/><path d="M15 6v9m18-9v9" stroke="#c7b7f0" stroke-width="4" stroke-linecap="round"/><path d="M14 26h5m4 0h5m4 0h3m-21 7h5m4 0h5" stroke="#62508e" stroke-width="3" stroke-linecap="round"/></svg>
+            <div><strong>発売年別</strong><span>1990〜2000年から探す</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
-          <a href="/sfc/genres/" class="card card--link">
-            <div class="card__icon" style="font-size:2rem;">🏷️</div>
-            <h3 class="card__title">ジャンル別に探す</h3>
-            <p class="card__desc">RPG・アクション・シューティングなど12ジャンルからお気に入りを発見。</p>
+          <a href="/sfc-history/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 10h28v28H10z" fill="#dfb9d9"/><path d="M14 17h20m-20 7h20m-20 7h14" stroke="#714c78" stroke-width="3" stroke-linecap="round"/><path d="M30 8v15l-4-3-4 3V8" fill="#a4659b"/></svg>
+            <div><strong>SFCの歴史・豆知識</strong><span>年表と38の豆知識</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
-          <a href="/sfc/years/" class="card card--link">
-            <div class="card__icon" style="font-size:2rem;">📅</div>
-            <h3 class="card__title">発売年別に探す</h3>
-            <p class="card__desc">1990〜2000年の発売年別にSFCソフトを一覧。あの頃の名作を年代から探せます。</p>
+          <a href="/rankings/sfc-rpg-ranking/" class="home-visual-mini">
+            <svg class="home-visual-mini-art" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6 29h11v12H6zm12-14h12v26H18zm13 9h11v17H31z" fill="#cab6ff"/><path d="m18 9 6-5 6 5-2 5h-8z" fill="#ffe1a5"/></svg>
+            <div><strong>RPGおすすめランキング</strong><span>サイト独自の評価順</span><span class="home-visual-arrow" aria-hidden="true">見る →</span></div>
           </a>
         </div>
       </div>
@@ -182,14 +282,19 @@
     </div>
 
     <!-- ═══ LATEST ARTICLES ═══ -->
-    <section class="section">
+    <section class="section home-visual-section">
       <div class="container">
         <div class="section-head">
           <div class="section-head__eyebrow">記事</div>
           <h2 class="section-head__title">新着記事</h2>
         </div>
         <div class="card-grid card-grid--3" id="articlesGrid">
-          <!-- JS で描画 -->
+          <a href="/articles/n64-best-ranking/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">NINTENDO64 名作ランキング｜今遊びたいN64ソフトおすすめTOP15</div><p class="article-card__summary">ニンテンドウ64の名作を厳選ランキング。スーパーマリオ64やゼルダ時のオカリナ、スマブラなど、今遊んでも面白いN64おすすめソフトを実タイトルで紹介します。</p></a>
+          <a href="/articles/n64-multiplayer/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">みんなで盛り上がるN64ソフトおすすめ｜4人対戦・協力の名作</div><p class="article-card__summary">コントローラー4つを活かした多人数対戦・協力プレイが魅力のN64。パーティ・対戦・協力で盛り上がる、みんなで遊べるN64おすすめソフトを実タイトルで紹介します。</p></a>
+          <a href="/articles/n64-beginner/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">N64入門におすすめの名作｜初めての1本に最適なソフト</div><p class="article-card__summary">これからニンテンドウ64を遊ぶ人へ。操作がわかりやすく、今でも入手しやすい入門向けのN64名作を実タイトルで紹介します。</p></a>
+          <a href="/articles/n64-action/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">N64アクションおすすめ｜今遊びたい名作を実タイトルで紹介</div><p class="article-card__summary">ニンテンドウ64のアクションから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。</p></a>
+          <a href="/articles/n64-race/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">N64レースおすすめ｜今遊びたい名作を実タイトルで紹介</div><p class="article-card__summary">ニンテンドウ64のレースから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。</p></a>
+          <a href="/articles/n64-sports/" class="article-card"><div class="article-card__date">2026-07-08</div><div class="article-card__title">N64スポーツおすすめ｜今遊びたい名作を実タイトルで紹介</div><p class="article-card__summary">ニンテンドウ64のスポーツから、今遊んでも面白いおすすめ名作を実タイトルで紹介。各作品の発売年・メーカーや、N64コレクション管理のポイントもまとめました。</p></a>
         </div>
         <div class="text-center mt-8">
           <a href="/articles/" class="btn btn--outline">記事一覧を見る</a>
@@ -198,14 +303,20 @@
     </section>
 
     <!-- ═══ RANKING PREVIEW ═══ -->
-    <section class="section" style="background:rgba(124,58,237,0.04);border-top:1px solid var(--color-border);">
+    <section class="section home-visual-section" style="background:rgba(124,58,237,0.04);border-top:1px solid var(--color-border);">
       <div class="container">
         <div class="section-head">
           <div class="section-head__eyebrow">ランキング</div>
           <h2 class="section-head__title">SFC RPGおすすめTOP5</h2>
         </div>
         <div id="rankingPreview">
-          <!-- JS で描画 -->
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+            <div class="ranking-card"><div class="ranking-card__rank ranking-card__rank--1">1</div><div class="flex-1"><div class="ranking-card__title">ファイナルファンタジーVI</div><div class="ranking-card__maker">スクウェア</div><div class="ranking-card__reason">SFC最高傑作の呼び声高いRPG。ストーリー・音楽・システムが三拍子揃っている。</div></div><div class="ranking-card__score">96</div></div>
+            <div class="ranking-card"><div class="ranking-card__rank ranking-card__rank--2">2</div><div class="flex-1"><div class="ranking-card__title">クロノ・トリガー</div><div class="ranking-card__maker">スクウェア</div><div class="ranking-card__reason">夢のドリームチームが作った時間旅行RPG。現在でも中古価格が高め。</div></div><div class="ranking-card__score">95</div></div>
+            <div class="ranking-card"><div class="ranking-card__rank ranking-card__rank--3">3</div><div class="flex-1"><div class="ranking-card__title">ドラゴンクエストVI 幻の大地</div><div class="ranking-card__maker">エニックス</div><div class="ranking-card__reason">シリーズ人気が高く、検索需要も安定している。</div></div><div class="ranking-card__score">91</div></div>
+            <div class="ranking-card"><div class="ranking-card__rank ranking-card__rank--4">4</div><div class="flex-1"><div class="ranking-card__title">聖剣伝説2</div><div class="ranking-card__maker">スクウェア</div><div class="ranking-card__reason">アクションRPGの名作。協力プレイが楽しめるSFC屈指の作品。</div></div><div class="ranking-card__score">90</div></div>
+            <div class="ranking-card"><div class="ranking-card__rank ranking-card__rank--5">5</div><div class="flex-1"><div class="ranking-card__title">マザー2 ギーグの逆襲</div><div class="ranking-card__maker">任天堂</div><div class="ranking-card__reason">カルト的人気を誇る。現在も高値で取引されるプレミアソフト。</div></div><div class="ranking-card__score">89</div></div>
+          </div>
         </div>
         <div class="text-center mt-8">
           <a href="/rankings/sfc-rpg-ranking/" class="btn btn--outline">全ランキングを見る</a>
