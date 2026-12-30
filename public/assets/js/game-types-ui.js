@@ -161,7 +161,7 @@
     }),btn('もう一度診断する',restart));
     const artPath=characterPath(r.key);
     if(artPath){const saveArt=link('キャラ画像を保存',artPath);saveArt.download='DragonTools-'+r.name+'.webp';acts.append(saveArt);}
-    typing.append(acts,status);resultEl.append(typing);if(focus)heading.focus();
+    typing.append(acts,status);resultEl.append(typing);if(focus){heading.focus({preventScroll:true});typing.scrollIntoView({block:'start'});}
     const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
     const games=await gameData;if(assessment!==r||!recommendEl.isConnected)return;
