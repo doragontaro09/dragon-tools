@@ -71,3 +71,11 @@ iPhoneで質問1/6の白背景に薄い文字が見えるとの本人指摘を�
 - 未検証：WebKit/Safari/iPhone実機・Firefox・Cloudflare実配信/本番・GA/広告ありの余白。CSS色から算出し、画像上・グラデーション・絵文字は対象外、状態別測定は15代表ページの代表要素。原本変更/push/PR/公開変更はClaude側で実施なし。
 
 隔離配信ZIP 2,122ファイル、6,679,395bytes、SHA256 `d9a2f8996b8903e221482ad9713d7ecda40ddbeceb0f730721e055bac5c6ecae`。旧隔離版から指定9件だけ変更、CRC正常、noindex/CSP/広告GA除去維持。21:07時点は未配信。先に新しい読みやすさの修正を独立プレビューへ反映し、既存の残課題は後工程に記録する。本番は変更しない。
+
+## 2026-12-31 04:31 JST 検証配信完了
+
+同一の独立Worker `dragon-tools-visual-preview` に上記隔離ZIP 2,122ファイルを更新。Cloudflare版 `60870d56`、2026-12-30 19:31:57 UTC、100% Ready、旧版 `ea7d1fd3` も保存。www/本番Worker/main/DNS/契約変更なし、静的資産配信無料表示。アップロード前SHA一致・CRC正常、asset root=/、auto-trailing-slash、404-pageを維持。
+
+- 実クラウドChrome： [相性診断](https://dragon-tools-visual-preview.ryuutarou-watanabe.workers.dev/game-finder/) の質問1の全5選択肢は背景rgb(32,23,47)、文字rgb(244,239,250)、高さ56.8px、質問1→2→戻る正常。メーカー別のバンダイ61/任天堂55カード、背景同色、文字rgb(232,224,244)確認。
+- 両ページともnoindex,nofollow meta、CSP metaあり、ページ外オリジンのscript要素0、横はみ出し0。実機iPhone/Safari・全HTTP応答ヘッダー・全実配信ページは未検証。価格表現・共有カードの相場を約束するコピーは今後原本の根拠を点検し改善。
+- 本人へ配信完了・確認用URLを04:33に共有。検証専用URLを外部SNSへ公開しない。
