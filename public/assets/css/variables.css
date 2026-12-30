@@ -13,7 +13,7 @@
   --color-border-accent:rgba(124,58,237,0.35);
 
   --color-primary:      #7c3aed;
-  --color-primary-light:#a855f7;
+  --color-primary-light:#c6b0ff; /* Light brand text over dark or tinted surfaces. */
   --color-accent:       #ec4899;
   --color-accent-2:     #06b6d4;
 
