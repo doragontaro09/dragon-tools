@@ -4,7 +4,24 @@
   const api=window.GameTypeQuiz;
   const byId=id=>document.getElementById(id);
   const quiz=byId('gtQuiz'),resultEl=byId('gtResult'),questionEl=byId('gtQuestion'),options=byId('gtOptions'),navigation=byId('gtNavigation');
-  let answers=[],idx=0,assessment=null;
+  let answers=[],idx=0,assessment=null,collectionMode='all';
+  const STORE_OWNED='dt_sfc_owned',STORE_WISH='dt_sfc_wish';
+  function readMap(key) {
+    try{
+      const raw=localStorage.getItem(key);
+      const value=raw===null?{}:JSON.parse(raw);
+      return value&&typeof value==='object'&&!Array.isArray(value)?value:null;
+    }catch(e){return null;}
+  }
+  function ownedSoftware(g,owned){return !!(owned&&owned[g.id]&&owned[g.id].s===true);}
+  function changeWish(id){
+    const latest=readMap(STORE_WISH);
+    if(!latest||!/^sfc-\d{4}$/.test(id)||Object.keys(latest).some(k=>!/^sfc-\d{4}$/.test(k)||typeof latest[k]!=='boolean'))return null;
+    const next=Object.assign({},latest);
+    const wanted=!Boolean(next[id]);
+    if(wanted)next[id]=true;else delete next[id];
+    try{localStorage.setItem(STORE_WISH,JSON.stringify(next));return wanted;}catch(e){return null;}
+  }
   const gameData=fetch('/data/games/sfc.json',{credentials:'same-origin'}).then(r=>{
     if(!r.ok)throw new Error('dataset');
     return r.json();
@@ -44,21 +61,33 @@
     for(let j=0;j<3;j++)track.append(el('span',j>=3-r.votes[i]?'other':''));
     box.append(track);return box;
   }
-  function gameCard(g,extra=false){
-    const card=el('article','gt-game'+(extra?' gt-discovery':''));if(extra)card.append(el('p','gt-eyebrow','🎲 全タイトルから発見'));
+  function gameCard(g,extra=false,owned=null){
+    const card=el('article','gt-game'+(extra?' gt-discovery':''));if(extra)card.append(el('p','gt-eyebrow','🎲 選んだ範囲から発見'));
     card.append(el('h3','',g.title));
-    card.append(el('p','gt-note',[g.genre,g.maker,(g.releaseDate||'').slice(0,4)+'年'].filter(Boolean).join(' ・ ')));
-    card.append(el('p','gt-reason',extra?'ジャンルを限定せず、全タイトルから気分を変える候補として抽出しました。':g.genre+'は、あなたが選んだ遊び方の傾向に近いジャンル候補です。作品ごとの仕様は詳細をご確認ください。'));
+    card.append(el('p','gt-note',[g.genre,g.maker,(g.releaseDate||'')?(g.releaseDate||'').slice(0,4)+'年':''].filter(Boolean).join(' ・ ')));
+    if(owned)card.append(el('p','gt-note',ownedSoftware(g,owned)?'✓ ソフト所持登録あり':'ソフト所持登録なし'));
+    card.append(el('p','gt-reason',extra?'ジャンルを限定せず、選んだ所持範囲から気分を変える候補として抽出しました。':g.genre+'は、あなたが選んだ遊び方の傾向に近いジャンル候補です。作品ごとの仕様は詳細をご確認ください。'));
     const actions=el('div','gt-actions');actions.append(link('作品情報を見る','/sfc/games/'+g.id+'/'));
     if(api.featured[g.id])actions.append(link('特集記事を読む','/articles/'+api.featured[g.id]+'/'));
-    card.append(actions);
+    const currentWish=readMap(STORE_WISH);
+    const wishButton=btn(currentWish&&currentWish[g.id]?'★ 欲しいリストから外す':'☆ 欲しいリストへ追加',()=>{
+      const updated=changeWish(g.id);
+      if(updated===null){wishStatus.textContent='保存データを確認できません。変更は行いませんでした。';return;}
+      wishButton.textContent=updated?'★ 欲しいリストから外す':'☆ 欲しいリストへ追加';
+      wishButton.setAttribute('aria-pressed',String(updated));
+      wishStatus.textContent=updated?'同じブラウザのSFCチェッカーに追加しました。':'欲しいリストから外しました。';
+    });
+    wishButton.setAttribute('aria-pressed',String(!!(currentWish&&currentWish[g.id])));
+    wishButton.disabled=!currentWish;
+    const wishStatus=el('p','gt-note',currentWish?'':'保存を利用できないブラウザです。');wishStatus.setAttribute('role','status');
+    actions.append(wishButton);card.append(actions,wishStatus);
     const d=el('details'),s=el('summary','','現在の販売価格・在庫を確認');d.append(s);
     const shops=api.shopUrls(g.title);if(shops){const shopActions=el('div','gt-actions');shopActions.append(link('駿河屋で確認 ↗',shops.surugaya,true),link('楽天市場で確認 ↗',shops.rakuten,true));d.append(shopActions);}
     d.append(el('p','gt-note','外部の販売サイトで価格・送料・在庫をご確認ください。ソフト本体、SFC日本版、付属品の有無に注意してください。'));card.append(d);
     return card;
   }
-  function restart(){idx=0;answers=[];assessment=null;showQuestion(true);}
-  async function showResults(){
+  function restart(){idx=0;answers=[];assessment=null;collectionMode='all';showQuestion(true);}
+  async function showResults(focus=true,focusTarget=''){
     const r=assessment;if(!r)return;
     progress(12);quiz.hidden=true;resultEl.hidden=false;resultEl.replaceChildren();
     const typing=el('section','gt-card gt-type');
@@ -71,18 +100,33 @@
       const message='Dragon Tools スーファミ遊び方16タイプ診断：'+r.name+'\n'+api.axes.map((a,i)=>r.bits[i]?a.right:a.left).join('／');
       try{if(!navigator.clipboard?.writeText)throw new Error('clipboard');await navigator.clipboard.writeText(message);status.textContent='コピーしました。';}catch(e){status.textContent=message;}
     }),btn('もう一度診断する',restart));
-    typing.append(acts,status);resultEl.append(typing);heading.focus();
-    const recommendEl=el('section','gt-card');recommendEl.append(el('h2','gt-heading','おすすめ作品候補'),el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
+    typing.append(acts,status);resultEl.append(typing);if(focus)heading.focus();
+    const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
     const games=await gameData;if(assessment!==r||!recommendEl.isConnected)return;
     loading.remove();
     if(!games){recommendEl.append(el('p','gt-status','作品データの読み込みに失敗しました。診断タイプは表示されています。'),link('全ソフト一覧を見る','/games/'));return;}
-    const selected=api.recommend(games,r);
+    const owned=readMap(STORE_OWNED);
+    const modes=[['all','全タイトル'],['unowned','未所持だけ'],['owned','所持済みだけ']];
+    if(owned===null)collectionMode='all';
+    const modeBox=el('div','gt-actions');modeBox.setAttribute('aria-label','所持状況で絞る');
+    modes.forEach(([mode,label])=>{
+      const b=btn(label,()=>{collectionMode=mode;showResults(false,'mode');});
+      b.setAttribute('aria-pressed',String(collectionMode===mode));
+      b.disabled=owned===null&&mode!=='all';modeBox.append(b);
+    });recommendEl.append(el('h3','gt-eyebrow','コレクションから探す'),modeBox);
+    if(focusTarget==='mode'){const selectedButton=Array.from(modeBox.children).find(e=>e.getAttribute('aria-pressed')==='true');if(selectedButton)selectedButton.focus();}
+    else if(focusTarget==='recommendations')recommendHeading.focus();
+    recommendEl.append(el('p','gt-note',owned===null?'このブラウザの所持記録が読み込めないため全タイトルで表示しています。':'同じブラウザのSFCチェッカーに登録したソフトの所持状態で絞れます。'));
+    const filtered=collectionMode==='owned'?games.filter(g=>ownedSoftware(g,owned)):collectionMode==='unowned'?games.filter(g=>!ownedSoftware(g,owned)):games;
+    recommendEl.append(el('p','gt-small','選択範囲 '+filtered.length.toLocaleString()+' 本'));
+    if(!filtered.length){recommendEl.append(el('p','gt-status','この範囲に登録されている作品がありません。範囲を切り替えるか、SFCチェッカーで所持登録してください。'),link('SFCチェッカーへ','/tools/sfc-checker/'));return;}
+    const selected=api.recommend(filtered,r);
     recommendEl.append(el('p','gt-small','おすすめジャンル：'+selected.genres.join('・')));
     if(!selected.main.length){recommendEl.append(el('p','gt-status','作品候補を選べませんでした。'));return;}
-    const list=el('div','gt-card-list');selected.main.forEach(g=>list.append(gameCard(g)));recommendEl.append(list);
-    if(selected.extra){const block=el('section','gt-card');block.append(el('h2','gt-heading','意外な一本も探してみよう'),gameCard(selected.extra,true));resultEl.append(block);}
-    const more=el('div','gt-actions');more.append(btn('同じタイプで別の候補を見る',async()=>{await showResults();},true),link('6問のかんたん診断','/game-finder/'));resultEl.append(more);
+    const list=el('div','gt-card-list');selected.main.forEach(g=>list.append(gameCard(g,false,owned)));recommendEl.append(list);
+    if(selected.extra){const block=el('section','gt-card');block.append(el('h2','gt-heading','意外な一本も探してみよう'),gameCard(selected.extra,true,owned));resultEl.append(block);}
+    const more=el('div','gt-actions');more.append(btn('同じタイプで別の候補を見る',async()=>{await showResults(false,'recommendations');},true),link('所持・欲しいリストを見る','/tools/sfc-checker/'),link('6問のかんたん診断','/game-finder/'));resultEl.append(more);
   }
   showQuestion(false);
 })();
