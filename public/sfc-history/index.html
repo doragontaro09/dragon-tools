@@ -30,17 +30,18 @@
   <style>
     .trivia-card { border: 2px solid #a855f7; border-radius: 14px; padding: 22px; margin: var(--space-4) 0;
       background: linear-gradient(180deg, rgba(124,58,237,.07), transparent); text-align: center; }
-    .trivia-card__label { font-size: var(--text-sm); font-weight: 700; color: #7c3aed; }
-    .trivia-card__cat { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:999px; background:#f0e6ff; color:#7c3aed; margin-left:6px; }
+    .trivia-card__label { font-size: var(--text-sm); font-weight: 700; color: #c6b0ff; }
+    .trivia-card__cat { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 10px; border-radius:999px; background:#30244b; color:#e4d7ff; margin-left:6px; }
     .trivia-card__text { font-size: 1.15rem; line-height: 1.75; margin: 12px 0 18px; min-height: 3.6em; display:flex; align-items:center; justify-content:center; }
     .trivia-filters { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px; }
-    .trivia-chip { font-size:.85rem; padding:6px 14px; border-radius:999px; border:1.5px solid var(--color-border,#e5e5e5); background:var(--color-surface,#fff); color:inherit; cursor:pointer; }
-    .trivia-chip.is-active { background:#7c3aed; color:#fff; border-color:#7c3aed; }
+    .trivia-chip { -webkit-appearance:none; appearance:none; font-size:.85rem; min-height:44px; padding:8px 14px; border-radius:999px; border:1.5px solid #9d8ac7; background:var(--color-surface,#20172f); color:#f4effa; -webkit-text-fill-color:currentColor; cursor:pointer; }
+    .trivia-chip.is-active { background:#513879; color:#fff; border-color:#d6c4ff; }
+    .trivia-chip:focus-visible { outline:3px solid #fbbf24; outline-offset:3px; }
     .tl { list-style:none; padding:0; margin: var(--space-4) 0; }
     .tl__item { position:relative; padding:0 0 18px 22px; border-left:2px solid var(--color-border,#e5e5e5); }
     .tl__item:last-child { border-left:2px solid transparent; }
     .tl__dot { position:absolute; left:-7px; top:2px; width:12px; height:12px; border-radius:50%; background:#a855f7; }
-    .tl__year { font-weight:800; color:#7c3aed; }
+    .tl__year { font-weight:800; color:#c6b0ff; }
     .tl__body { margin-top:2px; }
     .fact-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin:var(--space-4) 0; }
     .fact { border:1px solid var(--color-border,#e5e5e5); border-radius:12px; padding:16px; }
