@@ -115,6 +115,7 @@
     #searchOverlay .search-box__input-row>svg{flex:0 0 20px;width:20px}
     #searchOverlay .search-box__input{min-width:0;width:100%}
     #searchOverlay .search-box__input::placeholder{color:#bdb4d1}
+    #searchOverlay .search-result-item__meta,#searchOverlay .search-box__input-row>button{color:#bdb4d1}
     @media(max-width:360px){#searchOverlay .search-box__input{font-size:16px}}
     @media(prefers-reduced-motion:reduce){.home-visual-choice{transition:none}}
   </style>
@@ -129,7 +130,7 @@
       <div class="search-box__input-row">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="search" class="search-box__input" id="searchInput" placeholder="ツール名・キーワードで検索…" aria-label="検索キーワード">
-        <button onclick="closeSearch()" aria-label="検索を閉じる" style="color:var(--color-text-3);font-size:1.2rem;cursor:pointer;">✕</button>
+        <button onclick="closeSearch()" aria-label="検索を閉じる" style="font-size:1.2rem;cursor:pointer;">✕</button>
       </div>
       <div class="search-box__results" id="searchResults" role="listbox"></div>
     </div>
