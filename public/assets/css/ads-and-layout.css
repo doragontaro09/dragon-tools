@@ -96,7 +96,7 @@
 }
 
 .breadcrumb a {
-  color: var(--color-primary, #3b82f6);
+  color: var(--color-link, #c6b0ff);
   text-decoration: none;
 }
 
@@ -106,4 +106,22 @@
 
 .breadcrumb [aria-current="page"] {
   color: var(--color-text, #374151);
+}
+
+
+/* Legacy generated light cards: exact inline combinations are incompatible with
+   the dark theme. These narrow selectors leave intentional POP/CTA/brand colors alone. */
+a[style*="background:#f3f4f6"][style*="color:inherit"][style*="border:1px solid #e5e7eb"] {
+  background: var(--color-surface) !important;
+  border-color: #9d8ac7 !important;
+  color: var(--color-text) !important;
+}
+a[style*="background:#f3f4f6"][style*="color:inherit"][style*="border:1px solid #e5e7eb"]:hover {
+  background: #342650 !important;
+  color: var(--color-link) !important;
+}
+section[style*="background:#f8f7ff"][style*="border:1px solid #e9d5ff"] {
+  background: var(--color-surface) !important;
+  border-color: #9d8ac7 !important;
+  color: var(--color-text);
 }
