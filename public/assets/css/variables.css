@@ -6,6 +6,7 @@
   /* --- Brand Colors --- */
   --color-bg:           #0a0612;
   --color-bg-2:         #110920;
+  --color-surface:      #20172f; /* Opaque dark surface, used by legacy cards/tables. */
   --color-bg-card:      rgba(255,255,255,0.04);
   --color-bg-card-hover:rgba(255,255,255,0.07);
   --color-border:       rgba(255,255,255,0.08);
@@ -26,7 +27,9 @@
   /* --- Text --- */
   --color-text:         #e8e0f4;
   --color-text-2:       #a89cc0;
-  --color-text-3:       #6b6080;
+  --color-text-3:       #bdb4d1; /* Secondary copy remains readable on dark surfaces. */
+  --color-text-muted:   #bdb4d1; /* Legacy alias used by detail/ads/article templates. */
+  --color-link:         #c6b0ff; /* Text on dark backgrounds; not a button fill. */
   --color-text-invert:  #ffffff;
 
   /* --- Status --- */
