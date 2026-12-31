@@ -5,6 +5,8 @@
   const byId=id=>document.getElementById(id);
   const quiz=byId('gtQuiz'),resultEl=byId('gtResult'),questionEl=byId('gtQuestion'),options=byId('gtOptions'),navigation=byId('gtNavigation');
   let answers=[],idx=0,assessment=null,collectionMode='all',playMode='all';
+  let cardUrl=null,cardGeneration=0;
+  function releaseCard(){cardGeneration++;if(cardUrl){URL.revokeObjectURL(cardUrl);cardUrl=null;}}
   // Only this history entry retains the completed quiz (no network or durable profile).
   let restoredSelection=null;
   function saveResultState(selection=null){
@@ -63,7 +65,7 @@
   function link(text,href,external=false){let a=el('a','gt-btn',text);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
   function progress(n){byId('gtProgress').setAttribute('aria-valuenow',String(n));byId('gtProgressFill').style.width=(n/12*100)+'%';}
   function showQuestion(focus=false){
-    resultEl.hidden=true;resultEl.replaceChildren();quiz.hidden=false;
+    releaseCard();resultEl.hidden=true;resultEl.replaceChildren();quiz.hidden=false;
     const q=api.questions[idx];
     byId('gtCount').textContent='質問 '+(idx+1)+' / 12 ・ '+api.axes[q.axis].label;
     questionEl.textContent=q.prompt;progress(idx);
@@ -173,11 +175,12 @@
 
   async function showResults(focus=true,focusTarget=''){
     const r=assessment;if(!r)return;
-    progress(12);quiz.hidden=true;resultEl.hidden=false;resultEl.replaceChildren();
+    releaseCard();progress(12);quiz.hidden=true;resultEl.hidden=false;resultEl.replaceChildren();
     const typing=el('section','gt-card gt-type');
     const hero=el('div','gt-type-hero');
     const portrait=el('figure','gt-character');
-    portrait.append(characterImage(r.key),el('figcaption','gt-note','Dragon Tools オリジナルキャラクター'));
+    const portraitImg=characterImage(r.key);
+    portrait.append(portraitImg,el('figcaption','gt-note','Dragon Tools オリジナルキャラクター'));
     const titleBlock=el('div','gt-type-copy');
     titleBlock.append(el('p','gt-eyebrow','あなたの遊び方タイプ'));
     const heading=el('h2','gt-type-name',r.name);heading.tabIndex=-1;titleBlock.append(heading,el('p','',r.description));
@@ -190,7 +193,34 @@
     }),btn('もう一度診断する',restart));
     const artPath=characterPath(r.key);
     if(artPath){const saveArt=link('キャラ画像を保存',artPath);saveArt.download='DragonTools-'+r.name+'.webp';acts.append(saveArt);}
-    typing.append(acts,status);resultEl.append(typing);if(focus){heading.focus({preventScroll:true});typing.scrollIntoView({block:'start'});}
+    // Explicit local generation + separate user-initiated download, never automatic sharing.
+    const shareCard=el('section','gt-share-card');shareCard.hidden=true;shareCard.setAttribute('aria-label','PNG結果カード');
+    const shareTitle=el('h3','','保存用の結果カード');
+    const shareNote=el('p','gt-note','結果のタイプ名・説明・オリジナルキャラだけを画像にします。回答・集計点・所持や欲しいリストは含めません。外部へ送信・自動投稿しません。');
+    const preview=el('figure','gt-share-preview');
+    const cardActions=el('div','gt-actions');
+    const cardStatus=el('p','gt-status','');cardStatus.setAttribute('role','status');
+    shareCard.append(shareTitle,shareNote,preview,cardActions,cardStatus);
+    const generate=btn('結果カードを作る（PNG）',async()=>{
+      const generation=++cardGeneration;
+      generate.disabled=true;shareCard.hidden=false;cardStatus.textContent='結果カードを作成中…';
+      preview.replaceChildren();cardActions.replaceChildren();
+      if(cardUrl){URL.revokeObjectURL(cardUrl);cardUrl=null;}
+      try{
+        if(!window.GameTypeResultCard)throw new Error('card unavailable');
+        const {blob,portraitIncluded}=await window.GameTypeResultCard.create(r.key,api.types,portraitImg);
+        if(cardGeneration!==generation||assessment!==r||!typing.isConnected)return;
+        const url=URL.createObjectURL(blob);cardUrl=url;
+        const image=el('img','');image.alt='結果カード：'+r.name+'。'+r.description+'。Dragon Tools独自の娯楽用診断。';image.width=1080;image.height=1350;image.src=url;
+        preview.append(image);
+        const download=link('PNG画像を保存',url);download.download='DragonTools-result.png';cardActions.append(download);
+        cardStatus.textContent=(portraitIncluded?'':'キャラ画像を読み込めなかったため文字のみのカードです。')+'画像を確認して保存してください。iPhone等で保存できない場合は画像を長押しして保存できます。';
+      }catch(e){
+        if(cardGeneration===generation&&typing.isConnected)cardStatus.textContent='画像を作成できませんでした。もう一度試すか、結果のコピー・キャラ画像保存をご利用ください。';
+      }finally{if(cardGeneration===generation&&typing.isConnected)generate.disabled=false;}
+    },true);
+    acts.append(generate);
+    typing.append(acts,status,shareCard);resultEl.append(typing);if(focus){heading.focus({preventScroll:true});typing.scrollIntoView({block:'start'});}
     const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。絵はジャンル別のイラストで、実物写真ではありません。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
     const [games,rawLocalPlay]=await Promise.all([gameData,localPlayWithinDeadline()]);if(assessment!==r||!recommendEl.isConnected)return;
