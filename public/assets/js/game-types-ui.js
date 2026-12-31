@@ -213,10 +213,24 @@
         // Preserve the strict img-src 'self' data: policy: preview the same PNG bytes locally.
         const previewUrl=await new Promise((resolve,reject)=>{
           const reader=new FileReader();
-          reader.onload=()=>typeof reader.result==='string'&&reader.result.startsWith('data:image/png;base64,')?resolve(reader.result):reject(new Error('preview format'));
-          reader.onerror=()=>reject(new Error('preview unavailable'));
-          reader.onabort=()=>reject(new Error('preview aborted'));
-          reader.readAsDataURL(blob);
+          let settled=false,timer;
+          function finish(error,value){
+            if(settled)return;
+            settled=true;
+            clearTimeout(timer);
+            reader.onload=null;reader.onerror=null;reader.onabort=null;
+            if(error)reject(error);else resolve(value);
+          }
+          reader.onload=()=>typeof reader.result==='string'&&reader.result.startsWith('data:image/png;base64,')?finish(null,reader.result):finish(new Error('preview format'));
+          reader.onerror=()=>finish(new Error('preview unavailable'));
+          reader.onabort=()=>finish(new Error('preview aborted'));
+          timer=setTimeout(()=>{
+            if(settled)return;
+            // Settle first: abort can dispatch synchronously, and an old callback may still arrive.
+            finish(new Error('preview timeout'));
+            try{reader.abort();}catch(e){/* The failure was already reported. */}
+          },5000);
+          try{reader.readAsDataURL(blob);}catch(e){finish(e);}
         });
         if(cardGeneration!==generation||assessment!==r||!typing.isConnected)return;
         const url=URL.createObjectURL(blob);cardUrl=url;
