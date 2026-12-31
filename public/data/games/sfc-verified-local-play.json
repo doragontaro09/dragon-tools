@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "coverage": "partial",
+  "verifiedOn": "2026-12-31",
+  "notes": "出典確認済みの2人プレイのみ。記録がない作品は未確認で、1人用という意味ではない。バーチャルコンソール・クラシックミニの公式説明を参照し、オンライン機能・他機種移植版の仕様は含めない。",
+  "titles": [
+    {
+      "id": "sfc-0673",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "description": "2人で同時に遊べるレース・バトル対応。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/clvs/soft/mario_kart.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-1068",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "description": "2人用スコアアタックとVSモード。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_pa/vc_pa_03.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-1235",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "description": "カービィとグーイをそれぞれ操作して一緒に冒険。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_ka3/vc_ka3_01.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-1236",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "description": "2Pがヘルパーを操作する協力プレイ。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_kadx/vc_kadx_06.html",
+        "verifiedOn": "2026-12-31"
+      }
+    }
+  ]
+}
