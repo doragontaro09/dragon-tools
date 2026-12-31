@@ -2,8 +2,80 @@
   "schemaVersion": 1,
   "coverage": "partial",
   "verifiedOn": "2026-12-31",
-  "notes": "出典確認済みの2人プレイのみ。記録がない作品は未確認で、1人用という意味ではない。バーチャルコンソール・クラシックミニの公式説明を参照し、オンライン機能・他機種移植版の仕様は含めない。",
+  "notes": "出典確認済みの2人プレイのみ。記録がない作品は未確認で、1人用という意味ではない。バーチャルコンソール・クラシックミニの公式説明を参照し、オンライン機能・他機種移植版の仕様は含めない。 localTiming: simultaneous＝2人が同時に操作できるモードあり、alternating＝2人で順番・交代操作するモード。全場面が同時操作できるという意味ではない。",
   "titles": [
+    {
+      "id": "sfc-0205",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "ゴエモンとエビス丸で一緒に攻略する2人協力モード。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_ggy/vc_ggy_03.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-0206",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative",
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "協力でステージを進めるほか、遊戯場のミニゲームでは対戦もできる。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_ggm2/vc_ggm2_01.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-0207",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人で仕掛けを攻略できる。一部は1人で進む場面もある。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_gg3/vc_gg3_01.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-0560",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "キャラクターを選ぶ2人対戦や団体戦がある。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_sfnc/vc_sfnc_03.html",
+        "verifiedOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "sfc-0589",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative",
+        "competitive"
+      ],
+      "localTiming": "alternating",
+      "description": "協力は担当キャラクターを交代して進む。対戦も交互操作でコース攻略を競う。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/clvs/manuals/ja/pdf/CLV-P-VAALJ.pdf#page=9",
+        "verifiedOn": "2026-12-31"
+      }
+    },
     {
       "id": "sfc-0673",
       "localTwoPlayer": true,
@@ -14,6 +86,21 @@
       "source": {
         "publisher": "任天堂",
         "url": "https://www.nintendo.co.jp/clvs/soft/mario_kart.html",
+        "verifiedOn": "2026-12-31"
+      },
+      "localTiming": "simultaneous"
+    },
+    {
+      "id": "sfc-0676",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "alternating",
+      "description": "1Pマリオ・2Pルイージで順番に操作し、コースを攻略する。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_smw/vc_smw_13.html",
         "verifiedOn": "2026-12-31"
       }
     },
@@ -28,6 +115,21 @@
         "publisher": "任天堂",
         "url": "https://www.nintendo.co.jp/wii/vc/vc_pa/vc_pa_03.html",
         "verifiedOn": "2026-12-31"
+      },
+      "localTiming": "simultaneous"
+    },
+    {
+      "id": "sfc-1152",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人同時に協力して敵と戦うアクション。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_fit/vc_fit_01.html",
+        "verifiedOn": "2026-12-31"
       }
     },
     {
@@ -41,7 +143,8 @@
         "publisher": "任天堂",
         "url": "https://www.nintendo.co.jp/wii/vc/vc_ka3/vc_ka3_01.html",
         "verifiedOn": "2026-12-31"
-      }
+      },
+      "localTiming": "simultaneous"
     },
     {
       "id": "sfc-1236",
@@ -54,7 +157,8 @@
         "publisher": "任天堂",
         "url": "https://www.nintendo.co.jp/wii/vc/vc_kadx/vc_kadx_06.html",
         "verifiedOn": "2026-12-31"
-      }
+      },
+      "localTiming": "simultaneous"
     }
   ]
 }
