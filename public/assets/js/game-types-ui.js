@@ -51,6 +51,13 @@
   const localPlayData=fetch('/data/games/sfc-verified-local-play.json',{credentials:'same-origin'}).then(r=>{
     if(!r.ok)throw new Error('local play dataset');return r.json();
   }).catch(()=>null);
+  // Optional metadata must never hold the ordinary recommendations indefinitely.
+  function localPlayWithinDeadline(dataPromise=localPlayData,delay=3000){
+    return new Promise(resolve=>{
+      const timer=setTimeout(()=>resolve(null),delay);
+      dataPromise.then(data=>{clearTimeout(timer);resolve(data);},()=>{clearTimeout(timer);resolve(null);});
+    });
+  }
   function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   function btn(text,handler,primary=false){const e=el('button','gt-btn'+(primary?' gt-btn--primary':''),text);e.type='button';e.addEventListener('click',handler);return e;}
   function link(text,href,external=false){let a=el('a','gt-btn',text);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;}
@@ -175,7 +182,7 @@
     typing.append(acts,status);resultEl.append(typing);if(focus){heading.focus({preventScroll:true});typing.scrollIntoView({block:'start'});}
     const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
-    const [games,rawLocalPlay]=await Promise.all([gameData,localPlayData]);if(assessment!==r||!recommendEl.isConnected)return;
+    const [games,rawLocalPlay]=await Promise.all([gameData,localPlayWithinDeadline()]);if(assessment!==r||!recommendEl.isConnected)return;
     loading.remove();
     if(!games){recommendEl.append(el('p','gt-status','作品データの読み込みに失敗しました。診断タイプは表示されています。'),link('全ソフト一覧を見る','/games/'));return;}
     const owned=readMap(STORE_OWNED);
