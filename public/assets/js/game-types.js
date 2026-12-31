@@ -94,5 +94,29 @@
     if(!t)return null;
     return {surugaya:'https://www.suruga-ya.jp/search?category=2&search_word='+encodeURIComponent(t+' スーパーファミコン')+'&hardsoft=%E3%82%BD%E3%83%95%E3%83%88',rakuten:'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent(t)+'/500904/'};
   }
-  global.GameTypeQuiz={axes,questions,types,featured,evaluate,genreScore,recommend,shopUrls};
+  // Verified local multiplayer is an optional filter, separate from the personality axes.
+  const playModes=['all','verified','cooperative','competitive','simultaneous','alternating'];
+  function localPlayIndex(data,games){
+    if(!data||data.schemaVersion!==1||data.coverage!=='partial'||!Array.isArray(data.titles)||!data.titles.length||!Array.isArray(games))return null;
+    const ids=new Set(games.map(g=>g.id)),index=new Map();
+    for(const t of data.titles){
+      if(!t||!ids.has(t.id)||index.has(t.id)||t.localTwoPlayer!==true||
+        !Array.isArray(t.localModes)||!t.localModes.length||new Set(t.localModes).size!==t.localModes.length||
+        t.localModes.some(m=>!['cooperative','competitive'].includes(m))||
+        !['simultaneous','alternating'].includes(t.localTiming)||typeof t.description!=='string'||!t.description.trim()||
+        t.source?.publisher!=='任天堂'||typeof t.source.url!=='string'||!/^https:\/\/www\.nintendo\.co\.jp\/[\w./#=-]+$/.test(t.source.url)||
+        !/^\d{4}-\d{2}-\d{2}$/.test(t.source.verifiedOn))return null;
+      index.set(t.id,t);
+    }
+    return index;
+  }
+  function filterLocalPlay(games,index,mode){
+    if(mode==='all')return games;
+    if(!playModes.includes(mode)||!index)return [];
+    return games.filter(g=>{
+      const t=index.get(g.id);if(!t)return false;
+      return mode==='verified'||t.localModes.includes(mode)||t.localTiming===mode;
+    });
+  }
+  global.GameTypeQuiz={axes,questions,types,featured,evaluate,genreScore,recommend,shopUrls,playModes,localPlayIndex,filterLocalPlay};
 })(typeof window!=='undefined'?window:{});
