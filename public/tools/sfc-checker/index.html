@@ -52,6 +52,8 @@
     .stat { text-align: center; }
     .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-l); display: block; }
     .stat-label { font-size: 0.7rem; color: var(--text3); }
+    .stat-price-label{font-size:.82rem;color:#ded5f0;line-height:1.5}
+    .value-note{flex-basis:100%;font-size:.82rem;line-height:1.55;color:#ded5f0;margin-top:2px;overflow-wrap:anywhere}
     .progress-wrap { flex: 1; min-width: 200px; }
     .progress-label { font-size: 0.75rem; color: var(--text2); margin-bottom: 4px; display: flex; justify-content: space-between; }
     .progress-track { background: rgba(255,255,255,0.08); border-radius: 99px; height: 8px; overflow: hidden; }
@@ -204,10 +206,14 @@
       <span class="stat-label">Wishlist</span>
     </div>
     <div class="stat">
-      <span class="stat-val" id="statValue">¥0</span>
-      <span class="stat-label">推定相場総額（目安）</span>
+      <span class="stat-val" id="statValue">—</span>
+      <span class="stat-label stat-price-label">登録参考値の小計</span>
     </div>
-    <div class="value-note" id="valueNote" style="flex-basis:100%;font-size:0.7rem;color:var(--text3);margin-top:2px;">※ 推定相場は目安です。相場登録済みタイトルのみ集計（状態により変動）。</div>
+    <div class="stat">
+      <span class="stat-val" id="statEstimate">—</span>
+      <span class="stat-label stat-price-label">未登録作品の仮定額</span>
+    </div>
+    <p class="value-note" id="valueNote" role="status">価格データ読込中。現在の相場・売却見込額ではありません。</p>
     <div class="progress-wrap">
       <div class="progress-label">
         <span>コンプリート率</span>
@@ -317,7 +323,8 @@ const PAGE_SIZE   = 50;
 let allGames   = [];
 let PRICES     = {};
 let PRICES_META = {};
-let PREMIUM    = new Set();
+let PRICES_READY = false;
+let PRICES_LOADING = true;
 let filtered   = [];
 let currentPage= 1;
 let sortCol    = 'id';
@@ -332,15 +339,20 @@ function saveWish(d)  { localStorage.setItem(WISH_KEY, JSON.stringify(d)); }
 async function loadGames() {
   const res  = await fetch('/data/games/sfc.json');
   allGames   = await res.json();
-  try {
-    const pr = await fetch('/data/prices.json');
-    const pj = await pr.json();
-    PRICES  = (pj && pj.prices) ? pj.prices : {};
-    PREMIUM = new Set((pj && pj.premium) ? pj.premium : []);
-    PRICES_META = (pj && pj._meta) ? pj._meta : {};
-  } catch (e) { PRICES = {}; PREMIUM = new Set(); }
   buildFilters();
   applyFilters();
+  // Price metadata is optional; do not delay or disable the collection manager.
+  try {
+    const pr = await fetch('/data/prices.json');
+    if (!pr.ok) throw new Error('price response');
+    const pj = await pr.json();
+    if (!validPriceData(pj, allGames)) throw new Error('price data');
+    PRICES = pj.prices;
+    PRICES_META = pj._meta;
+    PRICES_READY = true;
+  } catch (e) { PRICES = {}; PRICES_META = {}; PRICES_READY = false; }
+  PRICES_LOADING = false;
+  updateStats();
 }
 
 // ── フィルタ構築 ──
@@ -474,36 +486,48 @@ function toggleWish(id) {
   showToast(getWish()[id] ? '⭐ Wishlistに追加しました' : 'Wishlistから外しました');
 }
 
+function validPriceData(pj,games) {
+  if(!pj||!pj.prices||typeof pj.prices!=='object'||Array.isArray(pj.prices)||!pj._meta||!/^\d{4}-\d{2}-\d{2}$/.test(pj._meta.updated))return false;
+  const ids=new Set(games.map(g=>g.id)), entries=Object.entries(pj.prices);
+  return entries.length>0&&pj._meta.count===entries.length&&entries.every(([id,price])=>ids.has(id)&&Number.isSafeInteger(price)&&price>0&&price<=100000000);
+}
+function priceBreakdown(games,owned,prices,ready) {
+  if(!ready)return null;
+  let registeredValue=0,assumedValue=0,registeredCount=0,assumedCount=0;
+  const genreBase={'RPG':1200,'アクションRPG':1200,'シミュレーション':900,'アクション':800,'アドベンチャー':900,'対戦格闘':700,'シューティング':1000,'パズル':600,'レース':700,'スポーツ':400,'テーブル':400};
+  for(const g of games){
+    if(!owned[g.id]?.s)continue;
+    if(Object.prototype.hasOwnProperty.call(prices,g.id)){registeredValue+=prices[g.id];registeredCount++;}
+    else{
+      let base=genreBase[g.genre]||600;
+      const y=parseInt((g.releaseDate||'').slice(0,4),10);
+      if(y>=1996)base+=200;else if(y<=1991)base-=100;
+      assumedValue+=Math.max(300,base);assumedCount++;
+    }
+  }
+  return {registeredValue,assumedValue,registeredCount,assumedCount};
+}
+
 // ── 統計更新 ──
 function updateStats() {
   const owned = getOwned();
   const wish  = getWish();
   const total = allGames.length;
-  let s=0, b=0, m=0, value=0, researched=0, estimated=0, premiumOwned=0;
-  const genreBase = {'RPG':1200,'アクションRPG':1200,'シミュレーション':900,'アクション':800,'アドベンチャー':900,'対戦格闘':700,'シューティング':1000,'パズル':600,'レース':700,'スポーツ':400,'テーブル':400};
-  function estPrice(g) {
-    let base = genreBase[g.genre] || 600;
-    const y = parseInt((g.releaseDate||'').slice(0,4),10);
-    if (y >= 1996) base += 200; else if (y <= 1991) base -= 100;
-    return Math.max(300, base);
-  }
-  allGames.forEach(g => {
-    const o = owned[g.id] || {};
-    if (o.s) s++;
-    if (o.b) b++;
-    if (o.m) m++;
-    if (o.s) {
-      if (PRICES[g.id]) { value += PRICES[g.id]; researched++; if (PREMIUM.has(g.id)) premiumOwned++; }
-      else { value += estPrice(g); estimated++; }
-    }
+  let s=0,b=0,m=0;
+  allGames.forEach(g=>{
+    const o=owned[g.id]||{};
+    if(o.s)s++;if(o.b)b++;if(o.m)m++;
   });
-  const valEl = document.getElementById('statValue');
-  if (valEl) valEl.textContent = '¥' + value.toLocaleString();
-  const upd = (PRICES_META && PRICES_META.updated) ? PRICES_META.updated : '';
-  const noteEl = document.getElementById('valueNote');
-  if (noteEl) noteEl.textContent = (researched + estimated)
-    ? `※ 推定総額の目安です。実勢 ${researched} 本＋概算 ${estimated} 本（うちプレミア ${premiumOwned} 本）。相場は状態で変動します。${upd ? '／相場更新: ' + upd : ''}`
-    : '※ SFCソフトを所持登録すると、推定相場総額の目安が表示されます。';
+  const breakdown=priceBreakdown(allGames,owned,PRICES,PRICES_READY);
+  const valEl=document.getElementById('statValue'),estimateEl=document.getElementById('statEstimate'),noteEl=document.getElementById('valueNote');
+  if(breakdown){
+    if(valEl)valEl.textContent='¥'+breakdown.registeredValue.toLocaleString();
+    if(estimateEl)estimateEl.textContent='¥'+breakdown.assumedValue.toLocaleString();
+    if(noteEl)noteEl.textContent='登録参考値 '+breakdown.registeredCount+' 本（旧データ：'+PRICES_META.updated+'、出典・状態未確認）／仮定額 '+breakdown.assumedCount+' 本（ジャンル・発売年からの試算）。現在の相場・買取額ではありません。定価は一覧の発売時価格です。';
+  }else{
+    if(valEl)valEl.textContent='—';if(estimateEl)estimateEl.textContent='—';
+    if(noteEl)noteEl.textContent=PRICES_LOADING?'価格データ読込中。所持管理は利用できます。':'価格データは未確認です。所持管理は利用できます。現在の価格は販売店・買取店でご確認ください。';
+  }
   const rate = ((s / total) * 100).toFixed(1);
   document.getElementById('statOwned').textContent = s;
   document.getElementById('statBox').textContent   = b;
