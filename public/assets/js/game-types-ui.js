@@ -95,8 +95,10 @@
   function gameVisual(g){
     const slug=Object.prototype.hasOwnProperty.call(genreArt,g.genre)?genreArt[g.genre]:'other';
     const figure=el('figure','gt-game-art');
-    const img=el('img','gt-game-art-image');img.src='/assets/img/game-genres/'+slug+'.svg';img.width=180;img.height=144;img.loading='lazy';img.decoding='async';img.alt='';
-    figure.append(img,el('figcaption','','ジャンルイメージ'));return figure;
+    const img=el('img','gt-game-art-image');img.width=180;img.height=144;img.loading='lazy';img.decoding='async';img.alt='';
+    const caption=el('figcaption','','ジャンルの絵');
+    img.addEventListener('error',()=>{img.hidden=true;figure.classList.add('gt-art-unavailable');caption.textContent='画像なし';},{once:true});
+    figure.append(img,caption);img.src='/assets/img/game-genres/'+slug+'.svg';return figure;
   }
   function gameCard(g,extra=false,owned=null,featuredFallback=false,localPlay=null){
     const card=el('article','gt-game'+(extra?' gt-discovery':''));if(extra)card.append(el('p','gt-eyebrow','🎲 選んだ範囲から発見'));
@@ -189,7 +191,7 @@
     const artPath=characterPath(r.key);
     if(artPath){const saveArt=link('キャラ画像を保存',artPath);saveArt.download='DragonTools-'+r.name+'.webp';acts.append(saveArt);}
     typing.append(acts,status);resultEl.append(typing);if(focus){heading.focus({preventScroll:true});typing.scrollIntoView({block:'start'});}
-    const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。'));
+    const recommendEl=el('section','gt-card');const recommendHeading=el('h2','gt-heading','おすすめ作品候補');recommendHeading.tabIndex=-1;recommendEl.append(recommendHeading,el('p','gt-note','作品データのジャンル傾向と、選んだ遊び方を組み合わせています。1本ずつの作品特性は今後充実させます。絵はジャンル別のイラストで、実物写真ではありません。'));
     const loading=el('p','gt-status','作品データを読み込み中…');recommendEl.append(loading);resultEl.append(recommendEl);
     const [games,rawLocalPlay]=await Promise.all([gameData,localPlayWithinDeadline()]);if(assessment!==r||!recommendEl.isConnected)return;
     loading.remove();

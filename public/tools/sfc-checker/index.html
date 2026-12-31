@@ -343,9 +343,7 @@ async function loadGames() {
   applyFilters();
   // Price metadata is optional; do not delay or disable the collection manager.
   try {
-    const pr = await fetch('/data/prices.json');
-    if (!pr.ok) throw new Error('price response');
-    const pj = await pr.json();
+    const pj = await fetchPriceDataWithinDeadline();
     if (!validPriceData(pj, allGames)) throw new Error('price data');
     PRICES = pj.prices;
     PRICES_META = pj._meta;
@@ -353,6 +351,23 @@ async function loadGames() {
   } catch (e) { PRICES = {}; PRICES_META = {}; PRICES_READY = false; }
   PRICES_LOADING = false;
   updateStats();
+}
+
+// Fail closed after five seconds, including a stalled response body.
+async function fetchPriceDataWithinDeadline() {
+  const controller = new AbortController();
+  let timer;
+  try {
+    const fetchData = async () => {
+      const pr = await fetch('/data/prices.json', {signal:controller.signal});
+      if (!pr.ok) throw new Error('price response');
+      return pr.json();
+    };
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => { reject(new Error('price deadline')); controller.abort(); }, 5000);
+    });
+    return await Promise.race([fetchData(), deadline]);
+  } finally { clearTimeout(timer); }
 }
 
 // ── フィルタ構築 ──
@@ -499,7 +514,7 @@ function priceBreakdown(games,owned,prices,ready) {
     if(!owned[g.id]?.s)continue;
     if(Object.prototype.hasOwnProperty.call(prices,g.id)){registeredValue+=prices[g.id];registeredCount++;}
     else{
-      let base=genreBase[g.genre]||600;
+      let base=Object.prototype.hasOwnProperty.call(genreBase,g.genre)?genreBase[g.genre]:600;
       const y=parseInt((g.releaseDate||'').slice(0,4),10);
       if(y>=1996)base+=200;else if(y<=1991)base-=100;
       assumedValue+=Math.max(300,base);assumedCount++;

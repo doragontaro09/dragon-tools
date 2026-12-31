@@ -61,7 +61,7 @@
     return {key,bits,votes,name:types[key][0],description:types[key][1]};
   }
   function genreScore(genre,result) {
-    const vector=genreModel[genre]||[0,0,0];
+    const vector=Object.prototype.hasOwnProperty.call(genreModel,genre)?genreModel[genre]:[0,0,0];
     return vector.reduce((s,x,i)=>s+x*(result.bits[i]===1?1:-1)*Math.abs(2*result.votes[i]-3),0);
   }
   function recommend(games,result,rng=Math.random) {
