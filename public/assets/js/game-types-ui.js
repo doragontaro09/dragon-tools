@@ -90,10 +90,19 @@
     for(let j=0;j<3;j++)track.append(el('span',j>=3-r.votes[i]?'other':''));
     box.append(track);return box;
   }
+  // Locally drawn genre illustrations, not actual covers or screenshots.
+  const genreArt=Object.freeze({"RPG":"rpg","アクションRPG":"action-rpg","アクション":"action","シューティング":"shooting","対戦格闘":"fighting","パズル":"puzzle","レース":"racing","スポーツ":"sports","シミュレーション":"simulation","テーブル":"table","アドベンチャー":"adventure","その他":"other"});
+  function gameVisual(g){
+    const slug=Object.prototype.hasOwnProperty.call(genreArt,g.genre)?genreArt[g.genre]:'other';
+    const figure=el('figure','gt-game-art');
+    const img=el('img','gt-game-art-image');img.src='/assets/img/game-genres/'+slug+'.svg';img.width=180;img.height=144;img.loading='lazy';img.decoding='async';img.alt='';
+    figure.append(img,el('figcaption','','ジャンルイメージ'));return figure;
+  }
   function gameCard(g,extra=false,owned=null,featuredFallback=false,localPlay=null){
     const card=el('article','gt-game'+(extra?' gt-discovery':''));if(extra)card.append(el('p','gt-eyebrow','🎲 選んだ範囲から発見'));
-    card.append(el('h3','',g.title));
-    card.append(el('p','gt-note',[g.genre,g.maker,(g.releaseDate||'')?(g.releaseDate||'').slice(0,4)+'年':''].filter(Boolean).join(' ・ ')));
+    const titleRow=el('div','gt-game-head'), titleInfo=el('div','gt-game-info');
+    titleInfo.append(el('h3','',g.title),el('p','gt-note',[g.genre,g.maker,(g.releaseDate||'')?(g.releaseDate||'').slice(0,4)+'年':''].filter(Boolean).join(' ・ ')));
+    titleRow.append(gameVisual(g),titleInfo);card.append(titleRow);
     if(/専用/.test(g.title))card.append(el('p','gt-status','⚠ 専用機器・対応ソフト等が必要な可能性があります。単体で遊べるか購入前に確認してください。'));
     if(localPlay){
       const modes=localPlay.localModes.map(m=>m==='cooperative'?'協力':'対戦').join('・');
