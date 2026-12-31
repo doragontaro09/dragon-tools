@@ -43,7 +43,7 @@
     if(!painted){ctx.fillStyle='#d8c6ff';shrink(ctx,'イラストを表示できませんでした',510,28,22,'600');ctx.fillText('イラストを表示できませんでした',540,506);}
     ctx.fillStyle='#e5d5ff';shrink(ctx,'あなたの遊び方タイプ',880,34,28,'700');ctx.fillText('あなたの遊び方タイプ',540,824);
     ctx.fillStyle='#ffffff';shrink(ctx,card.name,900,62,34,'900');ctx.fillText(card.name,540,894);
-    ctx.fillStyle='#eee5f7';ctx.font='600 36px system-ui, -apple-system, "Hiragino Sans", Meiryo, sans-serif';
+    ctx.fillStyle='#eee5f7';shrink(ctx,card.description,870,36,30,'600');
     const description=lines(ctx,card.description,870);
     description.forEach((line,i)=>ctx.fillText(line,540,980+i*48));
     ctx.fillStyle='#bda3e9';ctx.fillRect(94,1144,892,3);

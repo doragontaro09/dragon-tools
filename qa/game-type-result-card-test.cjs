@@ -20,6 +20,9 @@ class LocalURL {
   static createObjectURL(blob){const value='blob:local-'+(this.created.length+1);this.created.push({value,blob});return value;}
   static revokeObjectURL(v){this.revoked.push(v);}
 }
+class FileReaderMock {
+  readAsDataURL(blob){this.result='data:'+blob.type+';base64,bW9jaw==';this.onload();}
+}
 class NodeMock{
   constructor(tag){
     this.tagName=tag;this.children=[];this.parent=null;this.attributes={};this.handlers={};this.style={};this.hidden=false;this.disabled=false;this._text='';this.className='';this.classList={add:x=>{this.className+=' '+x;}};this.complete=tag==='img';this.naturalWidth=314;this.naturalHeight=314;
@@ -76,7 +79,7 @@ async function main(){
     const external=await c.create(key,q.types,{...img,getAttribute:()=> 'https://external.invalid/assets/img/game-types/type-'+key+'.webp'});
     assert(local.blob.type==='image/png'&&local.portraitIncluded&&!external.portraitIncluded,key+' PNG mock/foreign source');
     typeCount++;
-    new Function('window','document','localStorage','fetch','URL','navigator',uiJs)(win,doc,ls,fetch,LocalURL,{clipboard:{writeText:async()=>{}}});
+    new Function('window','document','localStorage','fetch','URL','navigator','FileReader',uiJs)(win,doc,ls,fetch,LocalURL,{clipboard:{writeText:async()=>{}}},FileReaderMock);
     for(const bit of choices)await ids.gtOptions.children[bit].click();
     for(let k=0;k<25;k++)await Promise.resolve();
     const result=ids.gtResult,make=find(result,e=>e.tagName==='button'&&e.textContent==='結果カードを作る（PNG）');
@@ -85,6 +88,7 @@ async function main(){
     await make.click();
     const save=find(result,e=>e.tagName==='a'&&e.textContent==='PNG画像を保存');
     assert(save&&save.download==='DragonTools-result.png'&&save.href.startsWith('blob:local-'),key+' save control');
+    const preview=find(result,e=>e.tagName==='img'&&e.src?.startsWith('data:image/png;base64,'));assert(preview&&!preview.alt.includes('。。'),key+' CSP-safe preview and label');
     const url=save.href,restart=find(result,e=>e.tagName==='button'&&e.textContent==='もう一度診断する');
     await restart.click();
     assert(result.hidden&&ids.gtCount.textContent.startsWith('質問 1 / 12')&&LocalURL.revoked.includes(url)&&map.size===0,key+' restart/revoke/no storage mutation');

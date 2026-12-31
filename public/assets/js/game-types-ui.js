@@ -195,7 +195,7 @@
     if(artPath){const saveArt=link('キャラ画像を保存',artPath);saveArt.download='DragonTools-'+r.name+'.webp';acts.append(saveArt);}
     // Explicit local generation + separate user-initiated download, never automatic sharing.
     const shareCard=el('section','gt-share-card');shareCard.hidden=true;shareCard.setAttribute('aria-label','PNG結果カード');
-    const shareTitle=el('h3','','保存用の結果カード');
+    const shareTitle=el('h3','','保存用の結果カード');shareTitle.tabIndex=-1;
     const shareNote=el('p','gt-note','結果のタイプ名・説明・オリジナルキャラだけを画像にします。回答・集計点・所持や欲しいリストは含めません。外部へ送信・自動投稿しません。');
     const preview=el('figure','gt-share-preview');
     const cardActions=el('div','gt-actions');
@@ -210,11 +210,21 @@
         if(!window.GameTypeResultCard)throw new Error('card unavailable');
         const {blob,portraitIncluded}=await window.GameTypeResultCard.create(r.key,api.types,portraitImg);
         if(cardGeneration!==generation||assessment!==r||!typing.isConnected)return;
+        // Preserve the strict img-src 'self' data: policy: preview the same PNG bytes locally.
+        const previewUrl=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onload=()=>typeof reader.result==='string'&&reader.result.startsWith('data:image/png;base64,')?resolve(reader.result):reject(new Error('preview format'));
+          reader.onerror=()=>reject(new Error('preview unavailable'));
+          reader.onabort=()=>reject(new Error('preview aborted'));
+          reader.readAsDataURL(blob);
+        });
+        if(cardGeneration!==generation||assessment!==r||!typing.isConnected)return;
         const url=URL.createObjectURL(blob);cardUrl=url;
-        const image=el('img','');image.alt='結果カード：'+r.name+'。'+r.description+'。Dragon Tools独自の娯楽用診断。';image.width=1080;image.height=1350;image.src=url;
+        const image=el('img','');image.alt='結果カード：'+r.name+'。'+r.description.replace(/[。]+$/u,'')+'。Dragon Tools独自の娯楽用診断。';image.width=1080;image.height=1350;image.src=previewUrl;
         preview.append(image);
         const download=link('PNG画像を保存',url);download.download='DragonTools-result.png';cardActions.append(download);
         cardStatus.textContent=(portraitIncluded?'':'キャラ画像を読み込めなかったため文字のみのカードです。')+'画像を確認して保存してください。iPhone等で保存できない場合は画像を長押しして保存できます。';
+        if(document.activeElement===document.body||document.activeElement===generate){shareTitle.focus({preventScroll:true});shareTitle.scrollIntoView({block:'nearest'});}
       }catch(e){
         if(cardGeneration===generation&&typing.isConnected)cardStatus.textContent='画像を作成できませんでした。もう一度試すか、結果のコピー・キャラ画像保存をご利用ください。';
       }finally{if(cardGeneration===generation&&typing.isConnected)generate.disabled=false;}
