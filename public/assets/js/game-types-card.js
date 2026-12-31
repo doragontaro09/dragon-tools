@@ -49,7 +49,7 @@
     ctx.fillStyle='#bda3e9';ctx.fillRect(94,1144,892,3);
     ctx.fillStyle='#e6d4ff';shrink(ctx,'dragon-tools.net/game-types/',880,35,26,'700');ctx.fillText('dragon-tools.net/game-types/',540,1191);
     ctx.fillStyle='#d9cde8';shrink(ctx,'独自の娯楽用診断・心理検査ではありません',880,27,20,'500');ctx.fillText('独自の娯楽用診断・心理検査ではありません',540,1248);
-    return canvas;
+    return painted;
   }
   function waitForPortrait(img,key){
     // Accept only the existing portrait for this type, served on this site's own origin.
@@ -69,11 +69,12 @@
   async function create(key,types,img){
     const card=publicCardType(key,types);
     const portrait=await waitForPortrait(img,key);
-    const canvas=render(global.document.createElement('canvas'),card,portrait);
+    const canvas=global.document.createElement('canvas');
+    const portraitIncluded=render(canvas,card,portrait);
     if(typeof canvas.toBlob!=='function')throw new Error('PNG encoder unavailable');
     const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('PNG encoding failed')),'image/png'));
     if(blob.type!=='image/png')throw new Error('PNG format unavailable');
-    return {blob,portraitIncluded:!!portrait};
+    return {blob,portraitIncluded};
   }
   global.GameTypeResultCard={publicCardType,render,create,WIDTH,HEIGHT};
 })(typeof window!=='undefined'?window:{});
