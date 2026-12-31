@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dragon Tools — スーパーファミコン全1447タイトル完全ガイド</title>
-  <meta name="description" content="スーパーファミコン全1447タイトルの所持管理・発売日・ジャンル別・メーカー別・プレミア価格まで。SFCコレクター向け完全ガイド。SFCチェッカー無料。">
+  <meta name="description" content="スーパーファミコン全1447タイトルの所持管理・発売日・ジャンル別・メーカー別・16タイプ遊び方診断。SFCコレクター向け完全ガイド。SFCチェッカー無料。">
   <link rel="canonical" href="https://dragon-tools.net/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dragon Tools — スーパーファミコン全1447タイトル完全ガイド">
@@ -118,6 +118,23 @@
     #searchOverlay .search-result-item__meta,#searchOverlay .search-box__input-row>button{color:#bdb4d1}
     @media(max-width:360px){#searchOverlay .search-box__input{font-size:16px}}
     @media(prefers-reduced-motion:reduce){.home-visual-choice{transition:none}}
+    /* Flagship: illustrated 16-type quiz, same original result images. */
+    .home-type-feature{padding:0 0 1rem}
+    .home-type-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;gap:clamp(16px,3vw,32px);padding:clamp(16px,3vw,26px);border:2px solid #b792fc;border-radius:18px;background:linear-gradient(145deg,#211635,#17272d);color:#f4effa;min-width:0}
+    .home-type-copy{min-width:0}.home-type-kicker{margin:0 0 6px;font-size:.9rem;font-weight:800;color:#dcbcff;letter-spacing:.03em}
+    .home-type-title{font-size:clamp(1.55rem,3.4vw,2.1rem);line-height:1.35;margin:0 0 8px;color:#f8f3ff}
+    .home-type-desc{font-size:.95rem;line-height:1.6;color:#ddd2ef;margin:0 0 12px}
+    .home-type-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+    .home-type-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;flex:1 1 140px;border:2px solid #bf9ffc;border-radius:11px;padding:8px 12px;color:#f8f3ff;font-size:.92rem;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere}
+    .home-type-actions a.home-type-primary{background:#6846a0;border-color:#e4c9ff;color:#fff}
+    .home-type-actions a.home-type-secondary{background:#302345}
+    .home-type-actions a:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+    @media(hover:hover){.home-type-actions a:hover{background:#513879;color:#fff}}
+    .home-type-note{font-size:.82rem;line-height:1.5;color:#d5c9e7;margin:0}
+    .home-type-art{margin:0;display:grid;gap:6px;min-width:0;text-align:center}
+    .home-type-portraits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:286px;margin:0 auto}
+    .home-type-portraits img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#211635;border:1px solid #9d8ac7}
+    @media(max-width:639px){.home-type-card{grid-template-columns:minmax(0,1fr);gap:12px}.home-type-portraits{grid-template-columns:repeat(4,minmax(0,1fr));max-width:100%;gap:6px}.home-type-art{grid-row:1}.home-type-actions a{flex:1 1 115px}}
   </style>
 </head>
 <body>
@@ -144,7 +161,7 @@
         <div>
           <div class="hero__eyebrow">Dragon Tools · SFC専門</div>
           <h1 class="hero__title">スーパーファミコン<br><span class="text-gradient"><span class="home-visual-nowrap">全1,447タイトル</span><wbr><span class="home-visual-nowrap">完全ガイド</span></span></h1>
-          <p class="hero__subtitle">集める、探す、読む。発売日・メーカー・ジャンル・プレミア価格情報も。</p>
+          <p class="hero__subtitle">集める、探す、読む。発売日・メーカー・ジャンルから、次の一本を探そう。</p>
           <div class="home-visual-statline" aria-label="収録・利用情報">
             <span><strong>144</strong> メーカー</span>
             <span><strong>100+</strong> 詳細記事</span>
@@ -175,6 +192,33 @@
           </g>
           <path d="M250 74v18M241 83h18M34 132v14M27 139h14" stroke="#ffc3dd" stroke-width="3" stroke-linecap="round"/>
         </svg>
+      </div>
+    </section>
+
+    <!-- ═══ 目玉：オリジナルキャラクター16タイプ ═══ -->
+    <section class="home-type-feature" aria-labelledby="home-type-title">
+      <div class="container">
+        <div class="home-type-card">
+          <div class="home-type-copy">
+            <p class="home-type-kicker">Dragon Tools オリジナル診断</p>
+            <h2 class="home-type-title" id="home-type-title">あなたはどのドラゴン？<br>スーファミ遊び方16タイプ診断</h2>
+            <p class="home-type-desc">12の質問で遊び方の傾向を知り、全1,447本から次の一本を探そう。所持ソフトや、公式資料で確認済みの2人プレイ作品でも絞り込めます。</p>
+            <div class="home-type-actions">
+              <a class="home-type-primary" href="/game-types/">12問の16タイプ診断 <span aria-hidden="true">→</span></a>
+              <a class="home-type-secondary" href="/game-finder/">6問のかんたん診断 <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="home-type-note">無料・登録不要。独自の娯楽用診断です。作品特性の確認済みデータは順次拡充します。</p>
+          </div>
+          <figure class="home-type-art">
+            <div class="home-type-portraits">
+              <img src="/assets/img/game-types/type-0000.webp" width="314" height="314" loading="lazy" decoding="async" alt="王道物語の旅人：本とランタンのドラゴン">
+              <img src="/assets/img/game-types/type-0101.webp" width="314" height="314" loading="lazy" decoding="async" alt="発掘研究家：虫眼鏡を持つドラゴン">
+              <img src="/assets/img/game-types/type-1000.webp" width="314" height="314" loading="lazy" decoding="async" alt="仲間との冒険家：仲間と本を読むドラゴン">
+              <img src="/assets/img/game-types/type-1110.webp" width="314" height="314" loading="lazy" decoding="async" alt="爽快対戦チャレンジャー：トロフィーを持つドラゴン">
+            </div>
+            <figcaption class="home-type-note">16種類のオリジナルキャラの一例</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -212,8 +256,8 @@
               <path d="M151 19v14m-7-7h14" stroke="#a9ecee" stroke-width="3" stroke-linecap="round"/>
             </svg>
             <div class="home-visual-choice-info">
-              <span class="home-visual-step">探す</span><span class="home-visual-choice-title">ソフト相性診断</span>
-              <p class="home-visual-choice-desc">6つの質問で、好みにぴったりのソフトを発見。</p>
+              <span class="home-visual-step">探す</span><span class="home-visual-choice-title">6問のかんたん診断</span>
+              <p class="home-visual-choice-desc">6つの質問から、好みのジャンルのソフトを探す。</p>
               <span class="home-visual-choice-action">診断してみる <span aria-hidden="true">→</span></span>
             </div>
           </a>
