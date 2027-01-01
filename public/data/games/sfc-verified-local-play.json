@@ -244,6 +244,48 @@
         "url": "https://www.nintendo.co.jp/wii/vc/vc_msp/vc_msp_03.html",
         "verifiedOn": "2027-01-01"
       }
+    },
+    {
+      "id": "sfc-0529",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人が左右別々の盤面でブロックを積み、相手より先に2勝を目指す。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_sgo/vc_sgo_06.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0633",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "alternating",
+      "description": "2人で対戦できる戦略ゲーム。各勢力が順番に行動するターン制。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_sfw/vc_sfw_01.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0590",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "alternating",
+      "description": "交互に進めてステージ攻略数を競う。協力モードもあるが、操作方式の確認は対戦のみ。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/data/software/manual/man_JAGJ_00.pdf#page=6",
+        "verifiedOn": "2027-01-01"
+      }
     }
   ]
 }
