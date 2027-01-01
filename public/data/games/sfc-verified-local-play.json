@@ -286,6 +286,34 @@
         "url": "https://www.nintendo.co.jp/data/software/manual/man_JAGJ_00.pdf#page=6",
         "verifiedOn": "2027-01-01"
       }
+    },
+    {
+      "id": "sfc-0743",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "仲間が加わった後、別々のキャラクターを操作して一緒に冒険できる。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/data/software/manual/WUP-N-JBXJ-JPN.pdf#page=16",
+        "verifiedOn": "2027-01-02"
+      }
+    },
+    {
+      "id": "sfc-0829",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人が別々の自機を同時に操作し、協力してラウンドを進める。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_dt/vc_dt_01.html",
+        "verifiedOn": "2027-01-02"
+      }
     }
   ]
 }
