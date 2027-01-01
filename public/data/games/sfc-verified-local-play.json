@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "coverage": "partial",
-  "verifiedOn": "2026-12-31",
+  "verifiedOn": "2027-01-01",
   "notes": "出典確認済みの2人プレイのみ。記録がない作品は未確認で、1人用という意味ではない。バーチャルコンソール・クラシックミニの公式説明を参照し、オンライン機能・他機種移植版の仕様は含めない。 localTiming: simultaneous＝2人が同時に操作できるモードあり、alternating＝2人で順番・交代操作するモード。全場面が同時操作できるという意味ではない。",
   "titles": [
     {
@@ -159,6 +159,91 @@
         "verifiedOn": "2026-12-31"
       },
       "localTiming": "simultaneous"
+    },
+    {
+      "id": "sfc-0175",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "1Pと2Pの別々の盤面でパズル対戦。連続消しで相手を攻撃できる。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_kak/vc_kak_07.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0176",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "alternating",
+      "description": "1打ずつ交代して、8ホールの星の獲得得点を競う。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_kb/vc_kb_06.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0296",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "別々のコントローラーで格闘対戦。途中参加による対戦もできる。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_gkt/vc_gkt_04.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0643",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative",
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人で試合を対戦するほか、ヒューマンカップを一緒に攻略できる。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/clvs/soft/sf_soccer.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-0725",
+      "localTwoPlayer": true,
+      "localModes": [
+        "competitive"
+      ],
+      "localTiming": "simultaneous",
+      "description": "2人が別々のコントローラーで格闘キャラクターを操作して対戦する。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_sft/vc_sft_05.html",
+        "verifiedOn": "2027-01-01"
+      }
+    },
+    {
+      "id": "sfc-1299",
+      "localTwoPlayer": true,
+      "localModes": [
+        "cooperative"
+      ],
+      "localTiming": "simultaneous",
+      "description": "1Pと2Pがそれぞれのカーソルを操作し、同じパズルを協力して解く。",
+      "source": {
+        "publisher": "任天堂",
+        "url": "https://www.nintendo.co.jp/wii/vc/vc_msp/vc_msp_03.html",
+        "verifiedOn": "2027-01-01"
+      }
     }
   ]
 }
