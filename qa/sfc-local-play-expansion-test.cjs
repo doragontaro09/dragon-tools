@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
 const root = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(root, 'public', p), 'utf8');
 const games = JSON.parse(read('data/games/sfc.json'));
@@ -16,17 +17,24 @@ const add = [
   ['sfc-0296','豪血寺一族',['competitive'],'simultaneous','wii/vc/vc_gkt/vc_gkt_04.html'],
   ['sfc-0643','スーパーフォーメーションサッカー',['cooperative','competitive'],'simultaneous','clvs/soft/sf_soccer.html'],
   ['sfc-0725','ストリートファイターIIターボ',['competitive'],'simultaneous','wii/vc/vc_sft/vc_sft_05.html'],
-  ['sfc-1299','マリオのスーパーピクロス',['cooperative'],'simultaneous','wii/vc/vc_msp/vc_msp_03.html']
+  ['sfc-1299','マリオのスーパーピクロス',['cooperative'],'simultaneous','wii/vc/vc_msp/vc_msp_03.html'],
+  ['sfc-0529','すーぱーぐっすんおよよ',['competitive'],'simultaneous','wii/vc/vc_sgo/vc_sgo_06.html'],
+  ['sfc-0633','スーパーファミコンウォーズ',['competitive'],'alternating','wii/vc/vc_sfw/vc_sfw_01.html'],
+  ['sfc-0590','スーパードンキーコング2',['competitive'],'alternating','data/software/manual/man_JAGJ_00.pdf#page=6']
 ];
-const pending=['sfc-0324','sfc-0743','sfc-0829'];
+const pending=['sfc-0324','sfc-0743','sfc-0829','sfc-1151','sfc-0650','sfc-0651'];
 const index=localPlayIndex(data,games);
 assert.ok(index);
-assert.equal(index.size,17);
+assert.equal(index.size,20);
+// Exact SHA of e2e2a730's first 17 records plus the original top-level data.
+const originalBytes=Buffer.from(JSON.stringify({...data,titles:data.titles.slice(0,17)},null,2)+'\n');
+const originalBlob=createHash('sha1').update('blob '+originalBytes.length+'\0').update(originalBytes).digest('hex');
+assert.equal(originalBlob,'dc83a2c2928aee27546b14802091058ba5826be3');
 assert.equal(games.length,1447);
 assert.deepEqual(data.titles.slice(0,11).map(t=>t.id),existing);
 assert.deepEqual(data.titles.slice(11).map(t=>t.id),add.map(t=>t[0]));
 const filters=Object.fromEntries(['all','verified','cooperative','competitive','simultaneous','alternating'].map(m=>[m,new Set(filterLocalPlay(games,index,m).map(g=>g.id))]));
-assert.deepEqual(Object.fromEntries(Object.entries(filters).map(([m,s])=>[m,s.size])),{all:1447,verified:17,cooperative:10,competitive:10,simultaneous:14,alternating:3});
+assert.deepEqual(Object.fromEntries(Object.entries(filters).map(([m,s])=>[m,s.size])),{all:1447,verified:20,cooperative:10,competitive:13,simultaneous:15,alternating:5});
 for(const [id,title,modes,timing,url] of add){
   const t=index.get(id);
   assert.equal(games.find(g=>g.id===id).title,title);
@@ -47,4 +55,5 @@ for(const id of pending){
 assert.equal(localPlayIndex({...data,titles:[...data.titles,data.titles[0]]},games),null);
 assert.equal(localPlayIndex({...data,titles:[...data.titles,{...data.titles[0],id:'sfc-9999'}]},games),null);
 assert.equal(localPlayIndex({...data,titles:[{...data.titles[0],source:{...data.titles[0].source,url:'https://example.com/'}},...data.titles.slice(1)]},games),null);
-console.log('PASS: 1447 titles, 17 verified, 10 coop, 10 versus, 14 simultaneous, 3 alternating; six source/ID memberships, three pending exclusions and invalid record rejection.');
+assert.equal(filters.all.size-filters.verified.size,1427);
+console.log('PASS: 1447 titles, 20 verified, 10 coop, 13 versus, 15 simultaneous, 5 alternating; original 17 exact blob; nine source/ID memberships; six pending exclusions; invalid record rejection.');
